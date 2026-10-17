@@ -10,6 +10,21 @@ the deployment pipeline (`scripts/security/`).
 
 ---
 
+## Remediation Log (2026-10-17)
+
+- **Upgraded `proxy-addr`** 2.0.7 → 2.0.8 (transitive via react-scripts →
+  webpack-dev-server → express) — resolves the critical IP-spoofing advisory
+  GHSA-jqcg-44mw-7w3h. Lockfile-only change.
+- **Accepted 50 newly flagged high advisories** in build/test/dev tooling (Jest,
+  ESLint/TypeScript lint, webpack-dev-server stack, globbing/watching, postcss
+  pipeline). Traced with `npm ls --all`: every one is reached only through
+  `react-scripts` or the dev-only `http-proxy-middleware`; none is a direct
+  dependency and none ships in the browser bundle. Added to
+  `scripts/security/sast-allowlist.json` (scopes `test`, `build`, `dev`) and to
+  section #2 below. The Vite migration remains the real fix.
+
+---
+
 ## Remediation Log (2026-09-22)
 
 Actions taken after the review below:
@@ -72,7 +87,14 @@ requires a breaking `react-scripts` change.
 `serialize-javascript`, `postcss`, `browserslist`, `shell-quote`,
 `websocket-driver`, `ws`, `http-proxy-middleware`, `nanoid`, `js-yaml`,
 `bfj`, `jsonpath` — nearly all pulled in transitively by `react-scripts@5`
-and the Jest/Serverless dev tooling.
+and the Jest/Serverless dev tooling. Added 2026-10-17: the Jest packages
+(`jest`, `jest-*`, `@jest/*`, `babel-jest`, `expect`), ESLint/TypeScript lint
+tooling (`@typescript-eslint/*`, `eslint-config-react-app`,
+`eslint-plugin-testing-library`, `eslint-webpack-plugin`,
+`fork-ts-checker-webpack-plugin`), the dev-server stack (`webpack-dev-server`,
+`webpack-dev-middleware`, `react-dev-utils`, `compression`, `selfsigned`,
+`node-forge`), file globbing/watching (`braces`, `chokidar`, `fast-glob`,
+`globby`, `micromatch`) and `tailwindcss` / `source-map-js`.
 
 **Why accepted**:
 1. These run at **build/test time**, not in the shipped browser bundle.

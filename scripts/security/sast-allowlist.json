@@ -7,7 +7,7 @@
     "the gate, so newly introduced production vulnerabilities are caught.",
     "Keep this in sync with client/SECURITY_EXCEPTIONS.md; review quarterly."
   ],
-  "lastReviewed": "2026-09-22",
+  "lastReviewed": "2026-10-17",
   "nextReview": "2026-12-22",
   "acceptedPackages": [
     {
@@ -134,6 +134,256 @@
       "name": "xlsx",
       "reason": "Production dep with no public npm fix (SheetJS publishes fixes to their own CDN only). App exports xlsx rather than parsing untrusted uploads; do not feed untrusted files. SECURITY_EXCEPTIONS.md #3.",
       "scope": "runtime"
+    },
+    {
+      "name": "@jest/console",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/core",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/environment",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/fake-timers",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/globals",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/reporters",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/test-result",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/test-sequencer",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@jest/transform",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "babel-jest",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "expect",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-circus",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-cli",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-config",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-environment-jsdom",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-environment-node",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-haste-map",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-jasmine2",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-message-util",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-resolve",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-resolve-dependencies",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-runner",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-runtime",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-snapshot",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-watch-typeahead",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "jest-watcher",
+      "reason": "Jest test runner (via react-scripts). Runs only under `npm test`, never in the shipped bundle. Added 2026-10-17 after new upstream advisories. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "test"
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "@typescript-eslint/experimental-utils",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "@typescript-eslint/type-utils",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "@typescript-eslint/typescript-estree",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "@typescript-eslint/utils",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "eslint-config-react-app",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "eslint-plugin-testing-library",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "eslint-webpack-plugin",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "fork-ts-checker-webpack-plugin",
+      "reason": "ESLint/TypeScript lint tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "webpack-dev-server",
+      "reason": "Local development server stack (react-scripts start / webpack-dev-server, http-proxy-middleware). Never runs in production; production is static files on S3/CloudFront. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "dev"
+    },
+    {
+      "name": "webpack-dev-middleware",
+      "reason": "Local development server stack (react-scripts start / webpack-dev-server, http-proxy-middleware). Never runs in production; production is static files on S3/CloudFront. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "dev"
+    },
+    {
+      "name": "react-dev-utils",
+      "reason": "Local development server stack (react-scripts start / webpack-dev-server, http-proxy-middleware). Never runs in production; production is static files on S3/CloudFront. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "dev"
+    },
+    {
+      "name": "compression",
+      "reason": "Local development server stack (react-scripts start / webpack-dev-server, http-proxy-middleware). Never runs in production; production is static files on S3/CloudFront. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "dev"
+    },
+    {
+      "name": "selfsigned",
+      "reason": "Local development server stack (react-scripts start / webpack-dev-server, http-proxy-middleware). Never runs in production; production is static files on S3/CloudFront. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "dev"
+    },
+    {
+      "name": "node-forge",
+      "reason": "Local development server stack (react-scripts start / webpack-dev-server, http-proxy-middleware). Never runs in production; production is static files on S3/CloudFront. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "dev"
+    },
+    {
+      "name": "braces",
+      "reason": "File globbing/watching used by the build and dev tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "chokidar",
+      "reason": "File globbing/watching used by the build and dev tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "fast-glob",
+      "reason": "File globbing/watching used by the build and dev tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "globby",
+      "reason": "File globbing/watching used by the build and dev tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "micromatch",
+      "reason": "File globbing/watching used by the build and dev tooling (via react-scripts). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "tailwindcss",
+      "reason": "CSS/source-map build tooling (via react-scripts postcss pipeline). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "source-map-js",
+      "reason": "CSS/source-map build tooling (via react-scripts postcss pipeline). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
     }
   ]
 }
