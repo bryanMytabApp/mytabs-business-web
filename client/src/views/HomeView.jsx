@@ -20,11 +20,8 @@ import analyticsInactiveIcon from "../assets/menu/analyticsInactive.svg";
 import myTicketsActiveIcon from "../assets/menu/ticketActive.svg";
 import myTicketsInactiveIcon from "../assets/menu/ticketInactive.svg";
 import teamInactiveIcon from "../assets/menu/teamInactive.svg";
-import upgradesAddonsActiveIcon from "../assets/menu/upgradesAddonsActive.svg";
-import upgradesAddonsInactiveIcon from "../assets/menu/upgradesAddonsInactive.svg";
 import shopActiveIcon from "../assets/menu/shopActive.svg";
 import shopInactiveIcon from "../assets/menu/shopInactive.svg";
-import configurationActiveIcon from "../assets/menu/configurationActive.svg";
 import configurationInactiveIcon from "../assets/menu/configurationInactive.svg";
 import aiDiscoveryActiveIcon from "../assets/menu/aiDiscoveryActive.svg";
 import aiDiscoveryInactiveIcon from "../assets/menu/aiDiscoveryInactive.svg";
@@ -38,6 +35,7 @@ import {MTBLoading} from "../components";
 import {hasMyTicketsAccess, isSuperAdmin} from "../utils/authUtils";
 import SessionManager from "../components/SessionManager";
 import TopHeaderProfile from "../components/TopHeaderProfile/TopHeaderProfile";
+import SidebarIcon from "../components/SidebarIcon/SidebarIcon";
 import "../components/TopHeaderProfile/TopHeaderProfile.css";
 import ThemeToggle from "../theme/ThemeToggle";
 import Dialog from "@mui/material/Dialog";
@@ -50,6 +48,7 @@ import Typography from "@mui/material/Typography";
 const options = [
   {
     path: "/admin/home",
+    iconName: "home",
     icon: {
       active: homeActiveIcon,
       inactive: homeInactiveIcon,
@@ -58,6 +57,7 @@ const options = [
   },
   {
     path: "/admin/my-events",
+    iconName: "events",
     icon: {
       active: myEventsActiveIcon,
       inactive: myEventsInactiveIcon,
@@ -66,6 +66,7 @@ const options = [
   },
   {
     path: "/admin/analytics",
+    iconName: "analytics",
     icon: {
       active: analyticsActiveIcon,
       inactive: analyticsInactiveIcon,
@@ -74,6 +75,7 @@ const options = [
   },
   {
     path: "/admin/my-business",
+    iconName: "business",
     icon: {
       inactive: clientCatalogInactiveIcon,
       active: clientCatalogActiveIcon,
@@ -82,6 +84,7 @@ const options = [
   },
   {
     path: "/admin/my-tickets",
+    iconName: "tickets",
     icon: {
       active: myTicketsActiveIcon,
       inactive: myTicketsInactiveIcon,
@@ -90,6 +93,7 @@ const options = [
   },
   {
     path: "/admin/shop",
+    iconName: "shop",
     icon: {
       active: shopActiveIcon,
       inactive: shopInactiveIcon,
@@ -99,6 +103,7 @@ const options = [
   },
   {
     path: "/admin/organization",
+    iconName: "organization",
     icon: {
       active: userCatalogActiveIcon,
       inactive: userCatalogInactiveIcon,
@@ -108,6 +113,7 @@ const options = [
   },
   {
     path: "/admin/ai-agents",
+    iconName: "ai",
     icon: {
       active: aiDiscoveryActiveIcon,
       inactive: aiDiscoveryInactiveIcon,
@@ -117,6 +123,7 @@ const options = [
   },
   {
     path: "/admin/experiences",
+    iconName: "engagements",
     icon: {
       active: experiencesActiveIcon,
       inactive: experiencesInactiveIcon,
@@ -129,11 +136,13 @@ const options = [
   },
   {
     path: "/admin/configuration",
+    iconName: "configuration",
     icon: configurationInactiveIcon,
     title: "Configuration",
   },
   {
     path: "/logout",
+    iconName: "logout",
     icon: logout,
     title: "Logout"
   }, 
@@ -438,17 +447,12 @@ export default function HomeView() {
                     <NavLink
                       key={item.path}
                       to={item.path}
-                      className={() =>
-                        !active ? "Menu-option-expanded" : "Menu-option"
-                      }
+                      className={() => `Menu-option-expanded${active ? " is-active" : ""}`}
+                      aria-current={active ? "page" : undefined}
+                      title={isExpanded ? undefined : item.title}
                       children={() => (
                         <>
-                          <div style={{ display: active ? 'block' : 'none' }}>
-                            <ReactSVG src={item.icon.active} />
-                          </div>
-                          <div style={{ display: active ? 'none' : 'block' }}>
-                            <ReactSVG src={item.icon.inactive} />
-                          </div>
+                          <div><SidebarIcon name={item.iconName} /></div>
                           {isExpanded && <span style={{marginLeft: "8px"}}>{item.title}</span>}
                         </>
                       )}
@@ -483,14 +487,14 @@ export default function HomeView() {
                       cursor: "pointer",
                       display: "flex",
                       alignItems: "center",
-                      backgroundColor: !isExpanded ? null : "var(--ktd-panel, white)",
                       borderRadius: "10px",
                     }}
-                    className={isExpanded ? "Menu-option" : "Menu-option-expanded"}
+                    className="Menu-option-expanded"
+                    title={isExpanded ? undefined : options[options.length - 1].title}
                   >
-                    <ReactSVG src={options[options.length - 1].icon} />
+                    <div><SidebarIcon name="logout" /></div>
                     {isExpanded && (
-                      <span style={{marginLeft: "8px", backgroundColor: "var(--ktd-panel, white)", fontWeight: 500}}>
+                      <span style={{marginLeft: "8px", fontWeight: 500}}>
                         {options[options.length - 1].title}
                       </span>
                     )}
@@ -501,22 +505,17 @@ export default function HomeView() {
                       <NavLink
                         key="/admin/configuration"
                         style={{
-                          backgroundColor: !isExpanded ? null : "var(--ktd-panel, white)",
                           fontFamily: "Poppins",
                           fontWeight: 500,
                         }}
-                        className={isExpanded ? "Menu-option" : "Menu-option-expanded"}
+                        className={({isActive}) => `Menu-option-expanded${isActive ? " is-active" : ""}`}
+                        title={isExpanded ? undefined : "Configuration"}
                         to="/admin/configuration"
-                        children={({isActive}) => (
+                        children={() => (
                           <>
-                            <div style={{ display: isActive ? 'block' : 'none' }}>
-                              <ReactSVG src={configurationActiveIcon} />
-                            </div>
-                            <div style={{ display: isActive ? 'none' : 'block' }}>
-                              <ReactSVG src={configurationInactiveIcon} />
-                            </div>
+                            <div><SidebarIcon name="configuration" /></div>
                             {isExpanded && (
-                              <span style={{marginLeft: "8px", backgroundColor: "var(--ktd-panel, white)", fontWeight: 500}}>
+                              <span style={{marginLeft: "8px", fontWeight: 500}}>
                                 Configuration
                               </span>
                             )}
@@ -529,22 +528,17 @@ export default function HomeView() {
                     <NavLink
                       key="/admin/admin-portal"
                       style={{
-                        backgroundColor: !isExpanded ? null : "var(--ktd-panel, white)",
                         fontFamily: "Poppins",
                         fontWeight: 500,
                       }}
-                      className={isExpanded ? "Menu-option" : "Menu-option-expanded"}
+                      className={({isActive}) => `Menu-option-expanded${isActive ? " is-active" : ""}`}
+                      title={isExpanded ? undefined : "Admin Portal"}
                       to="/admin/admin-portal"
-                      children={({isActive}) => (
+                      children={() => (
                         <>
-                          <div style={{ display: isActive ? 'block' : 'none' }}>
-                            <ReactSVG src={upgradesAddonsActiveIcon} />
-                          </div>
-                          <div style={{ display: isActive ? 'none' : 'block' }}>
-                            <ReactSVG src={upgradesAddonsInactiveIcon} />
-                          </div>
+                          <div><SidebarIcon name="admin" /></div>
                           {isExpanded && (
-                            <span style={{marginLeft: "8px", backgroundColor: "var(--ktd-panel, white)", fontWeight: 500}}>
+                            <span style={{marginLeft: "8px", fontWeight: 500}}>
                               Admin Portal
                             </span>
                           )}

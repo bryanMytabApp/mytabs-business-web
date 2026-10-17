@@ -64,82 +64,77 @@
   flex-direction: column;
 }
 
-.Sidebar .Menu-option {
-  display: flex;
-  /* padding: 8px; */
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  border-radius: 12px;
-  background: var(--ktd-panel, #FFF);
-  text-decoration: none;
-  background-color: var(--ktd-panel, #FFF);
-  border: 1.1px solid var(--ktd-line, #F2F2F7);
-  width: 32px;
-  height: 32px;
-  justify-content: center;
-  box-shadow: 0px 4.3857598304748535px 4.3857598304748535px 0px #00000014;
-  padding: 8px;
-}
-
+/* Sidebar items: outlined line icons (SidebarIcon.jsx), no tile, background
+   or shadow in any state. Soft ink at rest, full ink on hover; the current
+   page is teal / cyan with a thin bar on the left. */
 .Sidebar .Menu-option-expanded {
+  position: relative;
   display: flex;
-  padding: 8px;
   flex-direction: column;
   align-items: center;
-  /* gap: 12px; */
-  border-radius: 12px;
-  background: var(--ktd-panel, #FFF);
-  text-decoration: none;
-  background-color: var(--ktd-panel, #FFF);
-  border: none;
+  justify-content: center;
   width: 32px;
   height: 32px;
-
-  justify-content: center;
-  box-shadow: 0px 4.3857598304748535px 8.771519660949707px 0px #32324702;
   padding: 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: none;
 }
 
-/* Normalize all SVG icons in sidebar to consistent size */
-.Sidebar .Menu-option > div,
+.Sidebar .Menu-option-expanded,
+.Sidebar-expanded .Menu-option-expanded {
+  color: var(--kt-ink-soft);
+  transition: color 150ms ease;
+}
+
+.Sidebar .Menu-option-expanded:hover,
+.Sidebar-expanded .Menu-option-expanded:hover {
+  color: var(--kt-ink);
+}
+
+.Sidebar .Menu-option-expanded.is-active,
+.Sidebar-expanded .Menu-option-expanded.is-active {
+  color: var(--kt-teal);
+}
+
+.Sidebar .Menu-option-expanded.is-active::before,
+.Sidebar-expanded .Menu-option-expanded.is-active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--kt-teal);
+}
+
+.Sidebar-expanded .Menu-option-expanded span {
+  color: inherit;
+}
+
+.Sidebar-expanded .Menu-option-expanded.is-active span {
+  font-weight: 700;
+}
+
+/* Icon slot: one 24px box per item. */
 .Sidebar .Menu-option-expanded > div,
-.Sidebar-expanded .Menu-option > div,
 .Sidebar-expanded .Menu-option-expanded > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  overflow: hidden;
 }
 
-.Sidebar .Menu-option > div > div,
-.Sidebar .Menu-option-expanded > div > div,
-.Sidebar-expanded .Menu-option > div > div,
-.Sidebar-expanded .Menu-option-expanded > div > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-}
-
-.Sidebar .Menu-option > div > div > div,
-.Sidebar .Menu-option-expanded > div > div > div,
-.Sidebar-expanded .Menu-option > div > div > div,
-.Sidebar-expanded .Menu-option-expanded > div > div > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-}
-
-.Sidebar .Menu-option svg,
-.Sidebar .Menu-option-expanded svg,
-.Sidebar-expanded .Menu-option svg,
-.Sidebar-expanded .Menu-option-expanded svg {
-  width: 24px !important;
-  height: 24px !important;
+.Sidebar .SidebarIcon,
+.Sidebar-expanded .SidebarIcon {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
 #Menu-option-logo {
@@ -159,32 +154,12 @@
   padding: 4px;
 }
 
-.Sidebar,
-.Sidebar-expanded .Menu-option span {
+.Sidebar {
   color: var(--ktd-ink-soft, #626262);
   font-size: 14px;
   font-style: normal;
   font-weight: 510;
   line-height: normal;
-}
-
-.Sidebar a.Menu-option.active {
-  background: var(--ktd-bg, #F5EAEC);
-
-
-}
-
-.Sidebar .Menu-option:hover {
-  background: rgba(211, 211, 224, 0.1);
-}
-
-.Sidebar .Menu-option.active path {
-  fill: #fff;
-}
-
-.Sidebar .Menu-option.active span {
-  color: #fff;
-
 }
 
 .View {
@@ -610,29 +585,20 @@ body[data-help-pinned] {
   z-index: 1;
 }
 
-.Sidebar-expanded a.Menu-option-expanded,
-a.Menu-option {
+.Sidebar-expanded .Menu-option-expanded {
+  position: relative;
   display: flex;
   flex-direction: row;
-  color: var(--ktd-ink-soft, #626262);
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
   font-size: 14px;
   font-style: normal;
   font-weight: 500;
   line-height: normal;
-  justify-content: flex-start;
   text-decoration: none;
-  align-items: center;
-  padding: 2px;
-
-}
-
-.Sidebar-expanded a.Menu-option-expanded {
-  min-height: 48px;
-}
-
-.Sidebar-expanded a.Menu-option {
-  background-color: var(--ktd-bg, #F8F9FE);
-  border-radius: 10px;
-  padding: 5px 2px;
-  min-height: 48px;
 }
