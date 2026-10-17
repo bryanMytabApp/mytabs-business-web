@@ -538,7 +538,7 @@ const EventEdit = () => {
                                     padding: '8px 14px',
                                     borderRadius: '8px',
                                     border: `2px solid ${isSelected ? '#00AAD6' : '#E5E7EB'}`,
-                                    backgroundColor: isSelected ? '#E6F7FC' : '#FCFCFC',
+                                    backgroundColor: isSelected ? 'color-mix(in srgb, #E6F7FC var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #FCFCFC)',
                                     cursor: 'pointer',
                                     transition: 'all 0.2s',
                                     boxShadow: '0px 2px 4px rgba(0,0,0,0.05)',
@@ -564,10 +564,10 @@ const EventEdit = () => {
                                     )}
                                   </div>
                                   <div>
-                                    <div style={{ fontSize: '13px', fontWeight: 500, color: '#111827' }}>
+                                    <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>
                                       {option.label}
                                     </div>
-                                    <div style={{ fontSize: '11px', color: '#6B7280' }}>
+                                    <div style={{ fontSize: '11px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                                       {option.desc}
                                     </div>
                                   </div>
@@ -610,7 +610,7 @@ const EventEdit = () => {
                                 minDate={moment()}
                                 sx={{
                                   width: '100%',
-                                  background: '#FCFCFC',
+                                  background: 'var(--ktd-panel, #FCFCFC)',
                                   borderRadius: '10px',
                                   boxShadow: '0px 4.679279327392578px 9.358558654785156px 0px #32324702',
                                   '& .MuiOutlinedInput-notchedOutline': {
@@ -622,7 +622,7 @@ const EventEdit = () => {
                                   },
                                   '& .MuiSvgIcon-root': {
                                     fontSize: '24px',
-                                    color: '#666'
+                                    color: 'var(--ktd-ink-soft, #666)'
                                   },
                                   '& .MuiInputBase-input': {
                                     cursor: 'pointer'
@@ -705,7 +705,7 @@ const EventEdit = () => {
                                     style={{ 
                                       position: 'absolute',
                                       right: '14px',
-                                      color: '#666',
+                                      color: 'var(--ktd-ink-soft, #666)',
                                       fontSize: '24px',
                                       pointerEvents: 'none'
                                     }}
@@ -759,7 +759,7 @@ const EventEdit = () => {
                                     style={{ 
                                       position: 'absolute',
                                       right: '14px',
-                                      color: '#666',
+                                      color: 'var(--ktd-ink-soft, #666)',
                                       fontSize: '24px',
                                       pointerEvents: 'none'
                                     }}

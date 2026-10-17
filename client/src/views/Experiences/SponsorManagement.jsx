@@ -258,7 +258,7 @@ const SponsorManagement = () => {
     <Box sx={{ p: 3, fontFamily: "'Outfit', sans-serif", maxWidth: 800 }}>
       {/* Header */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#0d1b35" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #0d1b35)" }}>
           Sponsor <span style={{ color: ACCENT }}>Management</span>
         </Typography>
         {existingSponsor && (
@@ -280,8 +280,8 @@ const SponsorManagement = () => {
 
       {/* Payment Status */}
       {statusInfo && (
-        <Paper elevation={0} sx={{ p: 2.5, mb: 3, borderRadius: 3, border: "1px solid rgba(0,0,0,0.08)" }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "#6a7f9a", mb: 1 }}>
+        <Paper elevation={0} sx={{ p: 2.5, mb: 3, borderRadius: 3, border: "1px solid var(--ktd-line, rgba(0,0,0,0.08))" }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "var(--ktd-ink-mute, #6a7f9a)", mb: 1 }}>
             Payment Status
           </Typography>
           <Chip
@@ -297,8 +297,8 @@ const SponsorManagement = () => {
       )}
 
       {/* Sponsor Form */}
-      <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid rgba(0,0,0,0.08)" }}>
-        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 3, color: "#0d1b35" }}>
+      <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid var(--ktd-line, rgba(0,0,0,0.08))" }}>
+        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 3, color: "var(--ktd-ink, #0d1b35)" }}>
           Sponsor Branding
         </Typography>
 
@@ -316,7 +316,7 @@ const SponsorManagement = () => {
 
         {/* Logo Upload */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "#0d1b35" }}>
+          <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "var(--ktd-ink, #0d1b35)" }}>
             Logo (PNG or SVG, max 2MB)
           </Typography>
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
@@ -357,7 +357,7 @@ const SponsorManagement = () => {
 
         {/* Brand Colors */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "#0d1b35" }}>
+          <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "var(--ktd-ink, #0d1b35)" }}>
             Brand Colors (up to 3)
           </Typography>
           {brandColors.map((color, index) => (
@@ -376,8 +376,8 @@ const SponsorManagement = () => {
                           width: 20,
                           height: 20,
                           borderRadius: 1,
-                          bgcolor: HEX_REGEX.test(color) ? color : "#ccc",
-                          border: "1px solid rgba(0,0,0,0.15)",
+                          bgcolor: HEX_REGEX.test(color) ? color : "var(--ktd-raised, #ccc)",
+                          border: "1px solid var(--ktd-line, rgba(0,0,0,0.15))",
                         }}
                       />
                     </InputAdornment>
@@ -445,7 +445,7 @@ const SponsorManagement = () => {
         <Divider sx={{ my: 3 }} />
 
         {/* Privacy & Legal Controls */}
-        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "#0d1b35" }}>
+        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "var(--ktd-ink, #0d1b35)" }}>
           Privacy & Legal
         </Typography>
 
@@ -463,10 +463,10 @@ const SponsorManagement = () => {
               sx={{ mr: 1 }}
             />
             <Tooltip title="Sponsor data will be stored internally but will NOT appear in any external outputs — compliance reports, public sponsor lists, or third-party API responses." arrow>
-              <InfoOutlinedIcon fontSize="small" sx={{ color: "#6a7f9a", cursor: "help" }} />
+              <InfoOutlinedIcon fontSize="small" sx={{ color: "var(--ktd-ink-mute, #6a7f9a)", cursor: "help" }} />
             </Tooltip>
           </Box>
-          <Typography variant="caption" sx={{ color: "#6a7f9a", ml: 4.5 }}>
+          <Typography variant="caption" sx={{ color: "var(--ktd-ink-mute, #6a7f9a)", ml: 4.5 }}>
             Record is kept for internal use only. Data does not leave the system of record.
           </Typography>
         </Box>
@@ -485,10 +485,10 @@ const SponsorManagement = () => {
               sx={{ mr: 1 }}
             />
             <Tooltip title="Sponsor will not appear on legal disclosures or compliance reports (e.g., raffle draw reports). They may still appear in other non-legal contexts unless also marked anonymous." arrow>
-              <InfoOutlinedIcon fontSize="small" sx={{ color: "#6a7f9a", cursor: "help" }} />
+              <InfoOutlinedIcon fontSize="small" sx={{ color: "var(--ktd-ink-mute, #6a7f9a)", cursor: "help" }} />
             </Tooltip>
           </Box>
-          <Typography variant="caption" sx={{ color: "#6a7f9a", ml: 4.5 }}>
+          <Typography variant="caption" sx={{ color: "var(--ktd-ink-mute, #6a7f9a)", ml: 4.5 }}>
             Excludes sponsor from legal notices and compliance documents only.
           </Typography>
         </Box>

@@ -499,14 +499,14 @@ const AiAgentDetail = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 900, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 3 }}>
-        <IconButton onClick={() => navigate("/admin/ai-agents")} sx={{ color: "#71727A" }}>
+        <IconButton onClick={() => navigate("/admin/ai-agents")} sx={{ color: "var(--ktd-ink-soft, #71727A)" }}>
           <ArrowBackIcon />
         </IconButton>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+          <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {agent.agentName}
           </Typography>
-          <Typography sx={{ fontSize: 13, color: "#71727A" }}>
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)" }}>
             {agentType === "Sourcing_Agent" ? "Sourcing Agent" : "Event Creation Agent"} · Created {agent.createdAt ? new Date(agent.createdAt).toLocaleDateString() : "—"}
           </Typography>
         </Box>
@@ -515,8 +515,8 @@ const AiAgentDetail = () => {
           sx={{
             fontWeight: 700,
             fontSize: 13,
-            background: agent.healthStatus === "Active" ? "#E8F5E9" : agent.healthStatus === "Error" ? "#FFEBEE" : "#F5F5F5",
-            color: agent.healthStatus === "Active" ? "#2E7D32" : agent.healthStatus === "Error" ? "#C62828" : "#757575",
+            background: agent.healthStatus === "Active" ? "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : agent.healthStatus === "Error" ? "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #F5F5F5)",
+            color: agent.healthStatus === "Active" ? "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" : agent.healthStatus === "Error" ? "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)" : "var(--ktd-ink-soft, #757575)",
           }}
         />
         <Button
@@ -539,10 +539,10 @@ const AiAgentDetail = () => {
       {success && <Alert severity="success" sx={{ mb: 2 }} onClose={() => setSuccess(null)}>{success}</Alert>}
 
       {/* Metrics Overview */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
-            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#1D1B20" }}>Performance</Typography>
+            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>Performance</Typography>
             {agentType === "Sourcing_Agent" && (
               <Button
                 variant="contained"
@@ -573,38 +573,38 @@ const AiAgentDetail = () => {
               <>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{sources.length}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Sources Found</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Sources Found</Typography>
                 </Grid>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{sources.filter((s) => (s.validationStatus || s.status) === "verified").length}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Verified</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Verified</Typography>
                 </Grid>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{sources.filter((s) => !s.validationStatus || s.validationStatus === "pending" || s.validationStatus === "unvalidated").length}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Pending</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Pending</Typography>
                 </Grid>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{agent.lastCrawlTimestamp ? new Date(agent.lastCrawlTimestamp).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Never"}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Last Discovery</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Last Discovery</Typography>
                 </Grid>
               </>
             ) : (
               <>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{drafts.length}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Drafts</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Drafts</Typography>
                 </Grid>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{drafts.filter((d) => d.status === "draft").length}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Pending Review</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Pending Review</Typography>
                 </Grid>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{drafts.filter((d) => d.status === "approved").length}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Published</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Published</Typography>
                 </Grid>
                 <Grid item xs={6} sm={3}>
                   <Typography sx={{ fontSize: 24, fontWeight: 800 }}>{agent.lastCrawlTimestamp ? new Date(agent.lastCrawlTimestamp).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Never"}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Last Crawl</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Last Crawl</Typography>
                 </Grid>
               </>
             )}
@@ -613,11 +613,11 @@ const AiAgentDetail = () => {
       </Card>
 
       {/* Configuration */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer" }} onClick={() => setConfigOpen(!configOpen)}>
-            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#1D1B20" }}>Configuration</Typography>
-            <IconButton size="small" sx={{ color: "#9E9E9E" }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>Configuration</Typography>
+            <IconButton size="small" sx={{ color: "var(--ktd-ink-mute, #9E9E9E)" }}>
               {configOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
             </IconButton>
           </Box>
@@ -715,10 +715,10 @@ const AiAgentDetail = () => {
 
       {/* Sources (Sourcing Agent) or Draft Events (Event Creation Agent) */}
       {agentType === "Sourcing_Agent" ? (
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
-            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#1D1B20" }}>Trusted Sources</Typography>
+            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>Trusted Sources</Typography>
             {sources.length > 0 && (
               <Box sx={{ display: "flex", gap: 1 }}>
                 <Button
@@ -726,7 +726,7 @@ const AiAgentDetail = () => {
                   size="small"
                   onClick={handleApproveAll}
                   disabled={approvingAll || sources.every(s => (s.validationStatus || s.status) === "verified")}
-                  sx={{ textTransform: "none", fontWeight: 700, borderColor: ACCENT, color: ACCENT, borderRadius: 2, "&:hover": { borderColor: "#D4820F", background: "#FFF3E0" } }}
+                  sx={{ textTransform: "none", fontWeight: 700, borderColor: ACCENT, color: ACCENT, borderRadius: 2, "&:hover": { borderColor: "#D4820F", background: "color-mix(in srgb, #FFF3E0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" } }}
                 >
                   {approvingAll ? "Approving..." : "Approve All"}
                 </Button>
@@ -736,7 +736,7 @@ const AiAgentDetail = () => {
                   startIcon={<VerifiedOutlinedIcon />}
                   onClick={handleValidateAll}
                   disabled={validating}
-                  sx={{ textTransform: "none", fontWeight: 700, borderColor: "#4CAF50", color: "#4CAF50", borderRadius: 2, "&:hover": { borderColor: "#2E7D32", background: "#E8F5E9" } }}
+                  sx={{ textTransform: "none", fontWeight: 700, borderColor: "#4CAF50", color: "#4CAF50", borderRadius: 2, "&:hover": { borderColor: "#2E7D32", background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" } }}
                 >
                   {validating ? "Verifying..." : "Verify All"}
                 </Button>
@@ -744,7 +744,7 @@ const AiAgentDetail = () => {
             )}
           </Box>
           {sources.length === 0 ? (
-            <Typography sx={{ color: "#9E9E9E", fontSize: 13, mb: 2 }}>No sources added yet. Add URLs that this agent should monitor for events.</Typography>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 13, mb: 2 }}>No sources added yet. Add URLs that this agent should monitor for events.</Typography>
           ) : (
             <Box sx={{ mb: 2 }}>
               {/* City filter bar */}
@@ -756,7 +756,7 @@ const AiAgentDetail = () => {
                       label={`All (${sources.length})`}
                       size="small"
                       onClick={() => setSourceCityFilter("All")}
-                      sx={{ fontSize: 11, fontWeight: sourceCityFilter === "All" ? 700 : 500, cursor: "pointer", background: sourceCityFilter === "All" ? "#1565C0" : "#F5F5F5", color: sourceCityFilter === "All" ? "#fff" : "#71727A", "&:hover": { background: sourceCityFilter === "All" ? "#1565C0" : "#E0E0E0" } }}
+                      sx={{ fontSize: 11, fontWeight: sourceCityFilter === "All" ? 700 : 500, cursor: "pointer", background: sourceCityFilter === "All" ? "#1565C0" : "var(--ktd-bg, #F5F5F5)", color: sourceCityFilter === "All" ? "#fff" : "var(--ktd-ink-soft, #71727A)", "&:hover": { background: sourceCityFilter === "All" ? "#1565C0" : "var(--ktd-raised, #E0E0E0)" } }}
                     />
                     {citySet.map(city => {
                       const count = sources.filter(s => (s.city || "Uncategorized") === city).length;
@@ -766,7 +766,7 @@ const AiAgentDetail = () => {
                           label={`${city} (${count})`}
                           size="small"
                           onClick={() => setSourceCityFilter(city)}
-                          sx={{ fontSize: 11, fontWeight: sourceCityFilter === city ? 700 : 500, cursor: "pointer", background: sourceCityFilter === city ? "#1565C0" : "#F5F5F5", color: sourceCityFilter === city ? "#fff" : "#71727A", "&:hover": { background: sourceCityFilter === city ? "#1565C0" : "#E0E0E0" } }}
+                          sx={{ fontSize: 11, fontWeight: sourceCityFilter === city ? 700 : 500, cursor: "pointer", background: sourceCityFilter === city ? "#1565C0" : "var(--ktd-bg, #F5F5F5)", color: sourceCityFilter === city ? "#fff" : "var(--ktd-ink-soft, #71727A)", "&:hover": { background: sourceCityFilter === city ? "#1565C0" : "var(--ktd-raised, #E0E0E0)" } }}
                         />
                       );
                     })}
@@ -776,7 +776,7 @@ const AiAgentDetail = () => {
                         size="small"
                         variant={sourceGroupByCity ? "filled" : "outlined"}
                         onClick={() => setSourceGroupByCity(!sourceGroupByCity)}
-                        sx={{ fontSize: 10, fontWeight: 600, cursor: "pointer", borderColor: "#90CAF9", color: sourceGroupByCity ? "#fff" : "#1565C0", background: sourceGroupByCity ? "#1565C0" : "transparent", "&:hover": { background: sourceGroupByCity ? "#0D47A1" : "#E3F2FD" } }}
+                        sx={{ fontSize: 10, fontWeight: 600, cursor: "pointer", borderColor: "#90CAF9", color: sourceGroupByCity ? "#fff" : "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)", background: sourceGroupByCity ? "#1565C0" : "transparent", "&:hover": { background: sourceGroupByCity ? "#0D47A1" : "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))" } }}
                       />
                     </Box>
                   </Box>
@@ -794,18 +794,18 @@ const AiAgentDetail = () => {
                   const failureReason = src.connectorMetadata?.validationError || src.connectorMetadata?.failureReason || null;
                   const validationDetail = status === "unverified" && !failureReason ? "No structured event data (title + date) found on page — site may use JavaScript rendering" : null;
                   return (
-                    <Box key={src.sourceId} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", py: 1.2, pl: sourceGroupByCity ? 1.5 : 0, borderBottom: "1px solid #F5F5F5" }}>
+                    <Box key={src.sourceId} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", py: 1.2, pl: sourceGroupByCity ? 1.5 : 0, borderBottom: "1px solid var(--ktd-line, #F5F5F5)" }}>
                       <Box sx={{ flex: 1, minWidth: 0 }}>
                         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                          <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#1D1B20" }}>{src.venueName || src.url}</Typography>
-                          {!sourceGroupByCity && src.city && <Chip size="small" label={src.city} sx={{ fontSize: 9, fontWeight: 600, height: 18, background: "#E3F2FD", color: "#1565C0" }} />}
+                          <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #1D1B20)" }}>{src.venueName || src.url}</Typography>
+                          {!sourceGroupByCity && src.city && <Chip size="small" label={src.city} sx={{ fontSize: 9, fontWeight: 600, height: 18, background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" }} />}
                         </Box>
-                        <Typography sx={{ fontSize: 11, color: "#9E9E9E", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                           {src.url}
                         </Typography>
                         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.5 }}>
                           <Chip size="small" label={status} sx={{ fontSize: 10, fontWeight: 600, background: statusBg, color: statusColor, height: 20 }} />
-                          <Typography sx={{ fontSize: 10, color: "#9E9E9E" }}>{src.connectorType || "screen_scraping"} · Quality: {src.sourceQualityScore || "—"}</Typography>
+                          <Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9E9E9E)" }}>{src.connectorType || "screen_scraping"} · Quality: {src.sourceQualityScore || "—"}</Typography>
                         </Box>
                         {failureReason && <Typography sx={{ fontSize: 10, color: "#E65100", mt: 0.3 }}>⚠ {failureReason}</Typography>}
                         {!failureReason && validationDetail && <Typography sx={{ fontSize: 10, color: "#E65100", mt: 0.3 }}>⚠ {validationDetail}</Typography>}
@@ -816,7 +816,7 @@ const AiAgentDetail = () => {
                             Approve
                           </Button>
                         )}
-                        <IconButton size="small" onClick={() => handleRemoveSource(src.sourceId)} sx={{ color: "#BDBDBD", "&:hover": { color: "#E53935" } }}>
+                        <IconButton size="small" onClick={() => handleRemoveSource(src.sourceId)} sx={{ color: "var(--ktd-ink-mute, #BDBDBD)", "&:hover": { color: "color-mix(in srgb, #E53935 var(--ktd-text-mix, 100%), #fff)" } }}>
                           <LinkOffIcon fontSize="small" />
                         </IconButton>
                       </Box>
@@ -840,9 +840,9 @@ const AiAgentDetail = () => {
                   .sort(([a], [b]) => a === "Uncategorized" ? 1 : b === "Uncategorized" ? -1 : a.localeCompare(b))
                   .map(([city, citySources]) => (
                     <Box key={city} sx={{ mb: 2.5 }}>
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5, pb: 0.5, borderBottom: "2px solid #E3F2FD" }}>
-                        <Typography sx={{ fontSize: 13, fontWeight: 700, color: "#1565C0" }}>{city}</Typography>
-                        <Chip size="small" label={citySources.length} sx={{ fontSize: 10, fontWeight: 700, height: 18, minWidth: 24, background: "#E3F2FD", color: "#1565C0" }} />
+                      <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5, pb: 0.5, borderBottom: "2px solid color-mix(in srgb, #E3F2FD var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))" }}>
+                        <Typography sx={{ fontSize: 13, fontWeight: 700, color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" }}>{city}</Typography>
+                        <Chip size="small" label={citySources.length} sx={{ fontSize: 10, fontWeight: 700, height: 18, minWidth: 24, background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" }} />
                       </Box>
                       {citySources.map(renderSource)}
                     </Box>
@@ -873,17 +873,17 @@ const AiAgentDetail = () => {
         </CardContent>
       </Card>
       ) : (
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
-            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#1D1B20" }}>Draft Events ({drafts.length})</Typography>
+            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>Draft Events ({drafts.length})</Typography>
             <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
               {drafts.filter(d => d.status === "draft").length > 0 && (
                 <Button
                   variant="outlined"
                   size="small"
                   onClick={() => { setDraftSelectMode(!draftSelectMode); setSelectedDraftIds(new Set()); }}
-                  sx={{ textTransform: "none", fontWeight: 600, fontSize: 12, borderRadius: 2, borderColor: draftSelectMode ? "#C62828" : "#90CAF9", color: draftSelectMode ? "#C62828" : "#1565C0", "&:hover": { borderColor: draftSelectMode ? "#B71C1C" : "#42A5F5", background: draftSelectMode ? "#FFEBEE" : "#E3F2FD" } }}
+                  sx={{ textTransform: "none", fontWeight: 600, fontSize: 12, borderRadius: 2, borderColor: draftSelectMode ? "#C62828" : "#90CAF9", color: draftSelectMode ? "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)", "&:hover": { borderColor: draftSelectMode ? "#B71C1C" : "#42A5F5", background: draftSelectMode ? "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))" } }}
                 >
                   {draftSelectMode ? "Cancel" : "Select"}
                 </Button>
@@ -903,9 +903,9 @@ const AiAgentDetail = () => {
           </Box>
           {/* Bulk action bar for selected drafts */}
           {draftSelectMode && selectedDraftIds.size > 0 && (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2, p: 1.5, background: "#E8F5E9", borderRadius: 2, border: "1px solid #A5D6A7" }}>
-              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#2E7D32" }}>{selectedDraftIds.size} selected</Typography>
-              <Button size="small" onClick={toggleDraftSelectAll} sx={{ textTransform: "none", fontSize: 11, fontWeight: 600, color: "#1565C0" }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2, p: 1.5, background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", borderRadius: 2, border: "1px solid #A5D6A7" }}>
+              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" }}>{selectedDraftIds.size} selected</Typography>
+              <Button size="small" onClick={toggleDraftSelectAll} sx={{ textTransform: "none", fontSize: 11, fontWeight: 600, color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" }}>
                 {selectedDraftIds.size === drafts.filter(d => d.status === "draft").length ? "Deselect All" : "Select All"}
               </Button>
               <Button
@@ -920,7 +920,7 @@ const AiAgentDetail = () => {
             </Box>
           )}
           {drafts.length === 0 ? (
-            <Typography sx={{ color: "#9E9E9E", fontSize: 13 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 13 }}>
               No draft events yet. When this agent runs, it will crawl sources from its linked Sourcing Agent and create draft events here for your review.
             </Typography>
           ) : (
@@ -934,7 +934,7 @@ const AiAgentDetail = () => {
                     label={`All (${drafts.length})`}
                     size="small"
                     onClick={() => { setDraftCityFilter("All"); setDraftsPage(1); }}
-                    sx={{ fontSize: 11, fontWeight: draftCityFilter === "All" ? 700 : 500, cursor: "pointer", background: draftCityFilter === "All" ? "#1565C0" : "#F5F5F5", color: draftCityFilter === "All" ? "#fff" : "#71727A", "&:hover": { background: draftCityFilter === "All" ? "#1565C0" : "#E0E0E0" } }}
+                    sx={{ fontSize: 11, fontWeight: draftCityFilter === "All" ? 700 : 500, cursor: "pointer", background: draftCityFilter === "All" ? "#1565C0" : "var(--ktd-bg, #F5F5F5)", color: draftCityFilter === "All" ? "#fff" : "var(--ktd-ink-soft, #71727A)", "&:hover": { background: draftCityFilter === "All" ? "#1565C0" : "var(--ktd-raised, #E0E0E0)" } }}
                   />
                   {citySet.map(city => {
                     const count = drafts.filter(d => (d.city || "Uncategorized") === city).length;
@@ -944,7 +944,7 @@ const AiAgentDetail = () => {
                         label={`${city} (${count})`}
                         size="small"
                         onClick={() => { setDraftCityFilter(city); setDraftsPage(1); }}
-                        sx={{ fontSize: 11, fontWeight: draftCityFilter === city ? 700 : 500, cursor: "pointer", background: draftCityFilter === city ? "#1565C0" : "#F5F5F5", color: draftCityFilter === city ? "#fff" : "#71727A", "&:hover": { background: draftCityFilter === city ? "#1565C0" : "#E0E0E0" } }}
+                        sx={{ fontSize: 11, fontWeight: draftCityFilter === city ? 700 : 500, cursor: "pointer", background: draftCityFilter === city ? "#1565C0" : "var(--ktd-bg, #F5F5F5)", color: draftCityFilter === city ? "#fff" : "var(--ktd-ink-soft, #71727A)", "&:hover": { background: draftCityFilter === city ? "#1565C0" : "var(--ktd-raised, #E0E0E0)" } }}
                       />
                     );
                   })}
@@ -968,7 +968,7 @@ const AiAgentDetail = () => {
                       size="small"
                       variant={draftGroupByCity ? "filled" : "outlined"}
                       onClick={() => setDraftGroupByCity(!draftGroupByCity)}
-                      sx={{ fontSize: 10, fontWeight: 600, cursor: "pointer", borderColor: "#90CAF9", color: draftGroupByCity ? "#fff" : "#1565C0", background: draftGroupByCity ? "#1565C0" : "transparent", "&:hover": { background: draftGroupByCity ? "#0D47A1" : "#E3F2FD" } }}
+                      sx={{ fontSize: 10, fontWeight: 600, cursor: "pointer", borderColor: "#90CAF9", color: draftGroupByCity ? "#fff" : "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)", background: draftGroupByCity ? "#1565C0" : "transparent", "&:hover": { background: draftGroupByCity ? "#0D47A1" : "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))" } }}
                     />
                   </Box>
                 </Box>
@@ -1026,7 +1026,7 @@ const AiAgentDetail = () => {
                     {draftSelectMode && !isPublished && (
                       <Box
                         onClick={(e) => toggleDraftSelect(draft.draftId, e)}
-                        sx={{ position: "absolute", top: 10, left: 10, zIndex: 2, width: 24, height: 24, borderRadius: "50%", background: isSelected ? "#4CAF50" : "rgba(255,255,255,0.9)", border: isSelected ? "2px solid #4CAF50" : "2px solid #BDBDBD", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "all 0.15s", boxShadow: "0 2px 6px rgba(0,0,0,0.15)", "&:hover": { borderColor: "#4CAF50", background: isSelected ? "#388E3C" : "rgba(255,255,255,1)" } }}
+                        sx={{ position: "absolute", top: 10, left: 10, zIndex: 2, width: 24, height: 24, borderRadius: "50%", background: isSelected ? "#4CAF50" : "var(--ktd-panel, rgba(255,255,255,0.9))", border: isSelected ? "2px solid #4CAF50" : "2px solid var(--ktd-line, #BDBDBD)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "all 0.15s", boxShadow: "0 2px 6px rgba(0,0,0,0.15)", "&:hover": { borderColor: "#4CAF50", background: isSelected ? "#388E3C" : "var(--ktd-panel, rgba(255,255,255,1))" } }}
                       >
                         {isSelected && (
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1035,12 +1035,12 @@ const AiAgentDetail = () => {
                     )}
                     <Box sx={{ cursor: isPublished ? "default" : "pointer" }}>
                     {draft.imageUrl ? (
-                      <Box sx={{ height: 140, overflow: "hidden", background: "#F5F5F5" }}>
+                      <Box sx={{ height: 140, overflow: "hidden", background: "var(--ktd-bg, #F5F5F5)" }}>
                         <img src={draft.imageUrl} alt={draft.title} style={{ width: "100%", height: "100%", objectFit: "cover", filter: isPublished ? "grayscale(0.7)" : "none" }} onError={(e) => { e.target.style.display = "none"; e.target.parentElement.style.display = "flex"; e.target.parentElement.style.alignItems = "center"; e.target.parentElement.style.justifyContent = "center"; }} />
                       </Box>
                     ) : (
-                      <Box sx={{ height: 140, background: isPublished ? "#F5F5F5" : "linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <Typography sx={{ fontSize: 32, fontWeight: 800, color: isPublished ? "#BDBDBD" : "#F09925", opacity: 0.4 }}>
+                      <Box sx={{ height: 140, background: isPublished ? "var(--ktd-bg, #F5F5F5)" : "var(--ktd-bg, linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%))", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Typography sx={{ fontSize: 32, fontWeight: 800, color: isPublished ? "var(--ktd-ink-mute, #BDBDBD)" : "#F09925", opacity: 0.4 }}>
                           {(draft.title || "E").charAt(0).toUpperCase()}
                         </Typography>
                       </Box>
@@ -1048,24 +1048,24 @@ const AiAgentDetail = () => {
                     </Box>
                     <Box sx={{ p: 2 }}>
                       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", mb: 0.5 }}>
-                        <Typography sx={{ fontSize: 14, fontWeight: 700, color: isPublished ? "#9E9E9E" : "#1D1B20", flex: 1 }}>{draft.title}</Typography>
-                        <Chip size="small" label={isPublished ? "published" : (draft.status || "draft")} sx={{ fontSize: 9, fontWeight: 600, background: isPublished ? "#E8F5E9" : "#FFF3E0", color: isPublished ? "#2E7D32" : "#F09925", height: 18, ml: 1 }} />
+                        <Typography sx={{ fontSize: 14, fontWeight: 700, color: isPublished ? "var(--ktd-ink-mute, #9E9E9E)" : "var(--ktd-ink, #1D1B20)", flex: 1 }}>{draft.title}</Typography>
+                        <Chip size="small" label={isPublished ? "published" : (draft.status || "draft")} sx={{ fontSize: 9, fontWeight: 600, background: isPublished ? "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #FFF3E0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: isPublished ? "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" : "#F09925", height: 18, ml: 1 }} />
                       </Box>
-                      <Typography sx={{ fontSize: 12, color: "#71727A" }}>
+                      <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                         {draft.date ? new Date(draft.date + (draft.date.includes("T") ? "" : "T00:00:00")).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""}{draft.time ? ` at ${(() => { const [h,m] = draft.time.split(":"); const hr = parseInt(h); return `${hr > 12 ? hr - 12 : hr || 12}:${m} ${hr >= 12 ? "PM" : "AM"}`; })()}` : ""}
                       </Typography>
-                      {draft.venue && <Typography sx={{ fontSize: 11, color: "#9E9E9E" }}>{draft.venue}</Typography>}
-                      {!draftGroupByCity && <Typography sx={{ fontSize: 11, color: draft.city ? "#1565C0" : "#BDBDBD", fontWeight: draft.city ? 600 : 400 }}>
+                      {draft.venue && <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)" }}>{draft.venue}</Typography>}
+                      {!draftGroupByCity && <Typography sx={{ fontSize: 11, color: draft.city ? "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" : "var(--ktd-ink-mute, #BDBDBD)", fontWeight: draft.city ? 600 : 400 }}>
                         {draft.city || "City unavailable"}
                       </Typography>}
-                      {draft.description && <Typography sx={{ fontSize: 11, color: "#BDBDBD", mt: 0.5 }}>{draft.description.slice(0, 80)}{draft.description.length > 80 ? "..." : ""}</Typography>}
+                      {draft.description && <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #BDBDBD)", mt: 0.5 }}>{draft.description.slice(0, 80)}{draft.description.length > 80 ? "..." : ""}</Typography>}
                       {!isPublished && (
                         <Button
                           size="small"
                           variant="outlined"
                           onClick={(e) => { e.stopPropagation(); handlePublishDraft(draft.draftId); }}
                           disabled={isPublishing}
-                          sx={{ mt: 1, textTransform: "none", fontWeight: 700, fontSize: 11, borderColor: "#4CAF50", color: "#4CAF50", borderRadius: 2, "&:hover": { borderColor: "#2E7D32", background: "#E8F5E9" } }}
+                          sx={{ mt: 1, textTransform: "none", fontWeight: 700, fontSize: 11, borderColor: "#4CAF50", color: "#4CAF50", borderRadius: 2, "&:hover": { borderColor: "#2E7D32", background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" } }}
                         >
                           {isPublishing ? "Publishing..." : "Publish"}
                         </Button>
@@ -1090,7 +1090,7 @@ const AiAgentDetail = () => {
                       <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 1, mt: 2.5 }}>
                         <Button size="small" disabled={draftsPage === 1} onClick={() => setDraftsPage((p) => p - 1)} sx={{ textTransform: "none", fontWeight: 600, color: ACCENT, minWidth: 32 }}>&laquo; Prev</Button>
                         {Array.from({ length: Math.ceil(filtered.length / 10) }, (_, i) => (
-                          <Button key={i} size="small" onClick={() => setDraftsPage(i + 1)} sx={{ minWidth: 32, fontWeight: draftsPage === i + 1 ? 800 : 500, color: draftsPage === i + 1 ? "#fff" : "#71727A", background: draftsPage === i + 1 ? ACCENT : "transparent", borderRadius: 1.5, "&:hover": { background: draftsPage === i + 1 ? ACCENT : "#F5F5F5" } }}>
+                          <Button key={i} size="small" onClick={() => setDraftsPage(i + 1)} sx={{ minWidth: 32, fontWeight: draftsPage === i + 1 ? 800 : 500, color: draftsPage === i + 1 ? "#fff" : "var(--ktd-ink-soft, #71727A)", background: draftsPage === i + 1 ? ACCENT : "transparent", borderRadius: 1.5, "&:hover": { background: draftsPage === i + 1 ? ACCENT : "var(--ktd-bg, #F5F5F5)" } }}>
                             {i + 1}
                           </Button>
                         ))}
@@ -1113,9 +1113,9 @@ const AiAgentDetail = () => {
                 .sort(([a], [b]) => a === "Uncategorized" ? 1 : b === "Uncategorized" ? -1 : a.localeCompare(b))
                 .map(([city, cityDrafts]) => (
                   <Box key={city} sx={{ mb: 3 }}>
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5, pb: 0.5, borderBottom: "2px solid #E3F2FD" }}>
-                      <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1565C0" }}>{city}</Typography>
-                      <Chip size="small" label={cityDrafts.length} sx={{ fontSize: 10, fontWeight: 700, height: 18, minWidth: 24, background: "#E3F2FD", color: "#1565C0" }} />
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5, pb: 0.5, borderBottom: "2px solid color-mix(in srgb, #E3F2FD var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))" }}>
+                      <Typography sx={{ fontSize: 14, fontWeight: 700, color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" }}>{city}</Typography>
+                      <Chip size="small" label={cityDrafts.length} sx={{ fontSize: 10, fontWeight: 700, height: 18, minWidth: 24, background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" }} />
                     </Box>
                     <Grid container spacing={2}>
                       {cityDrafts.map(renderDraftCard)}
@@ -1130,10 +1130,10 @@ const AiAgentDetail = () => {
       )}
 
       {/* Danger Zone */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #FFCDD2" }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid color-mix(in srgb, #FFCDD2 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))" }}>
         <CardContent sx={{ p: 3 }}>
-          <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#C62828", mb: 1 }}>Danger Zone</Typography>
-          <Typography sx={{ fontSize: 13, color: "#71727A", mb: 2 }}>Permanently delete this agent and all its configuration. This cannot be undone.</Typography>
+          <Typography sx={{ fontWeight: 700, fontSize: 16, color: "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)", mb: 1 }}>Danger Zone</Typography>
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>Permanently delete this agent and all its configuration. This cannot be undone.</Typography>
           <Button variant="outlined" color="error" startIcon={<DeleteOutlineIcon />} onClick={handleDelete} sx={{ textTransform: "none", fontWeight: 700, borderRadius: 2 }}>
             Delete Agent
           </Button>

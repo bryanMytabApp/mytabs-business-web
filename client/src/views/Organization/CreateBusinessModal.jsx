@@ -63,12 +63,12 @@ const CreateBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
       background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000,
     }} onClick={resetAndClose}>
       <div style={{
-        background: '#fff', borderRadius: 16, padding: 32, width: 520, maxWidth: '90vw',
+        background: 'var(--ktd-panel, #fff)', borderRadius: 16, padding: 32, width: 520, maxWidth: '90vw',
         boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
       }} onClick={(e) => e.stopPropagation()}>
 
         <h2 style={{ fontFamily: 'Outfit', fontSize: 20, fontWeight: 700, marginBottom: 4 }}>Add a business account</h2>
-        <p style={{ fontFamily: 'Outfit', fontSize: 13, color: '#71727A', marginBottom: 20 }}>
+        <p style={{ fontFamily: 'Outfit', fontSize: 13, color: 'var(--ktd-ink-soft, #71727A)', marginBottom: 20 }}>
           You can add a business account to your organization either by creating an account or by inviting one or more existing business accounts to join.
         </p>
 
@@ -78,19 +78,19 @@ const CreateBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
             onClick={() => setMode("create")}
             style={{
               flex: 1, padding: '16px', borderRadius: 8, cursor: 'pointer',
-              border: mode === "create" ? '2px solid #F09925' : '1.5px solid #E0E0E0',
-              background: mode === "create" ? '#FFF8F0' : '#fff',
+              border: mode === "create" ? '2px solid #F09925' : '1.5px solid var(--ktd-line, #E0E0E0)',
+              background: mode === "create" ? 'color-mix(in srgb, #FFF8F0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
               <div style={{
                 width: 20, height: 20, borderRadius: '50%',
-                border: mode === "create" ? '6px solid #F09925' : '2px solid #ccc',
+                border: mode === "create" ? '6px solid #F09925' : '2px solid var(--ktd-line, #ccc)',
                 boxSizing: 'border-box',
               }} />
               <span style={{ fontFamily: 'Outfit', fontSize: 14, fontWeight: 600 }}>Create a business account</span>
             </div>
-            <p style={{ fontFamily: 'Outfit', fontSize: 12, color: '#71727A', margin: '0 0 0 30px' }}>
+            <p style={{ fontFamily: 'Outfit', fontSize: 12, color: 'var(--ktd-ink-soft, #71727A)', margin: '0 0 0 30px' }}>
               Create a business account that is added to your organization.
             </p>
           </div>
@@ -99,19 +99,19 @@ const CreateBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
             onClick={() => setMode("invite")}
             style={{
               flex: 1, padding: '16px', borderRadius: 8, cursor: 'pointer',
-              border: mode === "invite" ? '2px solid #F09925' : '1.5px solid #E0E0E0',
-              background: mode === "invite" ? '#FFF8F0' : '#fff',
+              border: mode === "invite" ? '2px solid #F09925' : '1.5px solid var(--ktd-line, #E0E0E0)',
+              background: mode === "invite" ? 'color-mix(in srgb, #FFF8F0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
               <div style={{
                 width: 20, height: 20, borderRadius: '50%',
-                border: mode === "invite" ? '6px solid #F09925' : '2px solid #ccc',
+                border: mode === "invite" ? '6px solid #F09925' : '2px solid var(--ktd-line, #ccc)',
                 boxSizing: 'border-box',
               }} />
               <span style={{ fontFamily: 'Outfit', fontSize: 14, fontWeight: 600 }}>Invite an existing business account</span>
             </div>
-            <p style={{ fontFamily: 'Outfit', fontSize: 12, color: '#71727A', margin: '0 0 0 30px' }}>
+            <p style={{ fontFamily: 'Outfit', fontSize: 12, color: 'var(--ktd-ink-soft, #71727A)', margin: '0 0 0 30px' }}>
               Send a request to the owner of the account. If they accept, the account joins the organization.
             </p>
           </div>
@@ -125,7 +125,7 @@ const CreateBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
               <input
                 type="text" value={name} onChange={(e) => setName(e.target.value)}
                 placeholder="Business account name"
-                style={{ width: '100%', padding: '12px 14px', borderRadius: 8, border: '1px solid #E0E0E0', fontSize: 14, fontFamily: 'Outfit', boxSizing: 'border-box' }}
+                style={{ width: '100%', padding: '12px 14px', borderRadius: 8, border: '1px solid var(--ktd-line, #E0E0E0)', fontSize: 14, fontFamily: 'Outfit', boxSizing: 'border-box' }}
               />
             </div>
           </div>
@@ -134,7 +134,7 @@ const CreateBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
         {mode === "invite" && (
           <div>
             <h3 style={{ fontFamily: 'Outfit', fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Invite one or more existing business accounts to join your organization</h3>
-            <p style={{ fontFamily: 'Outfit', fontSize: 13, fontWeight: 600, color: '#1a1a1a', marginBottom: 8 }}>Email address or account ID of the business accounts to invite</p>
+            <p style={{ fontFamily: 'Outfit', fontSize: 13, fontWeight: 600, color: 'var(--ktd-ink, #1a1a1a)', marginBottom: 8 }}>Email address or account ID of the business accounts to invite</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {(email ? email.split('\n') : ['']).map((val, idx) => (
                 <input
@@ -147,25 +147,25 @@ const CreateBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
                     setEmail(lines.join('\n'));
                   }}
                   placeholder="account@example.org or 111122223333"
-                  style={{ width: '100%', padding: '12px 14px', borderRadius: 8, border: '1px solid #E0E0E0', fontSize: 14, fontFamily: 'Outfit', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '12px 14px', borderRadius: 8, border: '1px solid var(--ktd-line, #E0E0E0)', fontSize: 14, fontFamily: 'Outfit', boxSizing: 'border-box' }}
                 />
               ))}
               <button
                 type="button"
                 onClick={() => setEmail(email + '\n')}
-                style={{ alignSelf: 'flex-start', padding: '6px 14px', borderRadius: 20, border: '1px solid #1976D2', background: 'none', color: '#1976D2', fontFamily: 'Outfit', fontSize: 12, fontWeight: 500, cursor: 'pointer' }}
+                style={{ alignSelf: 'flex-start', padding: '6px 14px', borderRadius: 20, border: '1px solid #1976D2', background: 'none', color: 'color-mix(in srgb, #1976D2 var(--ktd-text-mix, 100%), #fff)', fontFamily: 'Outfit', fontSize: 12, fontWeight: 500, cursor: 'pointer' }}
               >
                 Add another account
               </button>
             </div>
 
             <div style={{ marginTop: 20 }}>
-              <p style={{ fontFamily: 'Outfit', fontSize: 14, fontWeight: 600, color: '#1a1a1a', marginBottom: 4 }}>Message to include in the invitation email message – <em style={{ fontWeight: 400 }}>optional</em></p>
-              <p style={{ fontFamily: 'Outfit', fontSize: 12, color: '#71727A', marginBottom: 8 }}>This text is included in the email message sent to the owners of the invited business accounts.</p>
+              <p style={{ fontFamily: 'Outfit', fontSize: 14, fontWeight: 600, color: 'var(--ktd-ink, #1a1a1a)', marginBottom: 4 }}>Message to include in the invitation email message – <em style={{ fontWeight: 400 }}>optional</em></p>
+              <p style={{ fontFamily: 'Outfit', fontSize: 12, color: 'var(--ktd-ink-soft, #71727A)', marginBottom: 8 }}>This text is included in the email message sent to the owners of the invited business accounts.</p>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                style={{ width: '100%', minHeight: 100, padding: '10px 12px', borderRadius: 8, border: '1px solid #E0E0E0', fontFamily: 'Outfit', fontSize: 13, resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
+                style={{ width: '100%', minHeight: 100, padding: '10px 12px', borderRadius: 8, border: '1px solid var(--ktd-line, #E0E0E0)', fontFamily: 'Outfit', fontSize: 13, resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
               />
             </div>
           </div>
@@ -175,7 +175,7 @@ const CreateBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>
           <button
             onClick={resetAndClose}
-            style={{ padding: '10px 24px', background: 'none', border: 'none', fontFamily: 'Outfit', fontSize: 14, color: '#71727A', cursor: 'pointer', textTransform: 'uppercase', letterSpacing: 0.5 }}
+            style={{ padding: '10px 24px', background: 'none', border: 'none', fontFamily: 'Outfit', fontSize: 14, color: 'var(--ktd-ink-soft, #71727A)', cursor: 'pointer', textTransform: 'uppercase', letterSpacing: 0.5 }}
           >
             Cancel
           </button>

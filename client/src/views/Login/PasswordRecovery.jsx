@@ -8,6 +8,7 @@ import {requestResetPassword, confirmResetPassword} from "../../services/authSer
 import chevronIcon from "../../assets/atoms/chevron.svg";
 import styles from "./PasswordRecovery.module.css";
 import { PasswordStrengthTable } from "../../components/PasswordStrengthTable";
+import ThemeToggle from '../../theme/ThemeToggle';
 
 
 export default function PasswordRecovery() {
@@ -199,6 +200,7 @@ export default function PasswordRecovery() {
         <Link to='/' className='Mobile-auth-header__logo' aria-label='Home'>
           <img src={logo} alt='My Tabs' />
         </Link>
+        <ThemeToggle className='Mobile-auth-header__theme' />
         <button
           type='button'
           className='Mobile-auth-header__back'
@@ -238,7 +240,7 @@ export default function PasswordRecovery() {
           </span>
         </div>
         <form className={part === 2 ? "Body-categories" : "Body"}>
-          <div className='Account-details' style={{color: "black"}}>
+          <div className='Account-details' style={{color: "var(--ktd-ink, black)"}}>
             {firstHeaderText[part]}
           </div>
           {part === 0 && (

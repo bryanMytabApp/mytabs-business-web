@@ -219,13 +219,13 @@ export default function SSOLogin({ onSuccess, onError, onBack }) {
         <IconButton onClick={handleBack} size="small" aria-label="Go back">
           <ArrowBackIcon fontSize="small" />
         </IconButton>
-        <BusinessIcon sx={{ color: "#5C6BC0", fontSize: 20 }} />
+        <BusinessIcon sx={{ color: "color-mix(in srgb, #5C6BC0 var(--ktd-text-mix, 100%), #fff)", fontSize: 20 }} />
         <Typography
           variant="subtitle1"
           sx={{
             fontFamily: "Outfit, sans-serif",
             fontWeight: 600,
-            color: "#2C2C2C",
+            color: "var(--ktd-ink, #2C2C2C)",
             fontSize: "16px",
           }}
         >
@@ -248,7 +248,7 @@ export default function SSOLogin({ onSuccess, onError, onBack }) {
               variant="body2"
               sx={{
                 fontFamily: "Outfit, sans-serif",
-                color: "#555",
+                color: "var(--ktd-ink-soft, #555)",
                 fontSize: "13px",
               }}
             >
@@ -308,7 +308,7 @@ export default function SSOLogin({ onSuccess, onError, onBack }) {
               variant="body2"
               sx={{
                 fontFamily: "Outfit, sans-serif",
-                color: "#555",
+                color: "var(--ktd-ink-soft, #555)",
                 fontSize: "13px",
               }}
             >
@@ -364,7 +364,7 @@ export default function SSOLogin({ onSuccess, onError, onBack }) {
               onClick={loading ? undefined : handleResendCode}
               sx={{
                 fontFamily: "Outfit, sans-serif",
-                color: "#5C6BC0",
+                color: "color-mix(in srgb, #5C6BC0 var(--ktd-text-mix, 100%), #fff)",
                 fontSize: "13px",
                 textAlign: "center",
                 cursor: loading ? "default" : "pointer",

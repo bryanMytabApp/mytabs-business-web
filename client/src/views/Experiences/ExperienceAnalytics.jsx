@@ -157,10 +157,10 @@ const ExperienceAnalytics = () => {
       {/* Header */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: "#0d1b35" }}>
+          <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #0d1b35)" }}>
             Engagement <span style={{ color: ACCENT }}>Analytics</span>
           </Typography>
-          <Typography sx={{ color: "#9E9E9E", fontSize: 11, fontFamily: "monospace", mt: 0.25 }}>
+          <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 11, fontFamily: "monospace", mt: 0.25 }}>
             {engagementCode || `ENG-${experienceId?.replace(/-/g, "").substring(0, 4).toUpperCase()}-${experienceId?.replace(/-/g, "").substring(4, 8).toUpperCase()}`}
           </Typography>
         </Box>
@@ -170,7 +170,7 @@ const ExperienceAnalytics = () => {
       <Box sx={{ display: "flex", gap: 3 }}>
         {/* Left Sidebar — Desktop only */}
         <Box sx={{ display: { xs: "none", md: "block" }, width: 200, flexShrink: 0 }}>
-          <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", position: "sticky", top: 24 }}>
+          <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", position: "sticky", top: 24 }}>
             <CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
               {[
                 { label: "Live Dashboard", icon: <EmojiEventsOutlinedIcon fontSize="small" />, onClick: () => navigate(`/admin/my-events/${eventId}/experiences/${experienceId}/live`) },
@@ -187,12 +187,12 @@ const ExperienceAnalytics = () => {
                   sx={{
                     display: "flex", alignItems: "center", gap: 1.5, px: 2, py: 1.5,
                     cursor: "pointer",
-                    color: "#4A4A4A", fontSize: 13, fontWeight: 500,
+                    color: "var(--ktd-ink, #4A4A4A)", fontSize: 13, fontWeight: 500,
                     transition: "background 0.15s",
-                    "&:hover": { background: "#F5F5F5" },
+                    "&:hover": { background: "var(--ktd-bg, #F5F5F5)" },
                   }}
                 >
-                  <Box sx={{ color: "#71727A", display: "flex", alignItems: "center" }}>{item.icon}</Box>
+                  <Box sx={{ color: "var(--ktd-ink-soft, #71727A)", display: "flex", alignItems: "center" }}>{item.icon}</Box>
                   <Typography sx={{ fontSize: 13, fontWeight: 500 }}>{item.label}</Typography>
                 </Box>
               ))}
@@ -212,17 +212,17 @@ const ExperienceAnalytics = () => {
             sx={{
               p: 2.5,
               borderRadius: 3,
-              border: "1px solid rgba(0,0,0,0.08)",
+              border: "1px solid var(--ktd-line, rgba(0,0,0,0.08))",
               display: "flex",
               flexDirection: "column",
               gap: 1,
             }}
           >
             <Box sx={{ color: ACCENT, display: "flex", alignItems: "center" }}>{m.icon}</Box>
-            <Typography variant="caption" sx={{ fontWeight: 700, color: "#6a7f9a", textTransform: "uppercase", letterSpacing: "0.08em", fontSize: 10 }}>
+            <Typography variant="caption" sx={{ fontWeight: 700, color: "var(--ktd-ink-mute, #6a7f9a)", textTransform: "uppercase", letterSpacing: "0.08em", fontSize: 10 }}>
               {m.label}
             </Typography>
-            <Typography variant="h5" sx={{ fontWeight: 900, color: "#0d1b35" }}>
+            <Typography variant="h5" sx={{ fontWeight: 900, color: "var(--ktd-ink, #0d1b35)" }}>
               {m.value}
             </Typography>
           </Paper>
@@ -250,10 +250,10 @@ const ExperienceAnalytics = () => {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
             <Box sx={{ fontSize: 24 }}>🏆</Box>
             <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "#0d1b35" }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "var(--ktd-ink, #0d1b35)" }}>
                 Draw Complete
               </Typography>
-              <Typography variant="caption" sx={{ color: "#6a7f9a" }}>
+              <Typography variant="caption" sx={{ color: "var(--ktd-ink-mute, #6a7f9a)" }}>
                 {drawStatus.drawings[0]?.winners?.[0]?.attendeeName || drawStatus.drawings[0]?.winners?.[0]?.entryCode || "Winner selected"}
               </Typography>
             </Box>
@@ -293,8 +293,8 @@ const ExperienceAnalytics = () => {
       {/* Charts Grid */}
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "2fr 1fr" }, gap: 3 }}>
         {/* Entries Over Time — LineChart */}
-        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid rgba(0,0,0,0.08)" }}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "#0d1b35" }}>
+        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid var(--ktd-line, rgba(0,0,0,0.08))" }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "var(--ktd-ink, #0d1b35)" }}>
             Entries Over Time
           </Typography>
           {entriesOverTime.length > 0 ? (
@@ -322,8 +322,8 @@ const ExperienceAnalytics = () => {
         </Paper>
 
         {/* Entry Channels — PieChart */}
-        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid rgba(0,0,0,0.08)" }}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "#0d1b35" }}>
+        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid var(--ktd-line, rgba(0,0,0,0.08))" }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "var(--ktd-ink, #0d1b35)" }}>
             Entry Channels
           </Typography>
           {entryChannels.length > 0 ? (
@@ -357,8 +357,8 @@ const ExperienceAnalytics = () => {
       </Box>
 
       {/* Demographics by Ticket Type — BarChart */}
-      <Paper elevation={0} sx={{ p: 3, mt: 3, borderRadius: 3, border: "1px solid rgba(0,0,0,0.08)" }}>
-        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "#0d1b35" }}>
+      <Paper elevation={0} sx={{ p: 3, mt: 3, borderRadius: 3, border: "1px solid var(--ktd-line, rgba(0,0,0,0.08))" }}>
+        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: "var(--ktd-ink, #0d1b35)" }}>
           Demographics by Ticket Type
         </Typography>
         {demographics.length > 0 ? (

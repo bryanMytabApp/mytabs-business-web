@@ -208,7 +208,7 @@ const ServiceLanding = () => {
                 <p className={styles.ctaCardDesc} style={{ marginBottom: 24 }}>
                   This service is currently in development. We'll notify you when it's available.
                 </p>
-                <div style={{ padding: "12px 24px", borderRadius: 12, background: "rgba(0,119,204,0.08)", color: "#0077cc", fontSize: 14, fontWeight: 700, display: "inline-block" }}>
+                <div style={{ padding: "12px 24px", borderRadius: 12, background: "rgba(0,119,204,0.08)", color: "color-mix(in srgb, #0077cc var(--ktd-text-mix, 100%), #fff)", fontSize: 14, fontWeight: 700, display: "inline-block" }}>
                   Stay Tuned
                 </div>
               </div>
@@ -218,7 +218,7 @@ const ServiceLanding = () => {
 
               {requestSubmitted ? (
                 <>
-                  <p className={styles.ctaCardDesc} style={{color: '#2E7D32'}}>
+                  <p className={styles.ctaCardDesc} style={{color: 'color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)'}}>
                     ✓ Your request has been submitted! Our team will review it and get back to you shortly.
                   </p>
                 </>
@@ -235,7 +235,7 @@ const ServiceLanding = () => {
                     <div style={{ textAlign: 'left', width: '100%' }}>
                       {/* Billing Cycle Toggle */}
                       <label style={{ fontWeight: 600, fontSize: 14, display: 'block', marginBottom: 8 }}>Billing plan</label>
-                      <div style={{ display: 'flex', gap: 0, marginBottom: 16, borderRadius: 10, overflow: 'hidden', border: '1px solid #E0E0E0' }}>
+                      <div style={{ display: 'flex', gap: 0, marginBottom: 16, borderRadius: 10, overflow: 'hidden', border: '1px solid var(--ktd-line, #E0E0E0)' }}>
                         {["monthly", "quarterly", "yearly"].map((cycle) => (
                           <button
                             key={cycle}
@@ -244,9 +244,9 @@ const ServiceLanding = () => {
                             style={{
                               flex: 1, padding: '10px 0', border: 'none', cursor: 'pointer',
                               fontSize: 13, fontWeight: 600, transition: 'all 0.2s',
-                              background: billingCycle === cycle ? '#F09925' : '#fff',
-                              color: billingCycle === cycle ? '#fff' : '#71727A',
-                              borderRight: cycle !== 'yearly' ? '1px solid #E0E0E0' : 'none',
+                              background: billingCycle === cycle ? '#F09925' : 'var(--ktd-panel, #fff)',
+                              color: billingCycle === cycle ? '#fff' : 'var(--ktd-ink-soft, #71727A)',
+                              borderRight: cycle !== 'yearly' ? '1px solid var(--ktd-line, #E0E0E0)' : 'none',
                             }}
                           >
                             {cycle.charAt(0).toUpperCase() + cycle.slice(1)}
@@ -267,7 +267,7 @@ const ServiceLanding = () => {
                             height: 6, cursor: 'pointer',
                           }}
                         />
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#71727A', marginTop: 4 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--ktd-ink-soft, #71727A)', marginTop: 4 }}>
                           <span>2</span>
                           <span>50</span>
                           <span>100</span>
@@ -277,20 +277,20 @@ const ServiceLanding = () => {
                         </div>
                         <div style={{
                           marginTop: 12, padding: '12px 16px', borderRadius: 10,
-                          background: 'linear-gradient(135deg, #FFF8E1, #FFF3E0)',
-                          border: '1px solid #FFE0B2', textAlign: 'center',
+                          background: 'var(--ktd-bg, linear-gradient(135deg, #FFF8E1, #FFF3E0))',
+                          border: '1px solid color-mix(in srgb, #FFE0B2 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))', textAlign: 'center',
                         }}>
                           <span style={{ fontSize: 16, fontWeight: 700, color: '#E65100' }}>
                             {locationCount} business{locationCount > 1 ? 'es' : ''}
                           </span>
-                          <span style={{ fontSize: 14, color: '#71727A', marginLeft: 8 }}>·</span>
-                          <span style={{ fontSize: 20, fontWeight: 700, color: '#1D1B20', marginLeft: 8 }}>
+                          <span style={{ fontSize: 14, color: 'var(--ktd-ink-soft, #71727A)', marginLeft: 8 }}>·</span>
+                          <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--ktd-ink, #1D1B20)', marginLeft: 8 }}>
                             ${price.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                           </span>
-                          <span style={{ fontSize: 13, color: '#71727A' }}>{intervalLabel[billingCycle]}</span>
+                          <span style={{ fontSize: 13, color: 'var(--ktd-ink-soft, #71727A)' }}>{intervalLabel[billingCycle]}</span>
                         </div>
                         {locationCount > 25 && (
-                          <p style={{ fontSize: 11, color: '#71727A', marginTop: 6, lineHeight: 1.4 }}>
+                          <p style={{ fontSize: 11, color: 'var(--ktd-ink-soft, #71727A)', marginTop: 6, lineHeight: 1.4 }}>
                             Example pricing. Replaces individual business subscriptions.
                             <span style={{ display: 'block', marginTop: 3, color: '#E65100', fontWeight: 600 }}>
                               25+ businesses may qualify for custom contract rates.
@@ -307,7 +307,7 @@ const ServiceLanding = () => {
                         onChange={(e) => setRequestMessage(e.target.value)}
                         style={{
                           width: '100%', minHeight: 60, padding: 12, borderRadius: 8,
-                          border: '1px solid #E0E0E0', fontSize: 14, fontFamily: 'inherit',
+                          border: '1px solid var(--ktd-line, #E0E0E0)', fontSize: 14, fontFamily: 'inherit',
                           resize: 'vertical', marginBottom: 4, boxSizing: 'border-box',
                         }}
                       />

@@ -362,7 +362,7 @@ const MTBTicketsEditor = ({ tickets = [], setTickets, handleContinue, showNext }
                       style={{
                         width: '20px',
                         height: '20px',
-                        background: 'white',
+                        background: 'var(--ktd-panel, white)',
                         borderRadius: '50%',
                         cursor: 'pointer',
                         boxShadow: '0px 0px 0px 4px #98A2B324',
@@ -386,7 +386,7 @@ const MTBTicketsEditor = ({ tickets = [], setTickets, handleContinue, showNext }
                         }
                         style={{
                           fontWeight: 800,
-                          color: ticket.error ? 'red' : ticketSelectedIndex === index ? '#00AAD6' : '#514F4F',
+                          color: ticket.error ? 'red' : ticketSelectedIndex === index ? '#00AAD6' : 'var(--ktd-ink-soft, #514F4F)',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           whiteSpace: 'nowrap',
@@ -630,24 +630,24 @@ const MTBTicketsEditor = ({ tickets = [], setTickets, handleContinue, showNext }
             </span>
           )}
           
-          <div style={{ width: '35%', height: '100%', display: 'flex', flexDirection: 'column', padding: '20px', background: '#FCFCFC', borderRadius: '10px', boxShadow: '0px 4.679279327392578px 9.358558654785156px 0px #32324702' }}>
+          <div style={{ width: '35%', height: '100%', display: 'flex', flexDirection: 'column', padding: '20px', background: 'var(--ktd-panel, #FCFCFC)', borderRadius: '10px', boxShadow: '0px 4.679279327392578px 9.358558654785156px 0px #32324702' }}>
             <div className={styles.title} style={{ marginBottom: '10px', fontWeight: 700, color: '#00AAD6' }}>
               Customer Preview
             </div>
-            <div style={{ background: 'white', borderRadius: '10px', padding: '15px', minHeight: '200px', border: '1px solid #E0E0E0' }}>
+            <div style={{ background: 'var(--ktd-panel, white)', borderRadius: '10px', padding: '15px', minHeight: '200px', border: '1px solid var(--ktd-line, #E0E0E0)' }}>
               {tickets[ticketSelectedIndex]?.option === 'Tickets with Tabs' && (
                 <div>
-                  <div style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 700, marginBottom: '10px', color: '#514F4F' }}>
+                  <div style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 700, marginBottom: '10px', color: 'var(--ktd-ink-soft, #514F4F)' }}>
                     {tickets[ticketSelectedIndex].type || 'Ticket Name'}
                   </div>
                   <div style={{ fontFamily: 'Outfit', fontSize: '16px', marginBottom: '5px', color: '#00AAD6' }}>
                     ${tickets[ticketSelectedIndex].price || '0.00'}
                   </div>
-                  <div style={{ fontFamily: 'Outfit', fontSize: '14px', color: '#8F8F8F', marginBottom: '10px' }}>
+                  <div style={{ fontFamily: 'Outfit', fontSize: '14px', color: 'var(--ktd-ink-mute, #8F8F8F)', marginBottom: '10px' }}>
                     {tickets[ticketSelectedIndex].category || 'General Admission'}
                   </div>
                   {tickets[ticketSelectedIndex]?.perPersonLimit && (
-                    <div style={{ fontFamily: 'Outfit', fontSize: '12px', color: '#8F8F8F' }}>
+                    <div style={{ fontFamily: 'Outfit', fontSize: '12px', color: 'var(--ktd-ink-mute, #8F8F8F)' }}>
                       Limit: {tickets[ticketSelectedIndex]?.perPersonLimit} per person
                     </div>
                   )}
@@ -681,7 +681,7 @@ const MTBTicketsEditor = ({ tickets = [], setTickets, handleContinue, showNext }
               )}
               {tickets[ticketSelectedIndex]?.option === 'No Ticketing Needed' && (
                 <div>
-                  <div style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 700, marginBottom: '10px', color: '#514F4F' }}>
+                  <div style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 700, marginBottom: '10px', color: 'var(--ktd-ink-soft, #514F4F)' }}>
                     {tickets[ticketSelectedIndex].type || 'Event Entry'}
                   </div>
                   <div style={{ fontFamily: 'Outfit', fontSize: '16px', color: '#00AAD6', marginBottom: '10px' }}>
@@ -693,7 +693,7 @@ const MTBTicketsEditor = ({ tickets = [], setTickets, handleContinue, showNext }
               )}
               {tickets[ticketSelectedIndex]?.option === 'External Ticket Links' && (
                 <div>
-                  <div style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 700, marginBottom: '10px', color: '#514F4F' }}>
+                  <div style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 700, marginBottom: '10px', color: 'var(--ktd-ink-soft, #514F4F)' }}>
                     {tickets[ticketSelectedIndex].type || 'External Tickets'}
                   </div>
                   {tickets[ticketSelectedIndex]?.link1 && (

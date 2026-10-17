@@ -35,6 +35,32 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>My Tabs</title>
+    <!-- Apply the light/dark theme before first paint (see src/theme/) so
+         there is no flash: a ?theme=light|dark link from mytabs.app wins, then
+         the tabs_theme cookie, then dark. The param is taken off the URL here,
+         before the router starts, and handed to the app on
+         window.__tabsThemeParam to save. -->
+    <script>
+      (function () {
+        var t = null;
+        try {
+          var params = new URLSearchParams(location.search);
+          var p = params.get("theme");
+          if (params.has("theme")) {
+            if (p === "light" || p === "dark") t = window.__tabsThemeParam = p;
+            params.delete("theme");
+            var q = params.toString();
+            history.replaceState(history.state, "", location.pathname + (q ? "?" + q : "") + location.hash);
+          }
+        } catch (e) {}
+        if (!t) {
+          var m = document.cookie.match(/(?:^|; )tabs_theme=(light|dark)/);
+          t = m ? m[1] : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      })();
+    </script>
     <!-- Google Maps Places loaded lazily by loadGoogleMaps() in utils/googleMaps.js
          to avoid blocking every page load and hitting API rate limits. -->
     <style>

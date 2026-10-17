@@ -192,7 +192,7 @@ const QrAssociationControl = memo(({ checkpoint, idx, error, onAssociate }) => {
   const code = checkpoint.checkpointCode ?? "";
   return (
     <Box>
-      <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#374151", mb: 0.5 }}>
+      <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
         QR Checkpoint Code
       </Typography>
       <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
@@ -201,10 +201,10 @@ const QrAssociationControl = memo(({ checkpoint, idx, error, onAssociate }) => {
             icon={<CheckCircleOutlineIcon />}
             label={code}
             data-testid={`checkpoint-code-${idx}`}
-            sx={{ background: "#E8F5E9", color: "#2E7D32", fontWeight: 700, fontFamily: "monospace" }}
+            sx={{ background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)", fontWeight: 700, fontFamily: "monospace" }}
           />
         ) : (
-          <Typography sx={{ fontSize: 12, color: "#9CA3AF" }} data-testid={`checkpoint-code-empty-${idx}`}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)" }} data-testid={`checkpoint-code-empty-${idx}`}>
             No code associated
           </Typography>
         )}
@@ -251,7 +251,7 @@ const CheckpointEditor = memo(
     return (
       <Box
         data-testid={`checkpoint-editor-${idx}`}
-        sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+        sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -562,7 +562,7 @@ const TreasureHuntConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Checkpoints ({form.checkpoints.length}/{LIMITS.MAX_CHECKPOINTS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Define each physical checkpoint attendees will find. Associate a QR code, write a location hint, and set a point value. In sequential mode, set the order attendees must find them.
       </Typography>
 
@@ -610,12 +610,12 @@ const TreasureHuntConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Hunt Settings & Review
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Choose how the hunt runs, when attendees are marked complete, the optional completion bonus and time limit, then save the configuration to this experience.
       </Typography>
 
       {/* Hunt mode (Requirement 10.3). */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
         <FormControl size="small" sx={{ minWidth: 260 }} error={!!errors["huntMode"]}>
           <InputLabel id="hunt-mode-label">Hunt Mode</InputLabel>
           <Select
@@ -640,7 +640,7 @@ const TreasureHuntConfig = () => {
       </Box>
 
       {/* Completion threshold (Requirement 10.3). */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
         <TextField
           size="small"
           type="number"
@@ -658,7 +658,7 @@ const TreasureHuntConfig = () => {
       </Box>
 
       {/* Completion bonus (Requirement 10.3). */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
         <FormControlLabel
           control={
             <Switch
@@ -671,7 +671,7 @@ const TreasureHuntConfig = () => {
           label={
             <Box>
               <Typography sx={{ fontSize: 14, fontWeight: 700 }}>Completion Bonus</Typography>
-              <Typography sx={{ fontSize: 12, color: "#6B7280" }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                 Award bonus points to attendees who complete the hunt.
               </Typography>
             </Box>
@@ -695,7 +695,7 @@ const TreasureHuntConfig = () => {
       </Box>
 
       {/* Optional time limit (Requirement 10.3). */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
         <FormControlLabel
           control={
             <Switch
@@ -708,7 +708,7 @@ const TreasureHuntConfig = () => {
           label={
             <Box>
               <Typography sx={{ fontSize: 14, fontWeight: 700 }}>Time Limit</Typography>
-              <Typography sx={{ fontSize: 12, color: "#6B7280" }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                 Close the hunt a set number of minutes after it goes live.
               </Typography>
             </Box>
@@ -732,16 +732,16 @@ const TreasureHuntConfig = () => {
       </Box>
 
       {/* Review summary. */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.checkpoints.length} checkpoint{form.checkpoints.length === 1 ? "" : "s"} ·{" "}
           {form.huntMode === "sequential" ? "Sequential" : "Free-roam"}
         </Typography>
         {form.checkpoints.map((cp, idx) => (
-          <Typography key={cp.id} sx={{ fontSize: 13, color: "#374151" }}>
+          <Typography key={cp.id} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
             {sequential ? `${cp.sequencePosition}.` : `${idx + 1}.`}{" "}
             {cp.hint || `Checkpoint ${idx + 1}`}{" "}
-            <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+            <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
               ({cp.pointValue} pts)
             </Typography>
           </Typography>
@@ -780,10 +780,10 @@ const TreasureHuntConfig = () => {
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 3 }}>
         <PlaceOutlinedIcon sx={{ color: ACCENT, fontSize: 28 }} />
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+          <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             Configure Treasure Hunt
           </Typography>
-          <Typography sx={{ color: "#71727A", fontSize: 13 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
             Create a location-based scavenger hunt using QR codes placed around your venue.
           </Typography>
         </Box>
@@ -802,8 +802,8 @@ const TreasureHuntConfig = () => {
               cursor: "pointer",
               fontSize: 13,
               fontWeight: 700,
-              color: activeStep === i ? "#fff" : "#6B7280",
-              background: activeStep === i ? ACCENT : "#F3F4F6",
+              color: activeStep === i ? "#fff" : "var(--ktd-ink-soft, #6B7280)",
+              background: activeStep === i ? ACCENT : "var(--ktd-bg, #F3F4F6)",
             }}
           >
             {i + 1}. {label}
@@ -821,7 +821,7 @@ const TreasureHuntConfig = () => {
               ? navigate(`/admin/my-events/${eventId}/experiences`)
               : setActiveStep(activeStep - 1)
           }
-          sx={{ textTransform: "none", color: "#6B7280" }}
+          sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #6B7280)" }}
         >
           {activeStep === 0 ? "Cancel" : "← Back"}
         </Button>

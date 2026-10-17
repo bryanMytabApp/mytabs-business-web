@@ -30,8 +30,8 @@ const businessTypes = [
 
 const inputStyle = {
   width: '100%', padding: '10px 14px', borderRadius: '8px',
-  border: '1px solid #E5E7EB', fontSize: '14px', fontFamily: 'Outfit, sans-serif',
-  backgroundColor: '#FFFFFF', outline: 'none', boxSizing: 'border-box',
+  border: '1px solid var(--ktd-line, #E5E7EB)', fontSize: '14px', fontFamily: 'Outfit, sans-serif',
+  backgroundColor: 'var(--ktd-panel, #FFFFFF)', outline: 'none', boxSizing: 'border-box',
 };
 
 const predefinedTags = ['Featured', 'Event', 'Food', 'Drinks', 'Music', 'Ambiance', 'Team', 'Promo', 'Seasonal', 'Special'];
@@ -85,7 +85,7 @@ const UploadDialog = ({ open, onClose, onConfirm, type = 'photo' }) => {
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: '16px' } }}>
       <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pb: 1 }}>
-        <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827' }}>
+        <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>
           {type === 'photo' ? 'Add Photos' : 'Upload Menu'}
         </Typography>
         <IconButton size="small" onClick={handleClose}>
@@ -96,13 +96,13 @@ const UploadDialog = ({ open, onClose, onConfirm, type = 'photo' }) => {
         {/* File drop zone */}
         <Box
           component="label"
-          sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '140px', border: '2px dashed #E5E7EB', borderRadius: '12px', backgroundColor: '#FAFBFC', cursor: 'pointer', mb: 2, '&:hover': { borderColor: '#4F46E5', backgroundColor: '#F5F3FF' } }}
+          sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '140px', border: '2px dashed var(--ktd-line, #E5E7EB)', borderRadius: '12px', backgroundColor: 'var(--ktd-bg, #FAFBFC)', cursor: 'pointer', mb: 2, '&:hover': { borderColor: '#4F46E5', backgroundColor: 'color-mix(in srgb, #F5F3FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' } }}
         >
           {previews.length === 0 ? (
             <Box sx={{ textAlign: 'center', py: 3 }}>
               <Typography sx={{ fontSize: '28px', mb: 1 }}>{type === 'photo' ? '📷' : '📋'}</Typography>
-              <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#374151' }}>Click to select {type === 'photo' ? 'photos' : 'a menu file'}</Typography>
-              <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>{type === 'photo' ? 'JPG, PNG • Multiple files allowed' : 'PDF or image file'}</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #374151)' }}>Click to select {type === 'photo' ? 'photos' : 'a menu file'}</Typography>
+              <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>{type === 'photo' ? 'JPG, PNG • Multiple files allowed' : 'PDF or image file'}</Typography>
             </Box>
           ) : (
             <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', p: 2, width: '100%', boxSizing: 'border-box' }}>
@@ -117,7 +117,7 @@ const UploadDialog = ({ open, onClose, onConfirm, type = 'photo' }) => {
         </Box>
 
         {/* Tags section */}
-        <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827', mb: 1 }}>Tags</Typography>
+        <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>Tags</Typography>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
           {predefinedTags.map(tag => (
             <Chip
@@ -127,9 +127,9 @@ const UploadDialog = ({ open, onClose, onConfirm, type = 'photo' }) => {
               onClick={() => handleToggleTag(tag)}
               sx={{
                 borderRadius: '16px', fontSize: '12px', fontWeight: 500,
-                backgroundColor: selectedTags.includes(tag) ? '#4F46E5' : '#F3F4F6',
-                color: selectedTags.includes(tag) ? '#fff' : '#374151',
-                '&:hover': { backgroundColor: selectedTags.includes(tag) ? '#4338CA' : '#E5E7EB' },
+                backgroundColor: selectedTags.includes(tag) ? '#4F46E5' : 'var(--ktd-bg, #F3F4F6)',
+                color: selectedTags.includes(tag) ? '#fff' : 'var(--ktd-ink, #374151)',
+                '&:hover': { backgroundColor: selectedTags.includes(tag) ? '#4338CA' : 'var(--ktd-raised, #E5E7EB)' },
               }}
             />
           ))}
@@ -146,7 +146,7 @@ const UploadDialog = ({ open, onClose, onConfirm, type = 'photo' }) => {
             fullWidth
             sx={{ '& .MuiOutlinedInput-root': { borderRadius: '8px', fontSize: '14px' } }}
           />
-          <Button onClick={handleAddCustomTag} disabled={!customTag.trim()} variant="outlined" size="small" sx={{ textTransform: 'none', borderRadius: '8px', borderColor: '#E5E7EB', color: '#4F46E5', whiteSpace: 'nowrap' }}>
+          <Button onClick={handleAddCustomTag} disabled={!customTag.trim()} variant="outlined" size="small" sx={{ textTransform: 'none', borderRadius: '8px', borderColor: 'var(--ktd-line, #E5E7EB)', color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', whiteSpace: 'nowrap' }}>
             Add
           </Button>
         </Box>
@@ -154,18 +154,18 @@ const UploadDialog = ({ open, onClose, onConfirm, type = 'photo' }) => {
         {/* Selected tags */}
         {selectedTags.length > 0 && (
           <Box sx={{ mb: 1 }}>
-            <Typography sx={{ fontSize: '12px', color: '#6B7280', mb: 0.5 }}>Selected tags:</Typography>
+            <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 0.5 }}>Selected tags:</Typography>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selectedTags.map(tag => (
                 <Chip key={tag} label={tag} size="small" onDelete={() => handleRemoveTag(tag)}
-                  sx={{ borderRadius: '16px', fontSize: '11px', backgroundColor: '#EEF2FF', color: '#4F46E5' }} />
+                  sx={{ borderRadius: '16px', fontSize: '11px', backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }} />
               ))}
             </Box>
           </Box>
         )}
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
-        <Button onClick={handleClose} sx={{ textTransform: 'none', color: '#6B7280', borderRadius: '8px' }}>Cancel</Button>
+        <Button onClick={handleClose} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)', borderRadius: '8px' }}>Cancel</Button>
         <Button onClick={handleConfirm} disabled={files.length === 0} variant="contained" disableElevation
           sx={{ textTransform: 'none', backgroundColor: '#4F46E5', borderRadius: '8px', fontWeight: 600, '&:hover': { backgroundColor: '#4338CA' }, '&:disabled': { backgroundColor: '#A5B4FC' } }}>
           {type === 'photo' ? `Upload ${files.length || ''} Photo${files.length !== 1 ? 's' : ''}` : 'Upload Menu'}
@@ -198,12 +198,12 @@ const GalleryTab = ({ item, photoGallery, onLabelChange, onPhotoUpload, onRemove
   });
 
   return (
-    <Box sx={{ backgroundColor: '#fff', borderRadius: '16px', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+    <Box sx={{ backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '16px', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
       {/* Header */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 1 }}>
         <Box>
-          <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827' }}>Photo Gallery</Typography>
-          <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>{allPhotos.length} photo{allPhotos.length !== 1 ? 's' : ''}</Typography>
+          <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>Photo Gallery</Typography>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>{allPhotos.length} photo{allPhotos.length !== 1 ? 's' : ''}</Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
           <input
@@ -211,11 +211,11 @@ const GalleryTab = ({ item, photoGallery, onLabelChange, onPhotoUpload, onRemove
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search..."
-            style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', fontFamily: 'Outfit, sans-serif', width: '180px', outline: 'none' }}
+            style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--ktd-line, #E5E7EB)', fontSize: '14px', fontFamily: 'Outfit, sans-serif', width: '180px', outline: 'none' }}
           />
-          <Box sx={{ display: 'flex', border: '1px solid #E5E7EB', borderRadius: '8px', overflow: 'hidden' }}>
+          <Box sx={{ display: 'flex', border: '1px solid var(--ktd-line, #E5E7EB)', borderRadius: '8px', overflow: 'hidden' }}>
             {[3, 4, 5].map(n => (
-              <Box key={n} onClick={() => setGridCols(n)} sx={{ px: 1.2, py: 0.6, cursor: 'pointer', fontSize: '12px', fontWeight: 600, backgroundColor: gridCols === n ? '#4F46E5' : '#fff', color: gridCols === n ? '#fff' : '#6B7280', borderRight: n < 5 ? '1px solid #E5E7EB' : 'none', display: 'flex', alignItems: 'center' }}>
+              <Box key={n} onClick={() => setGridCols(n)} sx={{ px: 1.2, py: 0.6, cursor: 'pointer', fontSize: '12px', fontWeight: 600, backgroundColor: gridCols === n ? '#4F46E5' : 'var(--ktd-panel, #fff)', color: gridCols === n ? '#fff' : 'var(--ktd-ink-soft, #6B7280)', borderRight: n < 5 ? '1px solid var(--ktd-line, #E5E7EB)' : 'none', display: 'flex', alignItems: 'center' }}>
                 {n}
               </Box>
             ))}
@@ -230,7 +230,7 @@ const GalleryTab = ({ item, photoGallery, onLabelChange, onPhotoUpload, onRemove
       <Box sx={{ display: 'flex', gap: 1, mb: 3, flexWrap: 'wrap' }}>
         <Box
           onClick={() => setActiveCategory('all')}
-          sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeCategory === 'all' ? '#4F46E5' : '#E5E7EB', backgroundColor: activeCategory === 'all' ? '#EEF2FF' : '#fff', color: activeCategory === 'all' ? '#4F46E5' : '#6B7280' }}
+          sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeCategory === 'all' ? '#4F46E5' : 'var(--ktd-line, #E5E7EB)', backgroundColor: activeCategory === 'all' ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)', color: activeCategory === 'all' ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink-soft, #6B7280)' }}
         >
           All ({allPhotos.length})
         </Box>
@@ -241,7 +241,7 @@ const GalleryTab = ({ item, photoGallery, onLabelChange, onPhotoUpload, onRemove
             <Box
               key={galleryId}
               onClick={() => setActiveCategory(galleryId)}
-              sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeCategory === galleryId ? '#4F46E5' : '#E5E7EB', backgroundColor: activeCategory === galleryId ? '#EEF2FF' : '#fff', color: activeCategory === galleryId ? '#4F46E5' : '#6B7280' }}
+              sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeCategory === galleryId ? '#4F46E5' : 'var(--ktd-line, #E5E7EB)', backgroundColor: activeCategory === galleryId ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)', color: activeCategory === galleryId ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink-soft, #6B7280)' }}
             >
               {label} ({count})
             </Box>
@@ -252,16 +252,16 @@ const GalleryTab = ({ item, photoGallery, onLabelChange, onPhotoUpload, onRemove
       {/* Category label editor (when a specific category is selected) */}
       {activeCategory !== 'all' && (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-          <Typography sx={{ fontSize: '13px', fontWeight: 500, color: '#374151' }}>Category name:</Typography>
+          <Typography sx={{ fontSize: '13px', fontWeight: 500, color: 'var(--ktd-ink, #374151)' }}>Category name:</Typography>
           {readOnly ? (
-            <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827' }}>{item[`photoGalleryLabel${galleries.indexOf(activeCategory) + 1}`] || activeCategory}</Typography>
+            <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>{item[`photoGalleryLabel${galleries.indexOf(activeCategory) + 1}`] || activeCategory}</Typography>
           ) : (
           <input
             type="text"
             value={item[`photoGalleryLabel${galleries.indexOf(activeCategory) + 1}`] || ''}
             onChange={(e) => onLabelChange(galleries.indexOf(activeCategory), e.target.value)}
             placeholder="Enter category name..."
-            style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', fontFamily: 'Outfit, sans-serif', backgroundColor: '#fff', outline: 'none', width: '250px' }}
+            style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid var(--ktd-line, #E5E7EB)', fontSize: '14px', fontFamily: 'Outfit, sans-serif', backgroundColor: 'var(--ktd-panel, #fff)', outline: 'none', width: '250px' }}
           />
           )}
         </Box>
@@ -269,17 +269,17 @@ const GalleryTab = ({ item, photoGallery, onLabelChange, onPhotoUpload, onRemove
 
       {/* Photo grid - 3x3 */}
       {filteredPhotos.length === 0 ? (
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px', border: '2px dashed #E5E7EB', borderRadius: '12px', backgroundColor: '#FAFBFC' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px', border: '2px dashed var(--ktd-line, #E5E7EB)', borderRadius: '12px', backgroundColor: 'var(--ktd-bg, #FAFBFC)' }}>
           <Box sx={{ textAlign: 'center' }}>
             <Typography sx={{ fontSize: '32px', mb: 1 }}>📷</Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: '14px', fontWeight: 500 }}>No photos yet</Typography>
-            <Typography sx={{ color: '#9CA3AF', fontSize: '13px' }}>Click "+ Add Photos" to upload</Typography>
+            <Typography sx={{ color: 'var(--ktd-ink-soft, #6B7280)', fontSize: '14px', fontWeight: 500 }}>No photos yet</Typography>
+            <Typography sx={{ color: 'var(--ktd-ink-mute, #9CA3AF)', fontSize: '13px' }}>Click "+ Add Photos" to upload</Typography>
           </Box>
         </Box>
       ) : (
         <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${gridCols}, 1fr)`, gap: '12px' }}>
           {filteredPhotos.map((photo, idx) => (
-            <Box key={idx} sx={{ position: 'relative', paddingTop: '100%', borderRadius: '12px', overflow: 'hidden', border: '1px solid #eee', '&:hover .photo-overlay': { opacity: 1 } }}>
+            <Box key={idx} sx={{ position: 'relative', paddingTop: '100%', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--ktd-line, #eee)', '&:hover .photo-overlay': { opacity: 1 } }}>
               <img src={photo.preview} alt="" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
               <Box className="photo-overlay" sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(transparent 50%, rgba(0,0,0,0.6))', opacity: 0, transition: 'opacity 0.2s', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', p: 1.5 }}>
                 <Typography sx={{ color: '#fff', fontSize: '12px', fontWeight: 500 }}>{photo.label}</Typography>
@@ -337,12 +337,12 @@ const MenusTab = ({ item, onLabelChange, onMenuUpload, onRemoveMenu, readOnly })
   });
 
   return (
-    <Box sx={{ backgroundColor: '#fff', borderRadius: '16px', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+    <Box sx={{ backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '16px', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
       {/* Header */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 1 }}>
         <Box>
-          <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827' }}>Menus</Typography>
-          <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>{allMenus.length} menu{allMenus.length !== 1 ? 's' : ''} uploaded</Typography>
+          <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>Menus</Typography>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>{allMenus.length} menu{allMenus.length !== 1 ? 's' : ''} uploaded</Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
           <input
@@ -350,11 +350,11 @@ const MenusTab = ({ item, onLabelChange, onMenuUpload, onRemoveMenu, readOnly })
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search..."
-            style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', fontFamily: 'Outfit, sans-serif', width: '180px', outline: 'none' }}
+            style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--ktd-line, #E5E7EB)', fontSize: '14px', fontFamily: 'Outfit, sans-serif', width: '180px', outline: 'none' }}
           />
-          <Box sx={{ display: 'flex', border: '1px solid #E5E7EB', borderRadius: '8px', overflow: 'hidden' }}>
+          <Box sx={{ display: 'flex', border: '1px solid var(--ktd-line, #E5E7EB)', borderRadius: '8px', overflow: 'hidden' }}>
             {[3, 4, 5].map(n => (
-              <Box key={n} onClick={() => setGridCols(n)} sx={{ px: 1.2, py: 0.6, cursor: 'pointer', fontSize: '12px', fontWeight: 600, backgroundColor: gridCols === n ? '#4F46E5' : '#fff', color: gridCols === n ? '#fff' : '#6B7280', borderRight: n < 5 ? '1px solid #E5E7EB' : 'none', display: 'flex', alignItems: 'center' }}>
+              <Box key={n} onClick={() => setGridCols(n)} sx={{ px: 1.2, py: 0.6, cursor: 'pointer', fontSize: '12px', fontWeight: 600, backgroundColor: gridCols === n ? '#4F46E5' : 'var(--ktd-panel, #fff)', color: gridCols === n ? '#fff' : 'var(--ktd-ink-soft, #6B7280)', borderRight: n < 5 ? '1px solid var(--ktd-line, #E5E7EB)' : 'none', display: 'flex', alignItems: 'center' }}>
                 {n}
               </Box>
             ))}
@@ -369,7 +369,7 @@ const MenusTab = ({ item, onLabelChange, onMenuUpload, onRemoveMenu, readOnly })
       <Box sx={{ display: 'flex', gap: 1, mb: 3, flexWrap: 'wrap' }}>
         <Box
           onClick={() => setActiveSlot('all')}
-          sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeSlot === 'all' ? '#4F46E5' : '#E5E7EB', backgroundColor: activeSlot === 'all' ? '#EEF2FF' : '#fff', color: activeSlot === 'all' ? '#4F46E5' : '#6B7280' }}
+          sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeSlot === 'all' ? '#4F46E5' : 'var(--ktd-line, #E5E7EB)', backgroundColor: activeSlot === 'all' ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)', color: activeSlot === 'all' ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink-soft, #6B7280)' }}
         >
           All ({allMenus.length})
         </Box>
@@ -380,7 +380,7 @@ const MenusTab = ({ item, onLabelChange, onMenuUpload, onRemoveMenu, readOnly })
             <Box
               key={num}
               onClick={() => setActiveSlot(num)}
-              sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeSlot === num ? '#4F46E5' : '#E5E7EB', backgroundColor: activeSlot === num ? '#EEF2FF' : '#fff', color: activeSlot === num ? '#4F46E5' : '#6B7280' }}
+              sx={{ px: 2, py: 0.8, borderRadius: '20px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', border: '1px solid', borderColor: activeSlot === num ? '#4F46E5' : 'var(--ktd-line, #E5E7EB)', backgroundColor: activeSlot === num ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)', color: activeSlot === num ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink-soft, #6B7280)' }}
             >
               {label} {hasMenu ? '✓' : ''}
             </Box>
@@ -391,16 +391,16 @@ const MenusTab = ({ item, onLabelChange, onMenuUpload, onRemoveMenu, readOnly })
       {/* Slot label editor */}
       {activeSlot !== 'all' && (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-          <Typography sx={{ fontSize: '13px', fontWeight: 500, color: '#374151' }}>Menu name:</Typography>
+          <Typography sx={{ fontSize: '13px', fontWeight: 500, color: 'var(--ktd-ink, #374151)' }}>Menu name:</Typography>
           {readOnly ? (
-            <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827' }}>{item[`menuLabel${activeSlot}`] || `Menu ${activeSlot}`}</Typography>
+            <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>{item[`menuLabel${activeSlot}`] || `Menu ${activeSlot}`}</Typography>
           ) : (
           <input
             type="text"
             value={item[`menuLabel${activeSlot}`] || ''}
             onChange={(e) => onLabelChange(activeSlot, e.target.value)}
             placeholder="Enter menu name..."
-            style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', fontFamily: 'Outfit, sans-serif', backgroundColor: '#fff', outline: 'none', width: '250px' }}
+            style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid var(--ktd-line, #E5E7EB)', fontSize: '14px', fontFamily: 'Outfit, sans-serif', backgroundColor: 'var(--ktd-panel, #fff)', outline: 'none', width: '250px' }}
           />
           )}
         </Box>
@@ -408,17 +408,17 @@ const MenusTab = ({ item, onLabelChange, onMenuUpload, onRemoveMenu, readOnly })
 
       {/* Menu grid */}
       {filteredMenus.length === 0 ? (
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px', border: '2px dashed #E5E7EB', borderRadius: '12px', backgroundColor: '#FAFBFC' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px', border: '2px dashed var(--ktd-line, #E5E7EB)', borderRadius: '12px', backgroundColor: 'var(--ktd-bg, #FAFBFC)' }}>
           <Box sx={{ textAlign: 'center' }}>
             <Typography sx={{ fontSize: '32px', mb: 1 }}>📋</Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: '14px', fontWeight: 500 }}>No menus yet</Typography>
-            <Typography sx={{ color: '#9CA3AF', fontSize: '13px' }}>Click "+ Upload Menu" to add one</Typography>
+            <Typography sx={{ color: 'var(--ktd-ink-soft, #6B7280)', fontSize: '14px', fontWeight: 500 }}>No menus yet</Typography>
+            <Typography sx={{ color: 'var(--ktd-ink-mute, #9CA3AF)', fontSize: '13px' }}>Click "+ Upload Menu" to add one</Typography>
           </Box>
         </Box>
       ) : (
         <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${gridCols}, 1fr)`, gap: '12px' }}>
           {filteredMenus.map((menu) => (
-            <Box key={menu.num} sx={{ position: 'relative', paddingTop: '100%', borderRadius: '12px', overflow: 'hidden', border: '1px solid #eee', '&:hover .menu-overlay': { opacity: 1 } }}>
+            <Box key={menu.num} sx={{ position: 'relative', paddingTop: '100%', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--ktd-line, #eee)', '&:hover .menu-overlay': { opacity: 1 } }}>
               <img src={menu.url} alt={menu.label} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
               <Box className="menu-overlay" sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(transparent 50%, rgba(0,0,0,0.6))', opacity: 0, transition: 'opacity 0.2s', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', p: 1.5 }}>
                 <Typography sx={{ color: '#fff', fontSize: '12px', fontWeight: 500 }}>{menu.label}</Typography>
@@ -916,22 +916,22 @@ const MyBusiness = () => {
 
   if (loading) {
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%)' }}>
-        <CircularProgress sx={{ color: '#0077cc' }} />
+      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: 'var(--ktd-bg, linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%))' }}>
+        <CircularProgress sx={{ color: 'color-mix(in srgb, #0077cc var(--ktd-text-mix, 100%), #fff)' }} />
       </Box>
     );
   }
 
 
   return (
-    <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%)', padding: '24px' }}>
+    <Box sx={{ minHeight: '100vh', background: 'var(--ktd-bg, linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%))', padding: '24px' }}>
       <Box sx={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Header */}
         <Box sx={{ mb: 2 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 1000, color: '#0d1b35', fontFamily: "'Nunito', sans-serif", margin: 0 }}>
+          <h1 style={{ fontSize: 26, fontWeight: 1000, color: 'var(--ktd-ink, #0d1b35)', fontFamily: "'Nunito', sans-serif", margin: 0 }}>
             My <span style={{ color: '#f97316' }}>Business</span>
           </h1>
-          <p style={{ fontSize: 13, color: '#4a6080', fontWeight: 600, margin: 0, marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
+          <p style={{ fontSize: 13, color: 'color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)', fontWeight: 600, margin: 0, marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
             Manage your business profile, photos, menus, and public information
           </p>
         </Box>
@@ -945,11 +945,11 @@ const MyBusiness = () => {
           </div>
         </div>
         <style>{`
-.ev-filter-bar{background:rgba(255,255,255,0.75);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:center}
+.ev-filter-bar{background:var(--ktd-panel, rgba(255,255,255,0.75));backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:center}
 .ev-tabs{display:flex;gap:4px;background:rgba(0,80,160,0.06);padding:4px;border-radius:12px;flex:1;max-width:480px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.ev-tab{padding:8px 14px;border:none;background:none;border-radius:9px;font-size:13px;font-weight:500;color:#5a738a;cursor:pointer;transition:all 0.22s cubic-bezier(.4,0,.2,1);font-family:'Outfit',sans-serif;white-space:nowrap;flex-shrink:0}
+.ev-tab{padding:8px 14px;border:none;background:none;border-radius:9px;font-size:13px;font-weight:500;color:var(--ktd-ink-soft, #5a738a);cursor:pointer;transition:all 0.22s cubic-bezier(.4,0,.2,1);font-family:'Outfit',sans-serif;white-space:nowrap;flex-shrink:0}
 .ev-tab.on{background:#0077cc;color:#fff !important;font-weight:700;box-shadow:0 2px 8px rgba(0,119,204,0.25)}
-.ev-tab:not(.on):hover{color:#0077cc}
+.ev-tab:not(.on):hover{color:color-mix(in srgb, #0077cc var(--ktd-text-mix, 100%), #fff)}
         `}</style>
 
         {/* Tab 0: Profile */}
@@ -960,8 +960,8 @@ const MyBusiness = () => {
               {/* Cards Row */}
               <Box sx={{ display: 'flex', flexDirection: { xs: 'row', md: 'column' }, gap: 2, alignItems: 'stretch' }}>
                 {/* Business Image Card */}
-                <Box sx={{ flex: { xs: 1, md: 'none' }, backgroundColor: '#fff', borderRadius: '16px', padding: '16px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minWidth: 0, gap: 1.5 }}>
-                  <Box sx={{ width: '100%', flex: 1, borderRadius: '12px', overflow: 'hidden', backgroundColor: (uploadedImage || item._id) ? '#ffffff' : '#1a1a2e', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', minHeight: { xs: '100px', md: '160px' } }} onClick={() => { const src = uploadedImage || (item._id ? getBusinessPicture(item.userId || userId, 'full', item.iconUpdatedAt) : null); if (src) setLogoPreviewOpen(true); }}>
+                <Box sx={{ flex: { xs: 1, md: 'none' }, backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '16px', padding: '16px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minWidth: 0, gap: 1.5 }}>
+                  <Box sx={{ width: '100%', flex: 1, borderRadius: '12px', overflow: 'hidden', backgroundColor: (uploadedImage || item._id) ? 'var(--ktd-panel, #ffffff)' : '#1a1a2e', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', minHeight: { xs: '100px', md: '160px' } }} onClick={() => { const src = uploadedImage || (item._id ? getBusinessPicture(item.userId || userId, 'full', item.iconUpdatedAt) : null); if (src) setLogoPreviewOpen(true); }}>
                     {(() => {
                       const logoSrc = uploadedImage || (item._id ? getBusinessPicture(item.userId || userId, 'full', item.iconUpdatedAt) : null);
                       console.log('[MyBusiness:render] logoSrc:', logoSrc ? logoSrc.substring(0, 60) + '...' : null, 'uploadedImage:', !!uploadedImage);
@@ -985,7 +985,7 @@ const MyBusiness = () => {
                 </Box>
 
                 {/* QR Code Card */}
-                <Box sx={{ flex: { xs: 1, md: 'none' }, backgroundColor: '#fff', borderRadius: '16px', padding: '16px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
+                <Box sx={{ flex: { xs: 1, md: 'none' }, backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '16px', padding: '16px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
                 <Box sx={{ position: 'relative', display: 'inline-flex' }}>
                   <QRCode
                     size={160}
@@ -996,12 +996,12 @@ const MyBusiness = () => {
                     level="H"
                   />
                   {/* Tabs Pin Logo Overlay */}
-                  <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 36, height: 36, backgroundColor: '#fff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px' }}>
+                  <Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 36, height: 36, backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px' }}>
                     <img src="/tabs-logo.svg" alt="Tabs" style={{ width: 28, height: 28 }} />
                   </Box>
                 </Box>
                 {item.businessCode && (
-                  <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#666', fontSize: '11px' }}>
+                  <Typography variant="caption" sx={{ fontFamily: 'monospace', color: 'var(--ktd-ink-soft, #666)', fontSize: '11px' }}>
                     {item.businessCode}
                   </Typography>
                 )}
@@ -1027,11 +1027,11 @@ const MyBusiness = () => {
                 onSave={isDirty ? handleSave : undefined}
                 onCancel={isDirty ? () => { setItem(JSON.parse(JSON.stringify(originalItem))); setSubcategories([...originalSubcategories]); setUploadedImage(null); } : undefined}
                 headerAction={item.businessCode ? (
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 12px', backgroundColor: '#F5F3FF', borderRadius: '8px', border: '1px solid #E9E5FF' }}>
-                    <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#6B7280' }}>Business Code:</Typography>
-                    <Typography sx={{ fontFamily: 'monospace', fontSize: '14px', fontWeight: 700, color: '#4F46E5', letterSpacing: '1px' }}>{item.businessCode}</Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 12px', backgroundColor: 'color-mix(in srgb, #F5F3FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '8px', border: '1px solid color-mix(in srgb, #E9E5FF var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' }}>
+                    <Typography sx={{ fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink-soft, #6B7280)' }}>Business Code:</Typography>
+                    <Typography sx={{ fontFamily: 'monospace', fontSize: '14px', fontWeight: 700, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', letterSpacing: '1px' }}>{item.businessCode}</Typography>
                     <Tooltip title={codeCopied ? 'Copied!' : 'Copy'}>
-                      <IconButton size="small" onClick={() => handleCopyCode(item.businessCode)} sx={{ padding: '2px', color: codeCopied ? '#059669' : '#6B7280' }}>
+                      <IconButton size="small" onClick={() => handleCopyCode(item.businessCode)} sx={{ padding: '2px', color: codeCopied ? '#059669' : 'var(--ktd-ink-soft, #6B7280)' }}>
                         <ContentCopyIcon sx={{ fontSize: '14px' }} />
                       </IconButton>
                     </Tooltip>
@@ -1051,7 +1051,7 @@ const MyBusiness = () => {
 
                     <SettingsFieldGroup label="Business Type">
                       <Select value={item.type || 'Entity/Individual'}  onChange={(e) => handleItemChange('type', e.target.value)} size="small" fullWidth
-                        sx={{ borderRadius: '8px', fontSize: '14px', '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' }, '& .MuiSelect-select': { padding: '9px 12px', fontSize: '14px' } }}>
+                        sx={{ borderRadius: '8px', fontSize: '14px', '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--ktd-line, #E5E7EB)' }, '& .MuiSelect-select': { padding: '9px 12px', fontSize: '14px' } }}>
                         {businessTypes.map(bt => <MenuItem key={bt.name} value={bt.name}>{bt.name}</MenuItem>)}
                       </Select>
                     </SettingsFieldGroup>
@@ -1091,7 +1091,7 @@ const MyBusiness = () => {
 
                   {/* Location - 2 column grid */}
                   <Box sx={{ mt: 2 }}>
-                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827', mb: 1 }}>Location</Typography>
+                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>Location</Typography>
                     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: '16px' }}>
                       <Box sx={{ gridColumn: { xs: '1', md: '1 / -1' } }}>
                         <SettingsFieldGroup label="Address">
@@ -1103,7 +1103,7 @@ const MyBusiness = () => {
                       <Box sx={{ gridColumn: { xs: '1', md: '1 / -1' }, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' }, gap: '16px' }}>
                         <SettingsFieldGroup label="State">
                           <Select value={item.state || ''}  onChange={(e) => handleItemChange('state', e.target.value)} size="small" fullWidth displayEmpty
-                            sx={{ borderRadius: '8px', fontSize: '14px', '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' }, '& .MuiSelect-select': { padding: '9px 12px', fontSize: '14px' } }}>
+                            sx={{ borderRadius: '8px', fontSize: '14px', '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--ktd-line, #E5E7EB)' }, '& .MuiSelect-select': { padding: '9px 12px', fontSize: '14px' } }}>
                             <MenuItem value="" disabled>Select State</MenuItem>
                             {states.map(s => <MenuItem key={s.isoCode} value={s.name}>{s.name}</MenuItem>)}
                           </Select>
@@ -1111,7 +1111,7 @@ const MyBusiness = () => {
 
                         <SettingsFieldGroup label="City">
                           <Select value={item.city || ''}  onChange={(e) => handleItemChange('city', e.target.value)} size="small" fullWidth displayEmpty
-                            sx={{ borderRadius: '8px', fontSize: '14px', '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' }, '& .MuiSelect-select': { padding: '9px 12px', fontSize: '14px' } }}>
+                            sx={{ borderRadius: '8px', fontSize: '14px', '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--ktd-line, #E5E7EB)' }, '& .MuiSelect-select': { padding: '9px 12px', fontSize: '14px' } }}>
                             <MenuItem value="" disabled>Select City</MenuItem>
                             {cities.map(c => <MenuItem key={c.name} value={c.name}>{c.name}</MenuItem>)}
                           </Select>
@@ -1127,7 +1127,7 @@ const MyBusiness = () => {
                   {/* Visibility - only show when business belongs to an organization */}
                   {hasOrganization && (
                   <Box sx={{ mt: 2 }}>
-                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827', mb: 1 }}>Visibility</Typography>
+                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>Visibility</Typography>
                     <Box sx={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                       {[
                         { id: 'public', label: 'Public', desc: 'Visible to all Tabs users', icon: '🌐' },
@@ -1139,9 +1139,9 @@ const MyBusiness = () => {
                           sx={{
                             flex: 1,
                             minWidth: '140px',
-                            background: (item.visibility || 'public') === v.id ? '#F0FDFF' : '#FFFFFF',
+                            background: (item.visibility || 'public') === v.id ? 'color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #FFFFFF)',
                             border: '1px solid',
-                            borderColor: (item.visibility || 'public') === v.id ? '#00AAD6' : '#E5E7EB',
+                            borderColor: (item.visibility || 'public') === v.id ? '#00AAD6' : 'var(--ktd-line, #E5E7EB)',
                             borderRadius: '8px',
                             padding: '14px 16px',
                             cursor: 'pointer',
@@ -1150,7 +1150,7 @@ const MyBusiness = () => {
                             alignItems: 'flex-start',
                             gap: '10px',
                             boxShadow: (item.visibility || 'public') === v.id ? '0 0 0 2px rgba(0,170,214,.12)' : 'none',
-                            '&:hover': { background: (item.visibility || 'public') === v.id ? '#F0FDFF' : '#FAFBFC', borderColor: (item.visibility || 'public') === v.id ? '#00AAD6' : '#D1D5DB' }
+                            '&:hover': { background: (item.visibility || 'public') === v.id ? 'color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-bg, #FAFBFC)', borderColor: (item.visibility || 'public') === v.id ? '#00AAD6' : 'var(--ktd-line, #D1D5DB)' }
                           }}
                         >
                           <Box sx={{
@@ -1158,7 +1158,7 @@ const MyBusiness = () => {
                             height: '18px',
                             borderRadius: '50%',
                             border: '2px solid',
-                            borderColor: (item.visibility || 'public') === v.id ? '#00AAD6' : '#D1D5DB',
+                            borderColor: (item.visibility || 'public') === v.id ? '#00AAD6' : 'var(--ktd-line, #D1D5DB)',
                             flexShrink: 0,
                             marginTop: '1px',
                             display: 'flex',
@@ -1170,8 +1170,8 @@ const MyBusiness = () => {
                             )}
                           </Box>
                           <Box>
-                            <Typography sx={{ fontSize: '13.5px', fontWeight: 700, color: '#111827' }}>{v.icon} {v.label}</Typography>
-                            <Typography sx={{ fontSize: '11.5px', color: '#6B7280', marginTop: '2px' }}>{v.desc}</Typography>
+                            <Typography sx={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>{v.icon} {v.label}</Typography>
+                            <Typography sx={{ fontSize: '11.5px', color: 'var(--ktd-ink-soft, #6B7280)', marginTop: '2px' }}>{v.desc}</Typography>
                           </Box>
                         </Box>
                       ))}
@@ -1181,7 +1181,7 @@ const MyBusiness = () => {
 
                   {/* Categories */}
                   <Box sx={{ mt: 2 }}>
-                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827', mb: 1 }}>Categories</Typography>
+                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>Categories</Typography>
                     
                     {/* Show currently selected categories */}
                     {subcategories.length > 0 && (
@@ -1198,7 +1198,7 @@ const MyBusiness = () => {
                             }}
                           />
                         ))}
-                        <Typography sx={{ fontSize: '12px', color: subcategories.length >= 3 ? '#e53935' : '#6B7280', alignSelf: 'center' }}>
+                        <Typography sx={{ fontSize: '12px', color: subcategories.length >= 3 ? 'color-mix(in srgb, #e53935 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink-soft, #6B7280)', alignSelf: 'center' }}>
                           {subcategories.length}/3
                         </Typography>
                       </Box>
@@ -1241,7 +1241,7 @@ const MyBusiness = () => {
                           if (subcats.length === 0) return null;
                           return (
                             <Box sx={{ mb: 1 }}>
-                              <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#374151', mb: 0.5 }}>
+                              <Typography sx={{ fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink, #374151)', mb: 0.5 }}>
                                 Pick a subcategory:
                               </Typography>
                               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -1262,11 +1262,11 @@ const MyBusiness = () => {
                                         }
                                       }}
                                       sx={{
-                                        backgroundColor: isSelected ? '#00BCD4' : '#F3F4F6',
-                                        color: isSelected ? '#fff' : isDisabled ? '#D1D5DB' : '#374151',
+                                        backgroundColor: isSelected ? '#00BCD4' : 'var(--ktd-bg, #F3F4F6)',
+                                        color: isSelected ? '#fff' : isDisabled ? '#D1D5DB' : 'var(--ktd-ink, #374151)',
                                         fontWeight: 500, fontSize: '12px',
                                         cursor: isDisabled ? 'not-allowed' : 'pointer',
-                                        '&:hover': { backgroundColor: isSelected ? '#00ACC1' : isDisabled ? '#F3F4F6' : '#E5E7EB' },
+                                        '&:hover': { backgroundColor: isSelected ? '#00ACC1' : isDisabled ? 'var(--ktd-bg, #F3F4F6)' : 'var(--ktd-raised, #E5E7EB)' },
                                       }}
                                     />
                                   );
@@ -1282,9 +1282,9 @@ const MyBusiness = () => {
               </SettingsCard>
               ) : (
               /* Read-only view for members */
-              <Box sx={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#111827', marginBottom: '4px', fontFamily: 'Outfit' }}>Business Information</Typography>
-                <Typography sx={{ fontSize: '13px', color: '#6B7280', marginBottom: '20px', fontFamily: 'Outfit' }}>You have view-only access to this business</Typography>
+              <Box sx={{ backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '16px', padding: '24px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: 'var(--ktd-ink, #111827)', marginBottom: '4px', fontFamily: 'Outfit' }}>Business Information</Typography>
+                <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', marginBottom: '20px', fontFamily: 'Outfit' }}>You have view-only access to this business</Typography>
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: '16px' }}>
                   {[
                     { label: 'Business Name', value: item.name },
@@ -1298,15 +1298,15 @@ const MyBusiness = () => {
                     { label: 'Zip Code', value: item.zipCode },
                   ].map(field => (
                     <Box key={field.label}>
-                      <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#6B7280', marginBottom: '4px', fontFamily: 'Outfit' }}>{field.label}</Typography>
-                      <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827', fontFamily: 'Outfit', padding: '8px 0', borderBottom: '1px solid #F3F4F6' }}>{field.value || '—'}</Typography>
+                      <Typography sx={{ fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink-soft, #6B7280)', marginBottom: '4px', fontFamily: 'Outfit' }}>{field.label}</Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)', fontFamily: 'Outfit', padding: '8px 0', borderBottom: '1px solid var(--ktd-line, #F3F4F6)' }}>{field.value || '—'}</Typography>
                     </Box>
                   ))}
                 </Box>
                 {item.description && (
                   <Box sx={{ marginTop: '16px' }}>
-                    <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#6B7280', marginBottom: '4px', fontFamily: 'Outfit' }}>Description</Typography>
-                    <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827', fontFamily: 'Outfit', lineHeight: 1.6 }}>{item.description}</Typography>
+                    <Typography sx={{ fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink-soft, #6B7280)', marginBottom: '4px', fontFamily: 'Outfit' }}>Description</Typography>
+                    <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)', fontFamily: 'Outfit', lineHeight: 1.6 }}>{item.description}</Typography>
                   </Box>
                 )}
               </Box>
@@ -1346,11 +1346,11 @@ const MyBusiness = () => {
 
         {/* Floating Save Bar - appears on any tab when dirty (only for owner/admin) */}
         {isDirty && activeTab !== 0 && (userRole === 'owner' || userRole === 'admin') && (
-          <Box sx={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', backgroundColor: '#fff', borderRadius: '12px', boxShadow: '0 4px 24px rgba(0,0,0,0.15)', padding: '12px 24px', display: 'flex', alignItems: 'center', gap: 2, zIndex: 1000, border: '1px solid #E5E7EB' }}>
+          <Box sx={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '12px', boxShadow: '0 4px 24px rgba(0,0,0,0.15)', padding: '12px 24px', display: 'flex', alignItems: 'center', gap: 2, zIndex: 1000, border: '1px solid var(--ktd-line, #E5E7EB)' }}>
             <Box sx={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#F59E0B' }} />
-            <Typography sx={{ fontSize: '14px', color: '#374151', fontWeight: 500 }}>You have unsaved changes</Typography>
+            <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)', fontWeight: 500 }}>You have unsaved changes</Typography>
             <Button onClick={() => { setItem(JSON.parse(JSON.stringify(originalItem))); setSubcategories([...originalSubcategories]); setUploadedImage(null); setMenuFiles({ menu1: null, menu2: null, menu3: null, menu4: null }); init(selectedBusinessId); }}
-              variant="outlined" size="small" sx={{ textTransform: 'none', borderRadius: '8px', borderColor: '#E5E7EB', color: '#6B7280' }}>
+              variant="outlined" size="small" sx={{ textTransform: 'none', borderRadius: '8px', borderColor: 'var(--ktd-line, #E5E7EB)', color: 'var(--ktd-ink-soft, #6B7280)' }}>
               Cancel
             </Button>
             <Button onClick={handleSave} variant="contained" size="small" disableElevation

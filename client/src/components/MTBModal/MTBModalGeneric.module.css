@@ -13,7 +13,7 @@
 
 .contentContainer {
   display: flex;
-  background-color: white;
+  background-color: var(--ktd-panel, white);
   padding: 20px;
   border-radius: 25px;
   max-width: 500px;

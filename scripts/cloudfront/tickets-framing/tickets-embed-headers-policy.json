@@ -1,0 +1,10 @@
+{
+  "Name": "mytabs-business-web-us-east-1-tickets-embed-headers",
+  "Comment": "keeptabs.app /tickets/* - same as security-headers but framable by mytabs.app (no X-Frame-Options)",
+  "SecurityHeadersConfig": {
+    "StrictTransportSecurity": { "Override": true, "AccessControlMaxAgeSec": 63072000, "IncludeSubdomains": true, "Preload": true },
+    "ContentTypeOptions": { "Override": true },
+    "ReferrerPolicy": { "Override": true, "ReferrerPolicy": "strict-origin-when-cross-origin" },
+    "ContentSecurityPolicy": { "Override": true, "ContentSecurityPolicy": "frame-ancestors https://mytabs.app https://www.mytabs.app" }
+  }
+}

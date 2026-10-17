@@ -243,7 +243,7 @@ const QuestionEditor = memo(
     return (
       <Box
         data-testid={`question-editor-${idx}`}
-        sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+        sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -320,7 +320,7 @@ const QuestionEditor = memo(
 
         {isChoice && (
           <Box>
-            <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#374151", mb: 1 }}>
+            <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #374151)", mb: 1 }}>
               Answer Options ({options.length}/{LIMITS.MAX_OPTIONS})
             </Typography>
             {errors[`questions[${idx}].options`] && (
@@ -587,7 +587,7 @@ const SurveyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Survey Details
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Give your survey a title attendees will see before they respond.
       </Typography>
 
@@ -623,7 +623,7 @@ const SurveyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Questions ({form.questions.length}/{LIMITS.MAX_QUESTIONS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Add the questions attendees will answer. Choose a type per question and mark it required or optional.
       </Typography>
 
@@ -664,7 +664,7 @@ const SurveyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Availability
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Choose when the survey opens. Leave the close time empty to keep it open for post-event feedback.
       </Typography>
 
@@ -718,7 +718,7 @@ const SurveyConfig = () => {
                 }));
                 setSaved(false);
               }}
-              sx={{ textTransform: "none", color: "#6B7280", mt: 0.5 }}
+              sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #6B7280)", mt: 0.5 }}
             >
               Clear
             </Button>
@@ -733,19 +733,19 @@ const SurveyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review &amp; Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Confirm your survey, then save the configuration to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.title || "Untitled survey"}
         </Typography>
         {form.questions.map((q, idx) => (
           <Box key={q.id} sx={{ mb: 1 }}>
-            <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>
+            <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
               {idx + 1}. {q.prompt || `Question ${idx + 1}`}{" "}
-              <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+              <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                 ({TYPE_LABELS[q.type]}
                 {q.required ? " · required" : " · optional"})
               </Typography>

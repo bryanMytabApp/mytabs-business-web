@@ -59,7 +59,7 @@ const MTBCategorySelectItem = ({category, onClick, subcategories, clicked }) => 
         justifyContent: "center",
         width: "110px",
         height: "110px",
-        backgroundColor: "white",
+        backgroundColor: "var(--ktd-panel, white)",
         borderRadius: "15%",
         flexDirection: "column",
       }}>
@@ -87,7 +87,7 @@ const MTBCategorySelectItem = ({category, onClick, subcategories, clicked }) => 
           fontSize: "16px",
           fontWeight: 500,
           fontFamily: "Outfit",
-          color: "#676565",
+          color: "var(--ktd-ink-soft, #676565)",
         }}>
         <Icon path={iconPath} size={"40px"} color={clicked ? "#00AAD7" : "#919797"} />
         {category}

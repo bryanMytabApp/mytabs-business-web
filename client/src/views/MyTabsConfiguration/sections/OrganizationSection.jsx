@@ -55,7 +55,7 @@ import { setHelpRoute } from '../../../components/TabsHelp/helpRoute';
 
 const statBoxStyle = {
   flex: 1,
-  backgroundColor: '#FAFBFC',
+  backgroundColor: 'var(--ktd-bg, #FAFBFC)',
   borderRadius: '10px',
   padding: '20px 16px',
   textAlign: 'center',
@@ -66,7 +66,7 @@ const inputStyle = {
   padding: '9px 12px',
   fontSize: '14px',
   borderRadius: '8px',
-  border: '1px solid #E5E7EB',
+  border: '1px solid var(--ktd-line, #E5E7EB)',
   outline: 'none',
   fontFamily: 'inherit',
 };
@@ -75,17 +75,17 @@ const tableStyles = {
   headerCell: {
     fontWeight: 600,
     fontSize: '11px',
-    color: '#6B7280',
+    color: 'var(--ktd-ink-soft, #6B7280)',
     textTransform: 'uppercase',
-    borderBottom: '1px solid #E5E7EB',
+    borderBottom: '1px solid var(--ktd-line, #E5E7EB)',
     padding: '8px 8px',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: 'var(--ktd-bg, #F9FAFB)',
     whiteSpace: 'nowrap',
   },
   bodyCell: {
     fontSize: '13px',
-    color: '#111827',
-    borderBottom: '1px solid #F3F4F6',
+    color: 'var(--ktd-ink, #111827)',
+    borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
     padding: '8px',
     whiteSpace: 'nowrap',
   },
@@ -112,7 +112,7 @@ const dialogStyles = {
   title: {
     fontSize: '18px',
     fontWeight: 600,
-    color: '#111827',
+    color: 'var(--ktd-ink, #111827)',
     padding: '16px 24px 8px',
     display: 'flex',
     alignItems: 'center',
@@ -142,9 +142,9 @@ const dialogStyles = {
     fontSize: '14px',
     borderRadius: '8px',
     padding: '9px 20px',
-    color: '#6B7280',
-    borderColor: '#E5E7EB',
-    '&:hover': { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB' },
+    color: 'var(--ktd-ink-soft, #6B7280)',
+    borderColor: 'var(--ktd-line, #E5E7EB)',
+    '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderColor: 'var(--ktd-line, #D1D5DB)' },
   },
 };
 
@@ -654,10 +654,10 @@ const OrganizationSection = () => {
         <SettingsCard title="No Organization">
           <Box sx={{ textAlign: 'center', py: 4 }}>
             <BusinessOutlinedIcon sx={{ fontSize: 48, color: '#D1D5DB', mb: 2 }} />
-            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#111827', mb: 1 }}>
+            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
               You're not part of an organization yet
             </Typography>
-            <Typography sx={{ fontSize: '14px', color: '#6B7280', mb: 3 }}>
+            <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 3 }}>
               Create a new organization or join an existing one to collaborate with your team.
             </Typography>
             <Button
@@ -687,34 +687,34 @@ const OrganizationSection = () => {
                 {orgData.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
               </Box>
               <Box>
-                <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#111827' }}>{orgData.name}</Typography>
-                <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>Role: {orgData.userRole?.charAt(0).toUpperCase() + orgData.userRole?.slice(1)}</Typography>
+                <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>{orgData.name}</Typography>
+                <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Role: {orgData.userRole?.charAt(0).toUpperCase() + orgData.userRole?.slice(1)}</Typography>
               </Box>
               {orgData.orgCode && (
-                <Box sx={{ ml: 2, padding: '4px 10px', backgroundColor: '#F5F3FF', borderRadius: '6px', border: '1px solid #E9E5FF' }}>
-                  <Typography sx={{ fontFamily: 'monospace', fontSize: '13px', fontWeight: 600, color: '#4F46E5' }}>{orgData.orgCode}</Typography>
+                <Box sx={{ ml: 2, padding: '4px 10px', backgroundColor: 'color-mix(in srgb, #F5F3FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '6px', border: '1px solid color-mix(in srgb, #E9E5FF var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' }}>
+                  <Typography sx={{ fontFamily: 'monospace', fontSize: '13px', fontWeight: 600, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }}>{orgData.orgCode}</Typography>
                 </Box>
               )}
             </Box>
             <Box sx={{ display: 'flex', gap: '16px' }}>
-              <Box sx={{ flex: 1, backgroundColor: '#FAFBFC', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
-                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#4F46E5' }}>
+              <Box sx={{ flex: 1, backgroundColor: 'var(--ktd-bg, #FAFBFC)', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
+                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }}>
                   {orgData.plan ? orgData.plan.charAt(0).toUpperCase() + orgData.plan.slice(1) : 'Custom'}
                 </Typography>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>Plan</Typography>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Plan</Typography>
               </Box>
-              <Box sx={{ flex: 1, backgroundColor: '#FAFBFC', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
-                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#111827' }}>
+              <Box sx={{ flex: 1, backgroundColor: 'var(--ktd-bg, #FAFBFC)', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
+                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>
                   {orgData.interval === 'yearly' ? 'Yearly' : orgData.interval === 'quarterly' ? 'Quarterly' : 'Monthly'}
                 </Typography>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>Billing</Typography>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Billing</Typography>
               </Box>
-              <Box sx={{ flex: 1, backgroundColor: '#FAFBFC', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
-                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#111827' }}>{orgData.activeBusiness}/{orgData.businessLimit}</Typography>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>Locations</Typography>
+              <Box sx={{ flex: 1, backgroundColor: 'var(--ktd-bg, #FAFBFC)', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
+                <Typography sx={{ fontSize: '16px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>{orgData.activeBusiness}/{orgData.businessLimit}</Typography>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Locations</Typography>
               </Box>
             </Box>
-            <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
               Your subscription is managed by the organization owner. Contact them for plan changes.
             </Typography>
           </Box>
@@ -732,7 +732,7 @@ const OrganizationSection = () => {
         sx={{
           mb: 2,
           '& .MuiTab-root': { textTransform: 'none', fontSize: '14px', fontWeight: 500, minWidth: 'auto', padding: '8px 16px' },
-          '& .Mui-selected': { color: '#4F46E5' },
+          '& .Mui-selected': { color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' },
           '& .MuiTabs-indicator': { backgroundColor: '#4F46E5' },
         }}
       >
@@ -765,23 +765,23 @@ const OrganizationSection = () => {
               {orgData.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
             </Box>
             <Box>
-              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827' }}>
+              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>
                 {orgData.name}
               </Typography>
-              <Typography sx={{ fontSize: '13px', color: '#9CA3AF' }}>
+              <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
                 Created on {orgData.createdAt}
               </Typography>
             </Box>
             {/* Org Code — inline next to name */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', ml: 2, padding: '5px 12px', backgroundColor: '#F5F3FF', borderRadius: '8px', border: '1px solid #E9E5FF' }}>
-              <Typography sx={{ fontFamily: 'monospace', fontSize: '14px', fontWeight: 700, color: '#4F46E5', letterSpacing: '1px' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', ml: 2, padding: '5px 12px', backgroundColor: 'color-mix(in srgb, #F5F3FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '8px', border: '1px solid color-mix(in srgb, #E9E5FF var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' }}>
+              <Typography sx={{ fontFamily: 'monospace', fontSize: '14px', fontWeight: 700, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', letterSpacing: '1px' }}>
                 {orgData.orgCode || (businesses.length > 0 && businesses[0]?.businessCode ? businesses[0].businessCode.split('-BIZ-')[0] : 'ORG-88CP')}
               </Typography>
               <Tooltip title={codeCopied ? 'Copied!' : 'Copy'}>
                 <IconButton
                   size="small"
                   onClick={() => handleCopyCode(orgData.orgCode || (businesses.length > 0 && businesses[0]?.businessCode ? businesses[0].businessCode.split('-BIZ-')[0] : 'ORG-88CP'))}
-                  sx={{ padding: '2px', color: codeCopied ? '#059669' : '#6B7280' }}
+                  sx={{ padding: '2px', color: codeCopied ? '#059669' : 'var(--ktd-ink-soft, #6B7280)' }}
                 >
                   <ContentCopyIcon sx={{ fontSize: '14px' }} />
                 </IconButton>
@@ -791,7 +791,7 @@ const OrganizationSection = () => {
 
           {/* Organization Name */}
           <Box sx={{ maxWidth: '60%' }}>
-            <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#374151', mb: '6px' }}>
+            <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #374151)', mb: '6px' }}>
               Organization Name
             </Typography>
             <input
@@ -805,22 +805,22 @@ const OrganizationSection = () => {
           {/* Stat Grid */}
           <Box sx={{ display: 'flex', gap: '16px' }}>
             <Box sx={statBoxStyle}>
-              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827', mb: '4px' }}>
+              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)', mb: '4px' }}>
                 {members.length || orgData.memberCount}
               </Typography>
-              <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>Total Members</Typography>
+              <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Total Members</Typography>
             </Box>
             <Box sx={statBoxStyle}>
-              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827', mb: '4px' }}>
+              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)', mb: '4px' }}>
                 {businesses.length || orgData.activeBusiness}/{orgData.businessLimit}
               </Typography>
-              <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>Locations Used</Typography>
+              <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Locations Used</Typography>
             </Box>
             <Box sx={statBoxStyle}>
-              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#4F46E5', mb: '4px' }}>
+              <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', mb: '4px' }}>
                 {orgData.plan ? orgData.plan.charAt(0).toUpperCase() + orgData.plan.slice(1) : 'Custom'}
               </Typography>
-              <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+              <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                 {orgData.interval === 'yearly' ? 'Yearly' : orgData.interval === 'quarterly' ? 'Quarterly' : 'Monthly'}
               </Typography>
             </Box>
@@ -832,10 +832,10 @@ const OrganizationSection = () => {
             sx={{
               position: 'absolute', top: '-40px', right: 0,
               width: '200px', height: '160px', borderRadius: '12px',
-              border: '2px dashed #E5E7EB', cursor: 'pointer',
-              overflow: 'hidden', backgroundColor: '#FAFBFC',
+              border: '2px dashed var(--ktd-line, #E5E7EB)', cursor: 'pointer',
+              overflow: 'hidden', backgroundColor: 'var(--ktd-bg, #FAFBFC)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              '&:hover': { borderColor: '#4F46E5', backgroundColor: '#F5F3FF' },
+              '&:hover': { borderColor: '#4F46E5', backgroundColor: 'color-mix(in srgb, #F5F3FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' },
             }}
           >
             {orgLogo ? (
@@ -898,14 +898,14 @@ const OrganizationSection = () => {
                   onClick={handleOpenSubscriptionChange}
                   sx={{
                     borderColor: '#4F46E5',
-                    color: '#4F46E5',
+                    color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)',
                     textTransform: 'none',
                     fontWeight: 500,
                     fontSize: '13px',
                     borderRadius: '8px',
                     padding: '6px 14px',
                     whiteSpace: 'nowrap',
-                    '&:hover': { borderColor: '#4338CA', backgroundColor: '#EEF2FF' },
+                    '&:hover': { borderColor: '#4338CA', backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' },
                   }}
                 >
                   Request Increase
@@ -922,35 +922,35 @@ const OrganizationSection = () => {
             {/* Current plan summary */}
             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: '32px', flexWrap: 'wrap' }}>
               <Box>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280', mb: '4px' }}>Plan</Typography>
-                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: '#111827' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mb: '4px' }}>Plan</Typography>
+                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
                   {orgData.plan ? orgData.plan.charAt(0).toUpperCase() + orgData.plan.slice(1) : 'Custom'}
-                  <Typography component="span" sx={{ fontSize: '13px', fontWeight: 400, color: '#6B7280', ml: 1 }}>
+                  <Typography component="span" sx={{ fontSize: '13px', fontWeight: 400, color: 'var(--ktd-ink-soft, #6B7280)', ml: 1 }}>
                     {orgData.interval === 'yearly' ? 'Yearly' : orgData.interval === 'quarterly' ? 'Quarterly' : 'Monthly'}
                   </Typography>
                 </Typography>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280', mb: '4px' }}>Locations</Typography>
-                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: '#111827' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mb: '4px' }}>Locations</Typography>
+                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
                   {orgData.businessLimit || 1}
                 </Typography>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280', mb: '4px' }}>Price</Typography>
-                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: '#111827' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mb: '4px' }}>Price</Typography>
+                <Typography sx={{ fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
                   ${calculateSubscriptionPrice(orgData.businessLimit || 1, orgData.interval || 'monthly').toLocaleString()}
-                  <Typography component="span" sx={{ fontSize: '12px', fontWeight: 400, color: '#6B7280' }}>
+                  <Typography component="span" sx={{ fontSize: '12px', fontWeight: 400, color: 'var(--ktd-ink-soft, #6B7280)' }}>
                     {orgData.interval === 'yearly' ? '/yr' : orgData.interval === 'quarterly' ? '/3mo' : '/mo'}
                   </Typography>
                 </Typography>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280', mb: '4px' }}>Status</Typography>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mb: '4px' }}>Status</Typography>
                 <Chip
                   label="Active"
                   size="small"
-                  sx={{ backgroundColor: '#E8F5E9', color: '#2E7D32', fontWeight: 500, fontSize: '12px', height: '24px' }}
+                  sx={{ backgroundColor: 'color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: 'color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)', fontWeight: 500, fontSize: '12px', height: '24px' }}
                 />
               </Box>
             </Box>
@@ -959,18 +959,18 @@ const OrganizationSection = () => {
           /* Subscription change form */
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <Box>
-              <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#111827', mb: '4px' }}>
+              <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: '4px' }}>
                 Request Plan Increase
               </Typography>
-              <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+              <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                 Submit a request to increase your business count. Your current plan covers {orgData.businessLimit || 1} businesses.
               </Typography>
             </Box>
 
             {/* Billing interval toggle */}
             <Box>
-              <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827', mb: 1 }}>Billing plan</Typography>
-              <Box sx={{ display: 'flex', border: '1px solid #E5E7EB', borderRadius: '8px', overflow: 'hidden', width: 'fit-content' }}>
+              <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>Billing plan</Typography>
+              <Box sx={{ display: 'flex', border: '1px solid var(--ktd-line, #E5E7EB)', borderRadius: '8px', overflow: 'hidden', width: 'fit-content' }}>
                 {['monthly', 'quarterly', 'yearly'].map((int) => (
                   <Button
                     key={int}
@@ -978,15 +978,15 @@ const OrganizationSection = () => {
                     onClick={() => setSubInterval(int)}
                     sx={{
                       borderRadius: 0,
-                      borderRight: int !== 'yearly' ? '1px solid #E5E7EB' : 'none',
-                      backgroundColor: subInterval === int ? '#F09925' : '#fff',
-                      color: subInterval === int ? '#fff' : '#6B7280',
+                      borderRight: int !== 'yearly' ? '1px solid var(--ktd-line, #E5E7EB)' : 'none',
+                      backgroundColor: subInterval === int ? '#F09925' : 'var(--ktd-panel, #fff)',
+                      color: subInterval === int ? '#fff' : 'var(--ktd-ink-soft, #6B7280)',
                       textTransform: 'none',
                       fontWeight: 500,
                       fontSize: '13px',
                       padding: '6px 18px',
                       minWidth: 'auto',
-                      '&:hover': { backgroundColor: subInterval === int ? '#d9871e' : '#F9FAFB' },
+                      '&:hover': { backgroundColor: subInterval === int ? '#d9871e' : 'var(--ktd-bg, #F9FAFB)' },
                     }}
                   >
                     {int === 'monthly' ? 'Monthly' : int === 'quarterly' ? 'Quarterly' : 'Yearly'}
@@ -997,7 +997,7 @@ const OrganizationSection = () => {
 
             {/* Location count slider */}
             <Box>
-              <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827', mb: 1 }}>
+              <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
                 Number of planned businesses
               </Typography>
               <Slider
@@ -1014,14 +1014,14 @@ const OrganizationSection = () => {
                 }}
               />
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                <Typography sx={{ fontSize: '11px', color: '#9CA3AF' }}>{orgData.businessLimit || 1}</Typography>
-                <Typography sx={{ fontSize: '11px', color: '#9CA3AF' }}>250</Typography>
+                <Typography sx={{ fontSize: '11px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>{orgData.businessLimit || 1}</Typography>
+                <Typography sx={{ fontSize: '11px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>250</Typography>
               </Box>
             </Box>
 
             {/* Price preview */}
             <Box sx={{
-              backgroundColor: '#FFF8E1',
+              backgroundColor: 'color-mix(in srgb, #FFF8E1 var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
               borderRadius: '10px',
               padding: '12px 20px',
               display: 'flex',
@@ -1032,24 +1032,24 @@ const OrganizationSection = () => {
               <Typography sx={{ fontSize: '15px', fontWeight: 600, color: '#F09925' }}>
                 {subLocationCount} businesses
               </Typography>
-              <Typography sx={{ color: '#999' }}>·</Typography>
-              <Typography sx={{ fontSize: '22px', fontWeight: 700, color: '#111827' }}>
+              <Typography sx={{ color: 'var(--ktd-ink-mute, #999)' }}>·</Typography>
+              <Typography sx={{ fontSize: '22px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>
                 ${calculateSubscriptionPrice(subLocationCount, subInterval).toLocaleString()}
               </Typography>
-              <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+              <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                 {subInterval === 'yearly' ? '/yr' : subInterval === 'quarterly' ? '/3mo' : '/mo'}
               </Typography>
             </Box>
 
             {subLocationCount > 25 && (
-              <Typography sx={{ fontSize: '11px', color: '#6B7280', textAlign: 'center' }}>
+              <Typography sx={{ fontSize: '11px', color: 'var(--ktd-ink-soft, #6B7280)', textAlign: 'center' }}>
                 Pricing beyond 25 businesses may have different contract rates. Our team will work with you on custom pricing.
               </Typography>
             )}
 
             {/* Optional message */}
             <Box>
-              <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827', mb: '6px' }}>
+              <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: '6px' }}>
                 Anything else? (optional)
               </Typography>
               <TextField
@@ -1078,7 +1078,7 @@ const OrganizationSection = () => {
                   borderRadius: '24px',
                   padding: '10px 24px',
                   '&:hover': { backgroundColor: '#d9871e' },
-                  '&:disabled': { backgroundColor: '#FDDCAB', color: '#fff' },
+                  '&:disabled': { backgroundColor: 'color-mix(in srgb, #FDDCAB var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: '#fff' },
                 }}
                 disableElevation
               >
@@ -1094,9 +1094,9 @@ const OrganizationSection = () => {
                   fontSize: '14px',
                   borderRadius: '24px',
                   padding: '10px 24px',
-                  color: '#6B7280',
-                  borderColor: '#E5E7EB',
-                  '&:hover': { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB' },
+                  color: 'var(--ktd-ink-soft, #6B7280)',
+                  borderColor: 'var(--ktd-line, #E5E7EB)',
+                  '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderColor: 'var(--ktd-line, #D1D5DB)' },
                 }}
               >
                 Cancel
@@ -1156,9 +1156,9 @@ const OrganizationSection = () => {
                 URL.revokeObjectURL(url);
               }}
               sx={{
-                borderColor: '#4F46E5', color: '#4F46E5', textTransform: 'none', fontWeight: 500,
+                borderColor: '#4F46E5', color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', textTransform: 'none', fontWeight: 500,
                 fontSize: '13px', borderRadius: '8px', padding: '6px 14px',
-                '&:hover': { borderColor: '#4338CA', backgroundColor: '#EEF2FF' },
+                '&:hover': { borderColor: '#4338CA', backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' },
               }}
             >
               Export
@@ -1169,9 +1169,9 @@ const OrganizationSection = () => {
               startIcon={<FileUploadOutlinedIcon sx={{ fontSize: '16px' }} />}
               component="label"
               sx={{
-                borderColor: '#4F46E5', color: '#4F46E5', textTransform: 'none', fontWeight: 500,
+                borderColor: '#4F46E5', color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', textTransform: 'none', fontWeight: 500,
                 fontSize: '13px', borderRadius: '8px', padding: '6px 14px',
-                '&:hover': { borderColor: '#4338CA', backgroundColor: '#EEF2FF' },
+                '&:hover': { borderColor: '#4338CA', backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' },
               }}
             >
               Import
@@ -1221,7 +1221,7 @@ const OrganizationSection = () => {
         </Box>
         {businesses.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 3 }}>
-            <Typography sx={{ color: '#9CA3AF', fontSize: '14px' }}>
+            <Typography sx={{ color: 'var(--ktd-ink-mute, #9CA3AF)', fontSize: '14px' }}>
               No linked businesses yet. Add a business to your organization.
             </Typography>
           </Box>
@@ -1242,7 +1242,7 @@ const OrganizationSection = () => {
                   <TableRow key={biz.linkedBusinessId || biz._id}>
                     <TableCell sx={tableStyles.bodyCell}>
                       <Typography
-                        sx={{ fontSize: '14px', fontWeight: 500, color: '#4F46E5', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                        sx={{ fontSize: '14px', fontWeight: 500, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
                         onClick={() => window.location.href = `/admin/my-business/${biz.linkedBusinessId || biz._id}`}
                       >
                         {biz.name || biz.businessName}
@@ -1251,17 +1251,17 @@ const OrganizationSection = () => {
                     <TableCell sx={tableStyles.bodyCell}>
                       {biz.businessCode ? (
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <Typography sx={{ fontFamily: 'monospace', fontSize: '13px', fontWeight: 600, color: '#374151', letterSpacing: '0.5px', backgroundColor: '#F3F4F6', padding: '2px 8px', borderRadius: '4px' }}>
+                          <Typography sx={{ fontFamily: 'monospace', fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #374151)', letterSpacing: '0.5px', backgroundColor: 'var(--ktd-bg, #F3F4F6)', padding: '2px 8px', borderRadius: '4px' }}>
                             {biz.businessCode}
                           </Typography>
                           <Tooltip title={codeCopied === biz.businessCode ? 'Copied!' : 'Copy'}>
-                            <IconButton size="small" onClick={() => handleCopyCode(biz.businessCode)} sx={{ padding: '2px', color: codeCopied === biz.businessCode ? '#059669' : '#9CA3AF' }}>
+                            <IconButton size="small" onClick={() => handleCopyCode(biz.businessCode)} sx={{ padding: '2px', color: codeCopied === biz.businessCode ? '#059669' : 'var(--ktd-ink-mute, #9CA3AF)' }}>
                               <ContentCopyIcon sx={{ fontSize: '14px' }} />
                             </IconButton>
                           </Tooltip>
                         </Box>
                       ) : (
-                        <Typography sx={{ fontSize: '13px', color: '#9CA3AF' }}>—</Typography>
+                        <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>—</Typography>
                       )}
                     </TableCell>
                     <TableCell sx={tableStyles.bodyCell}>
@@ -1281,9 +1281,9 @@ const OrganizationSection = () => {
                         sx={{
                           minWidth: '100px',
                           '& .MuiSelect-select': { padding: '4px 8px', fontSize: '12px', fontWeight: 500 },
-                          '& .MuiOutlinedInput-notchedOutline': { borderColor: (biz.status || 'active') === 'active' ? '#BBF7D0' : '#FECACA' },
+                          '& .MuiOutlinedInput-notchedOutline': { borderColor: (biz.status || 'active') === 'active' ? 'color-mix(in srgb, #BBF7D0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' : 'color-mix(in srgb, #FECACA var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' },
                         }}
-                        InputProps={{ sx: { borderRadius: '6px', backgroundColor: (biz.status || 'active') === 'active' ? '#ECFDF5' : '#FEF2F2' } }}
+                        InputProps={{ sx: { borderRadius: '6px', backgroundColor: (biz.status || 'active') === 'active' ? 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' } }}
                       >
                         <MenuItem value="active" sx={{ fontSize: '13px' }}>Active</MenuItem>
                         <MenuItem value="inactive" sx={{ fontSize: '13px' }}>Inactive</MenuItem>
@@ -1296,7 +1296,7 @@ const OrganizationSection = () => {
                       <IconButton
                         size="small"
                         onClick={() => handleDeleteBusiness(biz.linkedBusinessId || biz._id, biz.name || biz.businessName)}
-                        sx={{ color: '#EF4444', '&:hover': { backgroundColor: '#FEF2F2' } }}
+                        sx={{ color: '#EF4444', '&:hover': { backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' } }}
                         title="Remove business"
                       >
                         <DeleteOutlineIcon fontSize="small" />
@@ -1344,7 +1344,7 @@ const OrganizationSection = () => {
         </Box>
         {members.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 3 }}>
-            <Typography sx={{ color: '#9CA3AF', fontSize: '14px' }}>
+            <Typography sx={{ color: 'var(--ktd-ink-mute, #9CA3AF)', fontSize: '14px' }}>
               No team members found. Invite members to your organization.
             </Typography>
           </Box>
@@ -1389,7 +1389,7 @@ const OrganizationSection = () => {
                           ))}
                         </TextField>
                       ) : (
-                        <Typography sx={{ fontSize: '13px', color: '#374151' }}>{bizName}</Typography>
+                        <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink, #374151)' }}>{bizName}</Typography>
                       )}
                     </TableCell>
                     <TableCell sx={tableStyles.bodyCell}>
@@ -1410,8 +1410,8 @@ const OrganizationSection = () => {
                           label={member.role || 'member'}
                           size="small"
                           sx={{
-                            backgroundColor: member.role === 'owner' ? '#EEF2FF' : member.role === 'admin' ? '#FEF3C7' : '#ECFDF5',
-                            color: member.role === 'owner' ? '#4F46E5' : member.role === 'admin' ? '#D97706' : '#059669',
+                            backgroundColor: member.role === 'owner' ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : member.role === 'admin' ? 'color-mix(in srgb, #FEF3C7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
+                            color: member.role === 'owner' ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : member.role === 'admin' ? '#D97706' : '#059669',
                             fontWeight: 500, fontSize: '12px', height: '24px', textTransform: 'capitalize',
                           }}
                         />
@@ -1441,18 +1441,18 @@ const OrganizationSection = () => {
                           <Button
                             size="small"
                             onClick={() => setEditingMember(null)}
-                            sx={{ textTransform: 'none', fontSize: '12px', padding: '3px 10px', borderRadius: '6px', color: '#6B7280', '&:hover': { backgroundColor: '#F3F4F6' } }}
+                            sx={{ textTransform: 'none', fontSize: '12px', padding: '3px 10px', borderRadius: '6px', color: 'var(--ktd-ink-soft, #6B7280)', '&:hover': { backgroundColor: 'var(--ktd-bg, #F3F4F6)' } }}
                           >
                             Cancel
                           </Button>
                         </Box>
                       ) : member.role === 'owner' ? (
-                        <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>—</Typography>
+                        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>—</Typography>
                       ) : (
                         <Button
                           size="small"
                           onClick={() => { setEditingMember(member.userId); setEditMemberForm({ role: member.role || 'member', businessId: member.businessId || orgData?.id || '' }); }}
-                          sx={{ textTransform: 'none', fontSize: '13px', color: '#4F46E5', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: '#EEF2FF' } }}
+                          sx={{ textTransform: 'none', fontSize: '13px', color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' } }}
                         >
                           Edit
                         </Button>
@@ -1492,7 +1492,7 @@ const OrganizationSection = () => {
           </IconButton>
         </DialogTitle>
         <DialogContent sx={dialogStyles.content}>
-          <Typography sx={{ fontSize: '14px', color: '#6B7280', mb: 2 }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 2 }}>
             You can add a business account to your organization either by creating an account or by linking an existing business.
           </Typography>
 
@@ -1508,19 +1508,19 @@ const OrganizationSection = () => {
               onClick={() => setBusinessMode('create')}
               sx={{
                 flex: 1, padding: '12px 14px', borderRadius: '10px', cursor: 'pointer',
-                border: businessMode === 'create' ? '2px solid #4F46E5' : '1.5px solid #E5E7EB',
-                backgroundColor: businessMode === 'create' ? '#EEF2FF' : '#fff',
+                border: businessMode === 'create' ? '2px solid #4F46E5' : '1.5px solid var(--ktd-line, #E5E7EB)',
+                backgroundColor: businessMode === 'create' ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
                 transition: 'all 0.15s',
               }}
             >
               <Box sx={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Box sx={{
                   width: 16, height: 16, borderRadius: '50%', boxSizing: 'border-box', flexShrink: 0,
-                  border: businessMode === 'create' ? '5px solid #4F46E5' : '2px solid #D1D5DB',
+                  border: businessMode === 'create' ? '5px solid #4F46E5' : '2px solid var(--ktd-line, #D1D5DB)',
                 }} />
                 <Box>
-                  <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827' }}>Create a business account</Typography>
-                  <Typography sx={{ fontSize: '11px', color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>Create a business account</Typography>
+                  <Typography sx={{ fontSize: '11px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                     Create a new business added to your organization.
                   </Typography>
                 </Box>
@@ -1530,19 +1530,19 @@ const OrganizationSection = () => {
               onClick={() => setBusinessMode('invite')}
               sx={{
                 flex: 1, padding: '12px 14px', borderRadius: '10px', cursor: 'pointer',
-                border: businessMode === 'invite' ? '2px solid #4F46E5' : '1.5px solid #E5E7EB',
-                backgroundColor: businessMode === 'invite' ? '#EEF2FF' : '#fff',
+                border: businessMode === 'invite' ? '2px solid #4F46E5' : '1.5px solid var(--ktd-line, #E5E7EB)',
+                backgroundColor: businessMode === 'invite' ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
                 transition: 'all 0.15s',
               }}
             >
               <Box sx={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Box sx={{
                   width: 16, height: 16, borderRadius: '50%', boxSizing: 'border-box', flexShrink: 0,
-                  border: businessMode === 'invite' ? '5px solid #4F46E5' : '2px solid #D1D5DB',
+                  border: businessMode === 'invite' ? '5px solid #4F46E5' : '2px solid var(--ktd-line, #D1D5DB)',
                 }} />
                 <Box>
-                  <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827' }}>Link an existing business</Typography>
-                  <Typography sx={{ fontSize: '11px', color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>Link an existing business</Typography>
+                  <Typography sx={{ fontSize: '11px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                     Link by business code or ID.
                   </Typography>
                 </Box>
@@ -1553,7 +1553,7 @@ const OrganizationSection = () => {
           {/* Create mode form */}
           {businessMode === 'create' && (
             <Box>
-              <Typography sx={{ fontSize: '15px', fontWeight: 600, color: '#111827', mb: 2 }}>
+              <Typography sx={{ fontSize: '15px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 2 }}>
                 Create a new business account
               </Typography>
               <TextField
@@ -1589,7 +1589,7 @@ const OrganizationSection = () => {
                 if (subcats.length === 0) return null;
                 return (
                   <Box sx={{ mb: 2 }}>
-                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#374151', mb: 1 }}>
+                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #374151)', mb: 1 }}>
                       Subcategory ({businessForm.categories.length}/3)
                     </Typography>
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -1610,11 +1610,11 @@ const OrganizationSection = () => {
                               }
                             }}
                             sx={{
-                              backgroundColor: isSelected ? '#4F46E5' : '#F3F4F6',
-                              color: isSelected ? '#fff' : isDisabled ? '#D1D5DB' : '#374151',
+                              backgroundColor: isSelected ? '#4F46E5' : 'var(--ktd-bg, #F3F4F6)',
+                              color: isSelected ? '#fff' : isDisabled ? '#D1D5DB' : 'var(--ktd-ink, #374151)',
                               fontWeight: 500, fontSize: '12px',
                               cursor: isDisabled ? 'not-allowed' : 'pointer',
-                              '&:hover': { backgroundColor: isSelected ? '#4338CA' : isDisabled ? '#F3F4F6' : '#E5E7EB' },
+                              '&:hover': { backgroundColor: isSelected ? '#4338CA' : isDisabled ? 'var(--ktd-bg, #F3F4F6)' : 'var(--ktd-raised, #E5E7EB)' },
                             }}
                           />
                         );
@@ -1661,11 +1661,11 @@ const OrganizationSection = () => {
                 InputProps={{ sx: { borderRadius: '8px' } }}
                 sx={{ width: '140px', mb: 2 }}
               />
-              <Box sx={{ p: 2, backgroundColor: '#F0FDF4', borderRadius: '8px', border: '1px solid #BBF7D0' }}>
-                <Typography sx={{ fontSize: '13px', color: '#166534', fontWeight: 500 }}>
+              <Box sx={{ p: 2, backgroundColor: 'color-mix(in srgb, #F0FDF4 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '8px', border: '1px solid color-mix(in srgb, #BBF7D0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' }}>
+                <Typography sx={{ fontSize: '13px', color: 'color-mix(in srgb, #166534 var(--ktd-text-mix, 100%), #fff)', fontWeight: 500 }}>
                   ✓ Covered by your organization subscription
                 </Typography>
-                <Typography sx={{ fontSize: '12px', color: '#15803D', mt: '4px' }}>
+                <Typography sx={{ fontSize: '12px', color: 'color-mix(in srgb, #15803D var(--ktd-text-mix, 100%), #fff)', mt: '4px' }}>
                   This business will be active immediately under your current plan.
                 </Typography>
               </Box>
@@ -1675,10 +1675,10 @@ const OrganizationSection = () => {
           {/* Invite/Link mode form */}
           {businessMode === 'invite' && (
             <Box>
-              <Typography sx={{ fontSize: '15px', fontWeight: 600, color: '#111827', mb: 1 }}>
+              <Typography sx={{ fontSize: '15px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
                 Link an existing business account
               </Typography>
-              <Typography sx={{ fontSize: '13px', color: '#6B7280', mb: 2 }}>
+              <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 2 }}>
                 Enter the business code (e.g. BIZ-7K2M or URB-HTX-BIZ-293X) or business ID to link it to your organization.
               </Typography>
               <TextField
@@ -1740,7 +1740,7 @@ const OrganizationSection = () => {
           </IconButton>
         </DialogTitle>
         <DialogContent sx={dialogStyles.content}>
-          <Typography sx={{ fontSize: '14px', color: '#6B7280', mb: 2 }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 2 }}>
             Add a team member to your organization.
           </Typography>
 
@@ -1768,9 +1768,9 @@ const OrganizationSection = () => {
                   fontWeight: 600,
                   borderRadius: '8px',
                   padding: '8px 12px',
-                  backgroundColor: memberMode === mode.id ? '#4F46E5' : '#F3F4F6',
-                  color: memberMode === mode.id ? '#fff' : '#374151',
-                  '&:hover': { backgroundColor: memberMode === mode.id ? '#4338CA' : '#E5E7EB' },
+                  backgroundColor: memberMode === mode.id ? '#4F46E5' : 'var(--ktd-bg, #F3F4F6)',
+                  color: memberMode === mode.id ? '#fff' : 'var(--ktd-ink, #374151)',
+                  '&:hover': { backgroundColor: memberMode === mode.id ? '#4338CA' : 'var(--ktd-raised, #E5E7EB)' },
                 }}
                 disableElevation
               >
@@ -1853,7 +1853,7 @@ const OrganizationSection = () => {
                   sx: { borderRadius: '8px' },
                   endAdornment: createMemberForm.username && !/^[a-z0-9][a-z0-9._-]{2,}$/.test(createMemberForm.username) ? (
                     <Tooltip title="Username must be unique. Letters, numbers, dots, dashes, underscores only. Min 3 characters, must start with a letter or number.">
-                      <Box sx={{ color: '#D32F2F', fontSize: '18px', cursor: 'pointer', fontWeight: 700 }}>⚠</Box>
+                      <Box sx={{ color: 'color-mix(in srgb, #D32F2F var(--ktd-text-mix, 100%), #fff)', fontSize: '18px', cursor: 'pointer', fontWeight: 700 }}>⚠</Box>
                     </Tooltip>
                   ) : null,
                 }}
@@ -1952,7 +1952,7 @@ const OrganizationSection = () => {
           </IconButton>
         </DialogTitle>
         <DialogContent sx={dialogStyles.content}>
-          <Typography sx={{ fontSize: '14px', color: '#6B7280', mb: 2 }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 2 }}>
             Are you sure you want to remove <strong>{deleteBusinessConfirm.name}</strong> from your organization?
           </Typography>
           <Alert severity="warning" sx={{ borderRadius: '8px', mb: 2 }}>
@@ -1967,8 +1967,8 @@ const OrganizationSection = () => {
               cursor: 'pointer',
               padding: '12px',
               borderRadius: '8px',
-              border: deleteBusinessAlso ? '1px solid #EF4444' : '1px solid #E5E7EB',
-              backgroundColor: deleteBusinessAlso ? '#FEF2F2' : '#fff',
+              border: deleteBusinessAlso ? '1px solid #EF4444' : '1px solid var(--ktd-line, #E5E7EB)',
+              backgroundColor: deleteBusinessAlso ? 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
             }}
           >
             <input
@@ -1978,10 +1978,10 @@ const OrganizationSection = () => {
               style={{ marginTop: 2, width: 16, height: 16, accentColor: '#EF4444' }}
             />
             <Box>
-              <Typography sx={{ fontSize: '13px', fontWeight: 500, color: '#111827' }}>
+              <Typography sx={{ fontSize: '13px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>
                 Also delete the business permanently
               </Typography>
-              <Typography sx={{ fontSize: '12px', color: '#6B7280', mt: '2px' }}>
+              <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mt: '2px' }}>
                 This will remove the business from KeepTabs entirely. It will no longer appear in the mobile app.
               </Typography>
             </Box>

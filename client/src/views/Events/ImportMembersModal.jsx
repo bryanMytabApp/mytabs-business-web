@@ -440,7 +440,7 @@ const ImportMembersModal = ({ isOpen, onClose, eventId, onImportComplete, onUplo
                 Upload a file with member emails (.xlsx, .csv, or .txt).
               </p>
               <div
-                style={{ ...dropzoneStyle, borderColor: dragOver ? '#00AAD6' : '#D1D5DB', background: dragOver ? 'rgba(0,170,214,0.04)' : '#FAFAFA' }}
+                style={{ ...dropzoneStyle, borderColor: dragOver ? '#00AAD6' : 'var(--ktd-line, #D1D5DB)', background: dragOver ? 'rgba(0,170,214,0.04)' : 'var(--ktd-bg, #FAFAFA)' }}
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
@@ -550,11 +550,11 @@ const ImportMembersModal = ({ isOpen, onClose, eventId, onImportComplete, onUplo
                   </div>
                   <div style={tableBodyStyle}>
                     {parsedData.errors.map((err, idx) => (
-                      <div key={idx} style={{ ...tableRowStyle, background: '#FEF2F2' }}>
-                        <span style={{ ...errorTableCellRow, color: '#6B7280' }}>{err.row}</span>
+                      <div key={idx} style={{ ...tableRowStyle, background: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' }}>
+                        <span style={{ ...errorTableCellRow, color: 'var(--ktd-ink-soft, #6B7280)' }}>{err.row}</span>
                         <span style={tableCellWide}>{err.email || '(empty)'}</span>
                         {!isMobile && <span style={tableCell}>{err.name || '—'}</span>}
-                        <span style={{ ...tableCell, color: '#DC2626', fontSize: '12px' }}>{err.error}</span>
+                        <span style={{ ...tableCell, color: 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)', fontSize: '12px' }}>{err.error}</span>
                         <span style={tableCellSmall}>
                           <button onClick={() => handleDismissError(idx)} style={dismissBtn} title="Dismiss">×</button>
                         </span>
@@ -629,7 +629,7 @@ const ImportMembersModal = ({ isOpen, onClose, eventId, onImportComplete, onUplo
                   <span style={resultLabelStyle}>Skipped</span>
                 </div>
                 <div style={resultCardStyle}>
-                  <span style={{ ...resultNumberStyle, color: '#6B7280' }}>{importResult.duplicates || 0}</span>
+                  <span style={{ ...resultNumberStyle, color: 'var(--ktd-ink-soft, #6B7280)' }}>{importResult.duplicates || 0}</span>
                   <span style={resultLabelStyle}>Duplicates</span>
                 </div>
               </div>
@@ -702,74 +702,74 @@ const ImportMembersModal = ({ isOpen, onClose, eventId, onImportComplete, onUplo
 
 // --- Styles ---
 const overlayStyle = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '16px' };
-const modalStyle = { background: 'white', borderRadius: '16px', width: '100%', maxWidth: '600px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 60px rgba(0,0,0,0.15)', overflow: 'hidden' };
-const headerStyle = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 24px', borderBottom: '1px solid #E5E7EB' };
-const titleStyle = { fontFamily: 'Outfit', fontSize: '18px', fontWeight: 600, color: '#111827', margin: 0 };
-const closeButtonStyle = { background: 'none', border: 'none', fontSize: '24px', color: '#9CA3AF', cursor: 'pointer', padding: '4px 8px', borderRadius: '6px', lineHeight: 1 };
+const modalStyle = { background: 'var(--ktd-panel, white)', borderRadius: '16px', width: '100%', maxWidth: '600px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 60px rgba(0,0,0,0.15)', overflow: 'hidden' };
+const headerStyle = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 24px', borderBottom: '1px solid var(--ktd-line, #E5E7EB)' };
+const titleStyle = { fontFamily: 'Outfit', fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', margin: 0 };
+const closeButtonStyle = { background: 'none', border: 'none', fontSize: '24px', color: 'var(--ktd-ink-mute, #9CA3AF)', cursor: 'pointer', padding: '4px 8px', borderRadius: '6px', lineHeight: 1 };
 const bodyStyle = { padding: '24px', overflowY: 'auto', flex: 1 };
-const instructionStyle = { fontFamily: 'Outfit', fontSize: '14px', color: '#4B5563', margin: '0 0 20px 0', lineHeight: 1.5 };
-const dropzoneStyle = { border: '2px dashed #D1D5DB', borderRadius: '12px', padding: '32px 24px', textAlign: 'center', cursor: 'pointer', transition: 'all 0.2s ease', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' };
-const dropzoneTextStyle = { fontFamily: 'Outfit', fontSize: '14px', color: '#4B5563', margin: '8px 0 0 0' };
+const instructionStyle = { fontFamily: 'Outfit', fontSize: '14px', color: 'var(--ktd-ink-soft, #4B5563)', margin: '0 0 20px 0', lineHeight: 1.5 };
+const dropzoneStyle = { border: '2px dashed var(--ktd-line, #D1D5DB)', borderRadius: '12px', padding: '32px 24px', textAlign: 'center', cursor: 'pointer', transition: 'all 0.2s ease', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' };
+const dropzoneTextStyle = { fontFamily: 'Outfit', fontSize: '14px', color: 'var(--ktd-ink-soft, #4B5563)', margin: '8px 0 0 0' };
 const linkStyle = { color: '#00AAD6', fontWeight: 500, textDecoration: 'underline' };
-const dropzoneHintStyle = { fontFamily: 'Outfit', fontSize: '12px', color: '#9CA3AF', margin: 0 };
-const formatHelpStyle = { marginTop: '20px', padding: '14px 16px', background: '#F9FAFB', borderRadius: '8px', border: '1px solid #F3F4F6' };
-const formatHelpTitleStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: '#374151', margin: '0 0 8px 0' };
-const formatHelpListStyle = { fontFamily: 'Outfit', fontSize: '13px', color: '#6B7280', margin: 0, paddingLeft: '18px', lineHeight: 1.7 };
-const fileInfoStyle = { display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: '#F9FAFB', borderRadius: '10px', border: '1px solid #E5E7EB', marginBottom: '12px' };
+const dropzoneHintStyle = { fontFamily: 'Outfit', fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)', margin: 0 };
+const formatHelpStyle = { marginTop: '20px', padding: '14px 16px', background: 'var(--ktd-bg, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--ktd-line, #F3F4F6)' };
+const formatHelpTitleStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #374151)', margin: '0 0 8px 0' };
+const formatHelpListStyle = { fontFamily: 'Outfit', fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', margin: 0, paddingLeft: '18px', lineHeight: 1.7 };
+const fileInfoStyle = { display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: 'var(--ktd-bg, #F9FAFB)', borderRadius: '10px', border: '1px solid var(--ktd-line, #E5E7EB)', marginBottom: '12px' };
 const fileIconWrapperStyle = { flexShrink: 0 };
 const fileDetailsStyle = { flex: 1, display: 'flex', flexDirection: 'column', gap: '2px' };
-const fileNameStyle = { fontFamily: 'Outfit', fontSize: '14px', fontWeight: 500, color: '#111827' };
-const fileSizeStyle = { fontFamily: 'Outfit', fontSize: '12px', color: '#9CA3AF' };
-const changeFileButtonStyle = { padding: '6px 14px', borderRadius: '6px', border: '1px solid #D1D5DB', background: 'white', color: '#374151', fontSize: '13px', fontFamily: 'Outfit', fontWeight: 500, cursor: 'pointer' };
-const warningBoxStyle = { display: 'flex', gap: '10px', padding: '12px 14px', background: '#FFFBEB', borderRadius: '8px', border: '1px solid #FDE68A' };
-const warningTextStyle = { fontFamily: 'Outfit', fontSize: '13px', color: '#92400E', lineHeight: 1.5 };
+const fileNameStyle = { fontFamily: 'Outfit', fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' };
+const fileSizeStyle = { fontFamily: 'Outfit', fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' };
+const changeFileButtonStyle = { padding: '6px 14px', borderRadius: '6px', border: '1px solid var(--ktd-line, #D1D5DB)', background: 'var(--ktd-panel, white)', color: 'var(--ktd-ink, #374151)', fontSize: '13px', fontFamily: 'Outfit', fontWeight: 500, cursor: 'pointer' };
+const warningBoxStyle = { display: 'flex', gap: '10px', padding: '12px 14px', background: 'color-mix(in srgb, #FFFBEB var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '8px', border: '1px solid color-mix(in srgb, #FDE68A var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' };
+const warningTextStyle = { fontFamily: 'Outfit', fontSize: '13px', color: 'color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)', lineHeight: 1.5 };
 const centerContentStyle = { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 0' };
-const spinnerStyle = { width: '36px', height: '36px', border: '3px solid #E5E7EB', borderTopColor: '#00AAD6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' };
-const uploadingTextStyle = { fontFamily: 'Outfit', fontSize: '16px', fontWeight: 500, color: '#111827', marginTop: '16px' };
-const uploadingSubtextStyle = { fontFamily: 'Outfit', fontSize: '13px', color: '#9CA3AF', marginTop: '4px' };
-const successBannerStyle = { display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 16px', background: '#ECFDF5', borderRadius: '10px', border: '1px solid #A7F3D0', marginBottom: '20px' };
+const spinnerStyle = { width: '36px', height: '36px', border: '3px solid var(--ktd-line, #E5E7EB)', borderTopColor: '#00AAD6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' };
+const uploadingTextStyle = { fontFamily: 'Outfit', fontSize: '16px', fontWeight: 500, color: 'var(--ktd-ink, #111827)', marginTop: '16px' };
+const uploadingSubtextStyle = { fontFamily: 'Outfit', fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)', marginTop: '4px' };
+const successBannerStyle = { display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 16px', background: 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '10px', border: '1px solid color-mix(in srgb, #A7F3D0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))', marginBottom: '20px' };
 const successTextStyle = { fontFamily: 'Outfit', fontSize: '15px', fontWeight: 600, color: '#059669' };
-const infoBannerStyle = { display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 16px', background: '#EFF6FF', borderRadius: '10px', border: '1px solid #BFDBFE', marginBottom: '20px' };
-const infoTextStyle = { fontFamily: 'Outfit', fontSize: '15px', fontWeight: 600, color: '#2563EB' };
+const infoBannerStyle = { display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 16px', background: 'color-mix(in srgb, #EFF6FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '10px', border: '1px solid color-mix(in srgb, #BFDBFE var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))', marginBottom: '20px' };
+const infoTextStyle = { fontFamily: 'Outfit', fontSize: '15px', fontWeight: 600, color: 'color-mix(in srgb, #2563EB var(--ktd-text-mix, 100%), #fff)' };
 const resultsGridStyle = { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '20px' };
-const resultCardStyle = { display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px', background: '#F9FAFB', borderRadius: '10px', border: '1px solid #E5E7EB' };
+const resultCardStyle = { display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px', background: 'var(--ktd-bg, #F9FAFB)', borderRadius: '10px', border: '1px solid var(--ktd-line, #E5E7EB)' };
 const resultNumberStyle = { fontFamily: 'Outfit', fontSize: '24px', fontWeight: 700, color: '#059669' };
-const resultLabelStyle = { fontFamily: 'Outfit', fontSize: '12px', color: '#6B7280', marginTop: '2px' };
+const resultLabelStyle = { fontFamily: 'Outfit', fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', marginTop: '2px' };
 // Preview table styles
-const tabsContainerStyle = { display: 'flex', gap: '0', marginBottom: '12px', borderBottom: '2px solid #E5E7EB', alignItems: 'center' };
-const tabStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 500, color: '#6B7280', background: 'none', border: 'none', borderBottom: '2px solid transparent', padding: '8px 16px', cursor: 'pointer', marginBottom: '-2px' };
+const tabsContainerStyle = { display: 'flex', gap: '0', marginBottom: '12px', borderBottom: '2px solid var(--ktd-line, #E5E7EB)', alignItems: 'center' };
+const tabStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 500, color: 'var(--ktd-ink-soft, #6B7280)', background: 'none', border: 'none', borderBottom: '2px solid transparent', padding: '8px 16px', cursor: 'pointer', marginBottom: '-2px' };
 const tabActiveStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: '#059669', background: 'none', border: 'none', borderBottom: '2px solid #059669', padding: '8px 16px', cursor: 'pointer', marginBottom: '-2px' };
-const tabActiveErrorStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: '#DC2626', background: 'none', border: 'none', borderBottom: '2px solid #DC2626', padding: '8px 16px', cursor: 'pointer', marginBottom: '-2px' };
+const tabActiveErrorStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)', background: 'none', border: 'none', borderBottom: '2px solid #DC2626', padding: '8px 16px', cursor: 'pointer', marginBottom: '-2px' };
 const summaryBadgeYellow = { fontFamily: 'Outfit', fontSize: '11px', fontWeight: 600, color: '#D97706', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '12px', padding: '3px 8px', marginLeft: 'auto' };
-const tableContainerStyle = { borderRadius: '8px', border: '1px solid #E5E7EB', overflow: 'hidden', marginBottom: '12px' };
-const tableHeaderRowStyle = { display: 'flex', background: '#F9FAFB', padding: '8px 12px', borderBottom: '1px solid #E5E7EB' };
+const tableContainerStyle = { borderRadius: '8px', border: '1px solid var(--ktd-line, #E5E7EB)', overflow: 'hidden', marginBottom: '12px' };
+const tableHeaderRowStyle = { display: 'flex', background: 'var(--ktd-bg, #F9FAFB)', padding: '8px 12px', borderBottom: '1px solid var(--ktd-line, #E5E7EB)' };
 const tableHeaderCellWide = { flex: 2, fontFamily: 'Outfit', fontSize: '11px', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase' };
 const tableHeaderCell = { flex: 1, fontFamily: 'Outfit', fontSize: '11px', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase' };
 const tableHeaderCellSmall = { width: '30px' };
 const tableBodyStyle = { maxHeight: '300px', overflowY: 'auto' };
-const tableRowStyle = { display: 'flex', alignItems: 'center', padding: '7px 12px', borderBottom: '1px solid #F3F4F6' };
+const tableRowStyle = { display: 'flex', alignItems: 'center', padding: '7px 12px', borderBottom: '1px solid var(--ktd-line, #F3F4F6)' };
 const tableCellWide = { flex: 2, fontFamily: 'Outfit', fontSize: '13px', color: '#111827', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
 const tableCell = { flex: 1, fontFamily: 'Outfit', fontSize: '13px', color: '#374151', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
 const tableCellSmall = { width: '30px', textAlign: 'center' };
 const removeRowBtn = { background: 'none', border: 'none', color: '#9CA3AF', fontSize: '16px', cursor: 'pointer', padding: '2px 6px', borderRadius: '4px' };
 const dismissBtn = { background: 'none', border: 'none', color: '#DC2626', fontSize: '16px', cursor: 'pointer', padding: '2px 6px', borderRadius: '4px', opacity: 0.6 };
-const dismissAllContainerStyle = { display: 'flex', justifyContent: 'flex-end', padding: '8px 12px', borderTop: '1px solid #FEE2E2', background: '#FEF2F2' };
+const dismissAllContainerStyle = { display: 'flex', justifyContent: 'flex-end', padding: '8px 12px', borderTop: '1px solid color-mix(in srgb, #FEE2E2 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))', background: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' };
 const dismissAllBtn = { fontFamily: 'Outfit', fontSize: '12px', fontWeight: 500, color: '#6B7280', background: 'none', border: '1px solid #D1D5DB', borderRadius: '6px', padding: '4px 12px', cursor: 'pointer' };
-const moreRowsStyle = { fontFamily: 'Outfit', fontSize: '12px', color: '#6B7280', textAlign: 'center', padding: '8px 0', margin: 0 };
+const moreRowsStyle = { fontFamily: 'Outfit', fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', textAlign: 'center', padding: '8px 0', margin: 0 };
 // Errors section styles
 const errorTableCellRow = { width: '40px', fontFamily: 'Outfit', fontSize: '12px', fontWeight: 500, color: '#6B7280' };
 
 // Result error details
 const errorDetailsSectionStyle = { marginTop: '4px' };
-const errorDetailsHeaderStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: '#374151', margin: '0 0 8px 0' };
-const errorDetailsListStyle = { maxHeight: '150px', overflowY: 'auto', borderRadius: '8px', border: '1px solid #FEE2E2', background: '#FEF2F2', padding: '8px' };
-const errorDetailRowStyle = { display: 'flex', justifyContent: 'space-between', padding: '6px 8px', fontSize: '12px', fontFamily: 'Outfit', borderBottom: '1px solid #FECACA' };
-const errorDetailEmailStyle = { color: '#374151', fontWeight: 500 };
-const errorDetailMsgStyle = { color: '#DC2626' };
+const errorDetailsHeaderStyle = { fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #374151)', margin: '0 0 8px 0' };
+const errorDetailsListStyle = { maxHeight: '150px', overflowY: 'auto', borderRadius: '8px', border: '1px solid color-mix(in srgb, #FEE2E2 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))', background: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', padding: '8px' };
+const errorDetailRowStyle = { display: 'flex', justifyContent: 'space-between', padding: '6px 8px', fontSize: '12px', fontFamily: 'Outfit', borderBottom: '1px solid color-mix(in srgb, #FECACA var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' };
+const errorDetailEmailStyle = { color: 'var(--ktd-ink, #374151)', fontWeight: 500 };
+const errorDetailMsgStyle = { color: 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)' };
 
-const errorStyle = { fontFamily: 'Outfit', fontSize: '13px', color: '#DC2626', margin: '12px 0 0 0', padding: '10px 14px', background: '#FEF2F2', borderRadius: '8px', border: '1px solid #FEE2E2' };
-const footerStyle = { display: 'flex', justifyContent: 'flex-end', gap: '10px', padding: '16px 24px', borderTop: '1px solid #E5E7EB' };
-const cancelButtonStyle = { padding: '10px 20px', borderRadius: '8px', border: '1px solid #D1D5DB', background: 'white', color: '#374151', fontSize: '14px', fontFamily: 'Outfit', fontWeight: 500, cursor: 'pointer' };
+const errorStyle = { fontFamily: 'Outfit', fontSize: '13px', color: 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)', margin: '12px 0 0 0', padding: '10px 14px', background: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '8px', border: '1px solid color-mix(in srgb, #FEE2E2 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))' };
+const footerStyle = { display: 'flex', justifyContent: 'flex-end', gap: '10px', padding: '16px 24px', borderTop: '1px solid var(--ktd-line, #E5E7EB)' };
+const cancelButtonStyle = { padding: '10px 20px', borderRadius: '8px', border: '1px solid var(--ktd-line, #D1D5DB)', background: 'var(--ktd-panel, white)', color: 'var(--ktd-ink, #374151)', fontSize: '14px', fontFamily: 'Outfit', fontWeight: 500, cursor: 'pointer' };
 const primaryButtonStyle = { padding: '10px 20px', borderRadius: '8px', border: 'none', background: '#00AAD6', color: 'white', fontSize: '14px', fontFamily: 'Outfit', fontWeight: 600, cursor: 'pointer' };
 
 export default ImportMembersModal;

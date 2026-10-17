@@ -68,7 +68,7 @@ function StatCard({ icon, value, label, color, delay }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: hovered ? "rgba(255,255,255,0.72)" : "rgba(255,255,255,0.52)",
+        background: hovered ? "var(--ktd-panel, rgba(255,255,255,0.72))" : "var(--ktd-glass, rgba(255,255,255,0.52))",
         backdropFilter: "blur(20px)",
         border: `1px solid ${hovered ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.55)"}`,
         borderRadius: 20, padding: "24px 28px", flex: "1 1 140px",
@@ -79,8 +79,8 @@ function StatCard({ icon, value, label, color, delay }) {
       }}>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${color}, transparent)`, borderRadius: "20px 20px 0 0" }} />
       <div style={{ fontSize: 22, marginBottom: 10 }}>{icon}</div>
-      <div style={{ fontSize: 38, fontWeight: 900, color: "#0d1b35", lineHeight: 1, fontFamily: "'Nunito', sans-serif" }}>{count}</div>
-      <div style={{ fontSize: 11, fontWeight: 700, color: "#4a6080", letterSpacing: "0.12em", textTransform: "uppercase", marginTop: 6, fontFamily: "'Nunito', sans-serif" }}>{label}</div>
+      <div style={{ fontSize: 38, fontWeight: 900, color: "var(--ktd-ink, #0d1b35)", lineHeight: 1, fontFamily: "'Nunito', sans-serif" }}>{count}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", letterSpacing: "0.12em", textTransform: "uppercase", marginTop: 6, fontFamily: "'Nunito', sans-serif" }}>{label}</div>
     </div>
   );
 }
@@ -137,8 +137,8 @@ function EventRow({ event, index, color, onClick }) {
       onClick={onClick}
       style={{
         display: "flex", alignItems: "center", gap: 16, padding: "16px 20px",
-        background: hovered ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.45)",
-        backdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.6)",
+        background: hovered ? "var(--ktd-panel, rgba(255,255,255,0.7))" : "var(--ktd-glass, rgba(255,255,255,0.45))",
+        backdropFilter: "blur(16px)", border: "1px solid var(--ktd-line, rgba(255,255,255,0.6))",
         borderRadius: 16, cursor: "pointer", transition: "all 0.25s ease",
         transform: hovered ? "translateX(4px)" : "translateX(0)",
       }}>
@@ -147,18 +147,18 @@ function EventRow({ event, index, color, onClick }) {
         <div style={{ fontSize: 18, fontWeight: 900, color: "white", lineHeight: 1.1, fontFamily: "'Nunito', sans-serif" }}>{dayNum}</div>
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div className="hmv-event-name" style={{ fontSize: 15, fontWeight: 800, color: "#0d1b35", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontFamily: "'Nunito', sans-serif" }}>{event.name}</div>
-        <div style={{ fontSize: 12, color: "#4a6080", fontWeight: 600, marginTop: 2, fontFamily: "'Nunito', sans-serif" }}>{month} {dayNum}</div>
+        <div className="hmv-event-name" style={{ fontSize: 15, fontWeight: 800, color: "var(--ktd-ink, #0d1b35)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontFamily: "'Nunito', sans-serif" }}>{event.name}</div>
+        <div style={{ fontSize: 12, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", fontWeight: 600, marginTop: 2, fontFamily: "'Nunito', sans-serif" }}>{month} {dayNum}</div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
         <div style={{ width: 6, height: 6, borderRadius: "50%", background: statusDot, boxShadow: isLive ? `0 0 8px ${statusDot}` : "none", animation: isLive ? "pulse 2s infinite" : "none" }} />
         <span style={{ fontSize: 11, fontWeight: 700, color: statusColor, fontFamily: "'Nunito', sans-serif" }}>{statusText}</span>
       </div>
       <div style={{ textAlign: "right" }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: "#4a6080", letterSpacing: "0.08em", fontFamily: "'Nunito', sans-serif" }}>PTA</div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", letterSpacing: "0.08em", fontFamily: "'Nunito', sans-serif" }}>PTA</div>
         <div style={{ fontSize: 16, fontWeight: 900, color: color, fontFamily: "'Nunito', sans-serif" }}>{event.ptaCount || 0}</div>
       </div>
-      <div style={{ color: "#4a6080", fontSize: 14 }}>›</div>
+      <div style={{ color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", fontSize: 14 }}>›</div>
     </div>
   );
 }
@@ -370,7 +370,7 @@ const HomeMainView = () => {
 
 
   return (
-    <div className="hmv-wrap" style={{ minHeight: "100vh", fontFamily: "'Nunito', sans-serif", background: "linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%)", overflowX: "hidden", overflowY: "auto", padding: "28px 32px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div className="hmv-wrap" style={{ minHeight: "100vh", fontFamily: "'Nunito', sans-serif", background: "var(--ktd-bg, linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%))", overflowX: "hidden", overflowY: "auto", padding: "28px 32px", display: "flex", flexDirection: "column", alignItems: "center" }}>
     <div className="hmv-inner" style={{ maxWidth: "1200px", width: "100%", margin: "0 auto", display: "flex", flexDirection: "column", gap: 24 }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap');
@@ -391,20 +391,20 @@ const HomeMainView = () => {
       {/* ── TOPBAR ── */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", animation: "fadeIn 0.6s ease both" }}>
         <div>
-          <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(13,27,53,0.55)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 4 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "var(--ktd-ink-soft, rgba(13,27,53,0.55))", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 4 }}>
             {time.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
           </div>
-          <h1 style={{ fontSize: "clamp(22px,3vw,32px)", fontWeight: 1000, color: "#0d1b35", lineHeight: 1.1, textShadow: "0 1px 4px rgba(0,0,0,0.15)", margin: 0 }}>
+          <h1 style={{ fontSize: "clamp(22px,3vw,32px)", fontWeight: 1000, color: "var(--ktd-ink, #0d1b35)", lineHeight: 1.1, textShadow: "0 1px 4px rgba(0,0,0,0.15)", margin: 0 }}>
             Welcome back, <span style={{ color: "#f97316" }}>{businessName}</span> 🎉
           </h1>
-          <p style={{ fontSize: 14, color: "#2a4a6e", fontWeight: 600, marginTop: 4 }}>Here's what's happening with your business</p>
+          <p style={{ fontSize: 14, color: "color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)", fontWeight: 600, marginTop: 4 }}>Here's what's happening with your business</p>
         </div>
         <div className="hmv-clock-avatar" style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <div style={{ background: "rgba(255,255,255,0.5)", backdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.65)", borderRadius: 14, padding: "10px 18px", textAlign: "center" }}>
-            <div style={{ fontSize: 18, fontWeight: 900, color: "#0d1b35", letterSpacing: "0.05em" }}>
+          <div style={{ background: "var(--ktd-glass, rgba(255,255,255,0.5))", backdropFilter: "blur(16px)", border: "1px solid var(--ktd-line, rgba(255,255,255,0.65))", borderRadius: 14, padding: "10px 18px", textAlign: "center" }}>
+            <div style={{ fontSize: 18, fontWeight: 900, color: "var(--ktd-ink, #0d1b35)", letterSpacing: "0.05em" }}>
               {time.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
             </div>
-            <div style={{ fontSize: 10, color: "#4a6080", fontWeight: 700, letterSpacing: "0.1em" }}>LIVE</div>
+            <div style={{ fontSize: 10, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", fontWeight: 700, letterSpacing: "0.1em" }}>LIVE</div>
           </div>
           <div style={{ width: 44, height: 44, borderRadius: 14, background: "linear-gradient(135deg,#f97316,#fb923c)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 17, color: "white", boxShadow: "0 4px 14px rgba(249,115,22,0.4)", cursor: "pointer" }}>
             {businessName?.[0]?.toUpperCase() || "U"}
@@ -421,8 +421,8 @@ const HomeMainView = () => {
       </div>
 
       {/* ── QUICK ACTIONS ── */}
-      <div style={{ background: "rgba(255,255,255,0.45)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.65)", borderRadius: 22, padding: "22px 24px", animation: "slideIn 0.5s 0.2s both" }}>
-        <div style={{ fontSize: 12, fontWeight: 800, color: "#2a4a6e", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 16 }}>Quick Actions</div>
+      <div style={{ background: "var(--ktd-glass, rgba(255,255,255,0.45))", backdropFilter: "blur(20px)", border: "1px solid var(--ktd-line, rgba(255,255,255,0.65))", borderRadius: 22, padding: "22px 24px", animation: "slideIn 0.5s 0.2s both" }}>
+        <div style={{ fontSize: 12, fontWeight: 800, color: "color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 16 }}>Quick Actions</div>
         <div className="hmv-actions" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           {QUICK_ACTIONS.map((a, i) => (
             <button key={i} className="action-btn" onClick={() => navigate(a.path)}
@@ -435,7 +435,7 @@ const HomeMainView = () => {
               <div style={{ width: 40, height: 40, borderRadius: 12, background: a.color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, color: "white" }}>
                 {a.icon}
               </div>
-              <span style={{ fontSize: 12, fontWeight: 800, color: "#0d1b35" }}>{a.label}</span>
+              <span style={{ fontSize: 12, fontWeight: 800, color: "var(--ktd-ink, #0d1b35)" }}>{a.label}</span>
             </button>
           ))}
         </div>
@@ -445,9 +445,9 @@ const HomeMainView = () => {
       <div className="hmv-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, flex: 1 }}>
 
         {/* Upcoming Events */}
-        <div style={{ background: "rgba(255,255,255,0.45)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.65)", borderRadius: 22, padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ background: "var(--ktd-glass, rgba(255,255,255,0.45))", backdropFilter: "blur(20px)", border: "1px solid var(--ktd-line, rgba(255,255,255,0.65))", borderRadius: 22, padding: "22px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: "#2a4a6e", letterSpacing: "0.14em", textTransform: "uppercase" }}>Upcoming Events</div>
+            <div style={{ fontSize: 12, fontWeight: 800, color: "color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)", letterSpacing: "0.14em", textTransform: "uppercase" }}>Upcoming Events</div>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", animation: "pulse 2s infinite" }} />
               <span style={{ fontSize: 11, fontWeight: 700, color: "#34d399" }}>{metrics.activeEvents} Active</span>
@@ -457,14 +457,14 @@ const HomeMainView = () => {
             {upcomingEvents.length > 0 ? (
               upcomingEvents.map((ev, i) => <EventRow key={ev._id} event={ev} index={i} color={EVENT_COLORS[i % EVENT_COLORS.length]} onClick={() => navigate(`/admin/my-events/${ev._id}`)} />)
             ) : (
-              <div style={{ textAlign: "center", padding: "24px", color: "#4a6080", fontSize: 14, fontWeight: 600 }}>
+              <div style={{ textAlign: "center", padding: "24px", color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", fontSize: 14, fontWeight: 600 }}>
                 No upcoming events
               </div>
             )}
           </div>
           <button
             onClick={() => navigate("/admin/my-events/create")}
-            style={{ width: "100%", padding: "12px", borderRadius: 14, background: "rgba(13,27,53,0.07)", border: "1.5px dashed rgba(13,27,53,0.2)", color: "#2a4a6e", fontWeight: 800, fontSize: 13, cursor: "pointer", fontFamily: "'Nunito', sans-serif", transition: "all 0.2s" }}
+            style={{ width: "100%", padding: "12px", borderRadius: 14, background: "rgba(13,27,53,0.07)", border: "1.5px dashed var(--ktd-line, rgba(13,27,53,0.2))", color: "color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)", fontWeight: 800, fontSize: 13, cursor: "pointer", fontFamily: "'Nunito', sans-serif", transition: "all 0.2s" }}
             onMouseEnter={e => e.target.style.background = "rgba(13,27,53,0.12)"}
             onMouseLeave={e => e.target.style.background = "rgba(13,27,53,0.07)"}>
             + Create New Event
@@ -475,9 +475,9 @@ const HomeMainView = () => {
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
           {/* Mini analytics bar */}
-          <div style={{ background: "rgba(255,255,255,0.45)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.65)", borderRadius: 22, padding: "22px 24px" }}>
+          <div style={{ background: "var(--ktd-glass, rgba(255,255,255,0.45))", backdropFilter: "blur(20px)", border: "1px solid var(--ktd-line, rgba(255,255,255,0.65))", borderRadius: 22, padding: "22px 24px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: "#2a4a6e", letterSpacing: "0.14em", textTransform: "uppercase" }}>Performance Goals</div>
+              <div style={{ fontSize: 12, fontWeight: 800, color: "color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)", letterSpacing: "0.14em", textTransform: "uppercase" }}>Performance Goals</div>
               <button
                 onClick={() => { setEditingGoals(goals); setShowGoalsModal(true); }}
                 style={{ background: "rgba(249,115,22,0.15)", border: "none", borderRadius: 8, padding: "6px 12px", fontSize: 11, fontWeight: 700, color: "#f97316", cursor: "pointer", fontFamily: "'Nunito', sans-serif", transition: "all 0.2s" }}
@@ -493,7 +493,7 @@ const HomeMainView = () => {
             ].map((b, i) => (
               <div key={i} style={{ marginBottom: i < 2 ? 14 : 0 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: "#0d1b35" }}>{b.label}</span>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)" }}>{b.label}</span>
                   <span style={{ fontSize: 12, fontWeight: 800, color: b.color }}>{b.used}/{b.total}</span>
                 </div>
                 <div style={{ height: 8, background: "rgba(13,27,53,0.08)", borderRadius: 8, overflow: "hidden" }}>
@@ -510,9 +510,9 @@ const HomeMainView = () => {
           </div>
 
           {/* Recent Activity */}
-          <div style={{ background: "rgba(255,255,255,0.45)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.65)", borderRadius: 22, padding: "22px 24px", flex: 1 }}>
+          <div style={{ background: "var(--ktd-glass, rgba(255,255,255,0.45))", backdropFilter: "blur(20px)", border: "1px solid var(--ktd-line, rgba(255,255,255,0.65))", borderRadius: 22, padding: "22px 24px", flex: 1 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: "#2a4a6e", letterSpacing: "0.14em", textTransform: "uppercase" }}>Recent Activity</div>
+              <div style={{ fontSize: 12, fontWeight: 800, color: "color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)", letterSpacing: "0.14em", textTransform: "uppercase" }}>Recent Activity</div>
               <button
                 onClick={() => { setEditingActivitySettings(activitySettings); setShowActivitySettingsModal(true); }}
                 style={{ background: "rgba(167,139,250,0.15)", border: "none", borderRadius: 8, padding: "6px 12px", fontSize: 11, fontWeight: 700, color: "#a78bfa", cursor: "pointer", fontFamily: "'Nunito', sans-serif", transition: "all 0.2s" }}
@@ -547,14 +547,14 @@ const HomeMainView = () => {
                     return (
                       <div key={activity.timestamp + i} style={{
                         display: "flex", alignItems: "center", gap: 14, padding: "14px 18px",
-                        background: "rgba(255,255,255,0.38)", backdropFilter: "blur(12px)",
-                        border: "1px solid rgba(255,255,255,0.55)", borderRadius: 14,
+                        background: "var(--ktd-glass, rgba(255,255,255,0.38))", backdropFilter: "blur(12px)",
+                        border: "1px solid var(--ktd-line, rgba(255,255,255,0.55))", borderRadius: 14,
                       }}>
                         <div style={{ width: 36, height: 36, borderRadius: 10, background: `${activity.color || '#4dd9e0'}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>{activity.icon || '📋'}</div>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: "#0d1b35", fontFamily: "'Nunito', sans-serif" }}>{activity.message}</div>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)", fontFamily: "'Nunito', sans-serif" }}>{activity.message}</div>
                         </div>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#4a6080", whiteSpace: "nowrap", fontFamily: "'Nunito', sans-serif" }}>{timeAgo}</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", whiteSpace: "nowrap", fontFamily: "'Nunito', sans-serif" }}>{timeAgo}</div>
                       </div>
                     );
                   });
@@ -570,14 +570,14 @@ const HomeMainView = () => {
                     return (
                       <div key={i} style={{
                         display: "flex", alignItems: "center", gap: 14, padding: "14px 18px",
-                        background: "rgba(255,255,255,0.38)", backdropFilter: "blur(12px)",
-                        border: "1px solid rgba(255,255,255,0.55)", borderRadius: 14,
+                        background: "var(--ktd-glass, rgba(255,255,255,0.38))", backdropFilter: "blur(12px)",
+                        border: "1px solid var(--ktd-line, rgba(255,255,255,0.55))", borderRadius: 14,
                       }}>
                         <div style={{ width: 36, height: 36, borderRadius: 10, background: `${c}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>{item.icon}</div>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: "#0d1b35", fontFamily: "'Nunito', sans-serif" }}>{item.text}</div>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)", fontFamily: "'Nunito', sans-serif" }}>{item.text}</div>
                         </div>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#4a6080", whiteSpace: "nowrap", fontFamily: "'Nunito', sans-serif" }}>{item.time}</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", whiteSpace: "nowrap", fontFamily: "'Nunito', sans-serif" }}>{item.time}</div>
                       </div>
                     );
                   });
@@ -598,26 +598,26 @@ const HomeMainView = () => {
           animation: "fadeIn 0.2s ease"
         }} onClick={() => setShowGoalsModal(false)}>
           <div style={{
-            background: "white", borderRadius: 24, padding: "32px", width: "100%", maxWidth: 420,
+            background: "var(--ktd-panel, white)", borderRadius: 24, padding: "32px", width: "100%", maxWidth: 420,
             boxShadow: "0 24px 80px rgba(0,0,0,0.2)", animation: "slideIn 0.3s ease"
           }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-              <h2 style={{ fontSize: 20, fontWeight: 900, color: "#0d1b35", margin: 0, fontFamily: "'Nunito', sans-serif" }}>
+              <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--ktd-ink, #0d1b35)", margin: 0, fontFamily: "'Nunito', sans-serif" }}>
                 Set Performance Goals
               </h2>
               <button onClick={() => setShowGoalsModal(false)} style={{
-                background: "none", border: "none", fontSize: 24, color: "#94a3b8", cursor: "pointer", padding: 4
+                background: "none", border: "none", fontSize: 24, color: "var(--ktd-ink-mute, #94a3b8)", cursor: "pointer", padding: 4
               }}>×</button>
             </div>
             
-            <p style={{ fontSize: 14, color: "#4a6080", marginBottom: 24, fontFamily: "'Nunito', sans-serif" }}>
+            <p style={{ fontSize: 14, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", marginBottom: 24, fontFamily: "'Nunito', sans-serif" }}>
               Set your business goals to track progress on the dashboard.
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               {/* Followers Goal */}
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0d1b35", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
                   👥 Followers Goal
                 </label>
                 <input
@@ -625,21 +625,21 @@ const HomeMainView = () => {
                   value={editingGoals.followers}
                   onChange={e => setEditingGoals(prev => ({ ...prev, followers: parseInt(e.target.value) || 0 }))}
                   style={{
-                    width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid #e2e8f0",
+                    width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid color-mix(in srgb, #e2e8f0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
                     fontSize: 16, fontWeight: 600, fontFamily: "'Nunito', sans-serif", outline: "none",
                     transition: "border-color 0.2s"
                   }}
                   onFocus={e => e.target.style.borderColor = "#a78bfa"}
                   onBlur={e => e.target.style.borderColor = "#e2e8f0"}
                 />
-                <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
+                <div style={{ fontSize: 11, color: "var(--ktd-ink-mute, #94a3b8)", marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
                   Current: {metrics.followers} followers
                 </div>
               </div>
 
               {/* Events Goal */}
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0d1b35", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
                   📅 Events Goal
                 </label>
                 <input
@@ -647,21 +647,21 @@ const HomeMainView = () => {
                   value={editingGoals.events}
                   onChange={e => setEditingGoals(prev => ({ ...prev, events: parseInt(e.target.value) || 0 }))}
                   style={{
-                    width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid #e2e8f0",
+                    width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid color-mix(in srgb, #e2e8f0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
                     fontSize: 16, fontWeight: 600, fontFamily: "'Nunito', sans-serif", outline: "none",
                     transition: "border-color 0.2s"
                   }}
                   onFocus={e => e.target.style.borderColor = "#f97316"}
                   onBlur={e => e.target.style.borderColor = "#e2e8f0"}
                 />
-                <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
+                <div style={{ fontSize: 11, color: "var(--ktd-ink-mute, #94a3b8)", marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
                   Current: {metrics.totalEvents} events
                 </div>
               </div>
 
               {/* PTA Goal */}
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0d1b35", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
                   ✓ PTA (Plan to Attend) Goal
                 </label>
                 <input
@@ -669,14 +669,14 @@ const HomeMainView = () => {
                   value={editingGoals.pta}
                   onChange={e => setEditingGoals(prev => ({ ...prev, pta: parseInt(e.target.value) || 0 }))}
                   style={{
-                    width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid #e2e8f0",
+                    width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid color-mix(in srgb, #e2e8f0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
                     fontSize: 16, fontWeight: 600, fontFamily: "'Nunito', sans-serif", outline: "none",
                     transition: "border-color 0.2s"
                   }}
                   onFocus={e => e.target.style.borderColor = "#4dd9e0"}
                   onBlur={e => e.target.style.borderColor = "#e2e8f0"}
                 />
-                <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
+                <div style={{ fontSize: 11, color: "var(--ktd-ink-mute, #94a3b8)", marginTop: 4, fontFamily: "'Nunito', sans-serif" }}>
                   Current: {metrics.totalPTA} total PTA
                 </div>
               </div>
@@ -686,8 +686,8 @@ const HomeMainView = () => {
               <button
                 onClick={() => setShowGoalsModal(false)}
                 style={{
-                  flex: 1, padding: "14px", borderRadius: 12, border: "2px solid #e2e8f0", background: "white",
-                  fontSize: 14, fontWeight: 700, color: "#4a6080", cursor: "pointer", fontFamily: "'Nunito', sans-serif",
+                  flex: 1, padding: "14px", borderRadius: 12, border: "2px solid color-mix(in srgb, #e2e8f0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))", background: "var(--ktd-panel, white)",
+                  fontSize: 14, fontWeight: 700, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", cursor: "pointer", fontFamily: "'Nunito', sans-serif",
                   transition: "all 0.2s"
                 }}>
                 Cancel
@@ -717,35 +717,35 @@ const HomeMainView = () => {
           animation: "fadeIn 0.2s ease"
         }} onClick={() => setShowActivitySettingsModal(false)}>
           <div style={{
-            background: "white", borderRadius: 24, padding: "32px", width: "100%", maxWidth: 480,
+            background: "var(--ktd-panel, white)", borderRadius: 24, padding: "32px", width: "100%", maxWidth: 480,
             maxHeight: "90vh", overflowY: "auto",
             boxShadow: "0 24px 80px rgba(0,0,0,0.2)", animation: "slideIn 0.3s ease"
           }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-              <h2 style={{ fontSize: 20, fontWeight: 900, color: "#0d1b35", margin: 0, fontFamily: "'Nunito', sans-serif" }}>
+              <h2 style={{ fontSize: 20, fontWeight: 900, color: "var(--ktd-ink, #0d1b35)", margin: 0, fontFamily: "'Nunito', sans-serif" }}>
                 Activity Settings
               </h2>
               <button onClick={() => setShowActivitySettingsModal(false)} style={{
-                background: "none", border: "none", fontSize: 24, color: "#94a3b8", cursor: "pointer", padding: 4
+                background: "none", border: "none", fontSize: 24, color: "var(--ktd-ink-mute, #94a3b8)", cursor: "pointer", padding: 4
               }}>×</button>
             </div>
             
-            <p style={{ fontSize: 14, color: "#4a6080", marginBottom: 24, fontFamily: "'Nunito', sans-serif" }}>
+            <p style={{ fontSize: 14, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", marginBottom: 24, fontFamily: "'Nunito', sans-serif" }}>
               Choose which activity types to show and how many items to display.
             </p>
 
             {/* Display Count */}
             <div style={{ marginBottom: 24 }}>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0d1b35", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
+              <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)", marginBottom: 8, fontFamily: "'Nunito', sans-serif" }}>
                 Number of items to show
               </label>
               <select
                 value={editingActivitySettings.displayCount}
                 onChange={e => setEditingActivitySettings(prev => ({ ...prev, displayCount: parseInt(e.target.value) }))}
                 style={{
-                  width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid #e2e8f0",
+                  width: "100%", padding: "12px 16px", borderRadius: 12, border: "2px solid color-mix(in srgb, #e2e8f0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
                   fontSize: 14, fontWeight: 600, fontFamily: "'Nunito', sans-serif", outline: "none",
-                  cursor: "pointer", background: "white", color: "#0d1b35"
+                  cursor: "pointer", background: "var(--ktd-panel, white)", color: "var(--ktd-ink, #0d1b35)"
                 }}>
                 {[3, 4, 5, 6, 7, 8, 9, 10].map(num => (
                   <option key={num} value={num}>{num} items</option>
@@ -756,7 +756,7 @@ const HomeMainView = () => {
             {/* Activity Types - Clean Multi-select */}
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <label style={{ fontSize: 12, fontWeight: 700, color: "#0d1b35", fontFamily: "'Nunito', sans-serif" }}>
+                <label style={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #0d1b35)", fontFamily: "'Nunito', sans-serif" }}>
                   Activity types to show
                 </label>
                 <button
@@ -769,7 +769,7 @@ const HomeMainView = () => {
                   }}
                   style={{
                     background: "none", border: "none", fontSize: 11, fontWeight: 700,
-                    color: "#6366f1", cursor: "pointer", fontFamily: "'Nunito', sans-serif"
+                    color: "color-mix(in srgb, #6366f1 var(--ktd-text-mix, 100%), #fff)", cursor: "pointer", fontFamily: "'Nunito', sans-serif"
                   }}>
                   {editingActivitySettings.enabledTypes.length === ACTIVITY_TYPES.length ? "Clear all" : "Select all"}
                 </button>
@@ -777,11 +777,11 @@ const HomeMainView = () => {
               
               {/* Selected tags */}
               <div style={{ 
-                minHeight: 48, padding: "8px 12px", borderRadius: 12, border: "2px solid #e2e8f0",
-                background: "white", marginBottom: 8, display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center"
+                minHeight: 48, padding: "8px 12px", borderRadius: 12, border: "2px solid color-mix(in srgb, #e2e8f0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
+                background: "var(--ktd-panel, white)", marginBottom: 8, display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center"
               }}>
                 {editingActivitySettings.enabledTypes.length === 0 ? (
-                  <span style={{ color: "#94a3b8", fontSize: 13, fontFamily: "'Nunito', sans-serif" }}>Click below to select activity types...</span>
+                  <span style={{ color: "var(--ktd-ink-mute, #94a3b8)", fontSize: 13, fontFamily: "'Nunito', sans-serif" }}>Click below to select activity types...</span>
                 ) : (
                   editingActivitySettings.enabledTypes.map(type => {
                     const actType = ACTIVITY_TYPES.find(t => t.type === type);
@@ -789,15 +789,15 @@ const HomeMainView = () => {
                     return (
                       <span key={type} style={{
                         display: "inline-flex", alignItems: "center", gap: 4,
-                        padding: "4px 10px", borderRadius: 6, background: "#f3f4f6",
-                        fontSize: 12, fontWeight: 600, color: "#374151", fontFamily: "'Nunito', sans-serif"
+                        padding: "4px 10px", borderRadius: 6, background: "var(--ktd-bg, #f3f4f6)",
+                        fontSize: 12, fontWeight: 600, color: "var(--ktd-ink, #374151)", fontFamily: "'Nunito', sans-serif"
                       }}>
                         {actType.icon} {actType.label}
                         <button
                           onClick={() => toggleActivityType(type)}
                           style={{
                             background: "none", border: "none", padding: 0, marginLeft: 2,
-                            cursor: "pointer", color: "#9ca3af", fontSize: 14, lineHeight: 1
+                            cursor: "pointer", color: "var(--ktd-ink-mute, #9ca3af)", fontSize: 14, lineHeight: 1
                           }}>×</button>
                       </span>
                     );
@@ -807,8 +807,8 @@ const HomeMainView = () => {
 
               {/* Dropdown list */}
               <div style={{ 
-                maxHeight: 200, overflowY: "auto", borderRadius: 12, border: "1px solid #e5e7eb",
-                background: "#fafafa"
+                maxHeight: 200, overflowY: "auto", borderRadius: 12, border: "1px solid var(--ktd-line, #e5e7eb)",
+                background: "var(--ktd-bg, #fafafa)"
               }}>
                 {ACTIVITY_TYPES.map(actType => {
                   const isEnabled = editingActivitySettings.enabledTypes.includes(actType.type);
@@ -818,20 +818,20 @@ const HomeMainView = () => {
                       onClick={() => toggleActivityType(actType.type)}
                       style={{
                         display: "flex", alignItems: "center", gap: 10, padding: "10px 14px",
-                        cursor: "pointer", borderBottom: "1px solid #f3f4f6",
-                        background: isEnabled ? "#f0fdf4" : "transparent",
+                        cursor: "pointer", borderBottom: "1px solid var(--ktd-line, #f3f4f6)",
+                        background: isEnabled ? "color-mix(in srgb, #f0fdf4 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "transparent",
                         transition: "background 0.15s"
                       }}
                       onMouseEnter={e => { if (!isEnabled) e.currentTarget.style.background = "#f9fafb"; }}
                       onMouseLeave={e => { if (!isEnabled) e.currentTarget.style.background = "transparent"; }}>
                       <span style={{ fontSize: 16 }}>{actType.icon}</span>
-                      <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "#374151", fontFamily: "'Nunito', sans-serif" }}>
+                      <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)", fontFamily: "'Nunito', sans-serif" }}>
                         {actType.label}
                       </span>
                       <div style={{
                         width: 18, height: 18, borderRadius: 4,
-                        border: isEnabled ? "none" : "2px solid #d1d5db",
-                        background: isEnabled ? "#22c55e" : "white",
+                        border: isEnabled ? "none" : "2px solid var(--ktd-line, #d1d5db)",
+                        background: isEnabled ? "#22c55e" : "var(--ktd-panel, white)",
                         display: "flex", alignItems: "center", justifyContent: "center"
                       }}>
                         {isEnabled && <span style={{ color: "white", fontSize: 11, fontWeight: 900 }}>✓</span>}
@@ -846,8 +846,8 @@ const HomeMainView = () => {
               <button
                 onClick={() => setShowActivitySettingsModal(false)}
                 style={{
-                  flex: 1, padding: "12px", borderRadius: 10, border: "1px solid #e2e8f0", background: "white",
-                  fontSize: 14, fontWeight: 700, color: "#4a6080", cursor: "pointer", fontFamily: "'Nunito', sans-serif"
+                  flex: 1, padding: "12px", borderRadius: 10, border: "1px solid color-mix(in srgb, #e2e8f0 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))", background: "var(--ktd-panel, white)",
+                  fontSize: 14, fontWeight: 700, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)", cursor: "pointer", fontFamily: "'Nunito', sans-serif"
                 }}>
                 Cancel
               </button>

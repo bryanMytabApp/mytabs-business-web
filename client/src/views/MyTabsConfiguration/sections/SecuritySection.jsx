@@ -24,21 +24,21 @@ const tableStyles = {
   headerCell: {
     fontWeight: 600,
     fontSize: '13px',
-    color: '#6B7280',
-    borderBottom: '1px solid #E5E7EB',
+    color: 'var(--ktd-ink-soft, #6B7280)',
+    borderBottom: '1px solid var(--ktd-line, #E5E7EB)',
     padding: '10px 12px',
   },
   bodyCell: {
     fontSize: '14px',
-    color: '#111827',
-    borderBottom: '1px solid #F3F4F6',
+    color: 'var(--ktd-ink, #111827)',
+    borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
     padding: '12px',
   },
 };
 
 const statBoxStyle = {
   flex: 1,
-  backgroundColor: '#FAFBFC',
+  backgroundColor: 'var(--ktd-bg, #FAFBFC)',
   borderRadius: '10px',
   padding: '20px 16px',
   textAlign: 'center',
@@ -159,19 +159,19 @@ const SecuritySection = () => {
             <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#22C55E', mb: '4px' }}>
               ✓ Active
             </Typography>
-            <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>Account Status</Typography>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Account Status</Typography>
           </Box>
           <Box sx={statBoxStyle}>
-            <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827', mb: '4px' }}>
+            <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)', mb: '4px' }}>
               {lastLogin || '—'}
             </Typography>
-            <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>Last Login</Typography>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Last Login</Typography>
           </Box>
           <Box sx={statBoxStyle}>
-            <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827', mb: '4px' }}>
+            <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)', mb: '4px' }}>
               {displaySessions.length}
             </Typography>
-            <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>Active Sessions</Typography>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Active Sessions</Typography>
           </Box>
         </Box>
       </SettingsCard>
@@ -200,7 +200,7 @@ const SecuritySection = () => {
                           <Chip
                             label="This device"
                             size="small"
-                            sx={{ backgroundColor: '#ECFDF5', color: '#059669', fontWeight: 500, fontSize: '11px', height: '22px' }}
+                            sx={{ backgroundColor: 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: '#059669', fontWeight: 500, fontSize: '11px', height: '22px' }}
                           />
                         )}
                       </Box>
@@ -212,12 +212,12 @@ const SecuritySection = () => {
                         <Button
                           size="small"
                           onClick={() => handleRevoke(session.sessionId)}
-                          sx={{ textTransform: 'none', fontSize: '13px', color: '#EF4444', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: '#FEF2F2' } }}
+                          sx={{ textTransform: 'none', fontSize: '13px', color: '#EF4444', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' } }}
                         >
                           Revoke
                         </Button>
                       ) : (
-                        <Typography sx={{ fontSize: '13px', color: '#9CA3AF' }}>Current</Typography>
+                        <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>Current</Typography>
                       )}
                     </TableCell>
                   </TableRow>
@@ -227,14 +227,14 @@ const SecuritySection = () => {
           </Table>
         </Box>
 
-        <Box sx={{ mt: 2, pt: 2, borderTop: '1px solid #F3F4F6' }}>
+        <Box sx={{ mt: 2, pt: 2, borderTop: '1px solid var(--ktd-line, #F3F4F6)' }}>
           <Button
             variant="outlined"
             onClick={handleSignOutAll}
             sx={{
               textTransform: 'none', fontWeight: 500, fontSize: '14px', borderRadius: '8px', padding: '9px 18px',
-              color: '#EF4444', borderColor: '#FECACA',
-              '&:hover': { backgroundColor: '#FEF2F2', borderColor: '#EF4444' },
+              color: '#EF4444', borderColor: 'color-mix(in srgb, #FECACA var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
+              '&:hover': { backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderColor: '#EF4444' },
             }}
           >
             Sign out (end session)
@@ -250,11 +250,11 @@ const SecuritySection = () => {
             { icon: '📱', title: 'Enable MFA (coming soon)', desc: 'Add an extra layer of security with multi-factor authentication' },
             { icon: '🔄', title: 'Change password regularly', desc: 'Update your password every 90 days for better security' },
           ].map((tip, i) => (
-            <Box key={i} sx={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', backgroundColor: '#FAFBFC', borderRadius: '8px' }}>
+            <Box key={i} sx={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', backgroundColor: 'var(--ktd-bg, #FAFBFC)', borderRadius: '8px' }}>
               <Typography sx={{ fontSize: '20px' }}>{tip.icon}</Typography>
               <Box>
-                <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827' }}>{tip.title}</Typography>
-                <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>{tip.desc}</Typography>
+                <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>{tip.title}</Typography>
+                <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>{tip.desc}</Typography>
               </Box>
             </Box>
           ))}
@@ -265,12 +265,12 @@ const SecuritySection = () => {
       <Dialog open={signOutDialogOpen} onClose={() => setSignOutDialogOpen(false)} PaperProps={{ sx: { borderRadius: '12px', padding: '8px' } }}>
         <DialogTitle sx={{ fontWeight: 600, fontSize: '18px' }}>Sign out?</DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: '14px', color: '#6B7280' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             This will end your current session and redirect you to the login page.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setSignOutDialogOpen(false)} sx={{ textTransform: 'none', color: '#6B7280' }}>Cancel</Button>
+          <Button onClick={() => setSignOutDialogOpen(false)} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>Cancel</Button>
           <Button variant="contained" onClick={confirmSignOut} sx={{ textTransform: 'none', backgroundColor: '#EF4444', '&:hover': { backgroundColor: '#DC2626' }, borderRadius: '8px' }}>
             Sign out
           </Button>

@@ -83,7 +83,7 @@ const WinnerDetailsSection = ({ data }) => {
       </Typography>
 
       {!hasWinners ? (
-        <Typography sx={{ fontSize: "14px", color: "#666", fontStyle: "italic" }}>
+        <Typography sx={{ fontSize: "14px", color: "var(--ktd-ink-soft, #666)", fontStyle: "italic" }}>
           No winners selected
         </Typography>
       ) : (
@@ -121,15 +121,15 @@ const WinnerDetailsSection = ({ data }) => {
 
       {/* Verification Method — how to independently validate the winner */}
       {hasWinners && (
-        <Box sx={{ mt: 3, p: 2, backgroundColor: "#f8f9fa", borderRadius: "8px", border: "1px solid #e0e0e0" }}>
-          <Typography sx={{ fontSize: "14px", fontWeight: 700, color: "#1D1B20", mb: 1 }}>
+        <Box sx={{ mt: 3, p: 2, backgroundColor: "var(--ktd-bg, #f8f9fa)", borderRadius: "8px", border: "1px solid var(--ktd-line, #e0e0e0)" }}>
+          <Typography sx={{ fontSize: "14px", fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 1 }}>
             How to Verify This Result
           </Typography>
-          <Typography sx={{ fontSize: "13px", color: "#333", lineHeight: 1.7 }}>
+          <Typography sx={{ fontSize: "13px", color: "var(--ktd-ink, #333)", lineHeight: 1.7 }}>
             The winning participant at position #{sortedWinners[0]?.position} was selected using publicly verifiable inputs.
             To independently confirm the result:
           </Typography>
-          <Box component="ol" sx={{ fontSize: "13px", color: "#333", lineHeight: 1.8, pl: 3, mt: 1 }}>
+          <Box component="ol" sx={{ fontSize: "13px", color: "var(--ktd-ink, #333)", lineHeight: 1.8, pl: 3, mt: 1 }}>
             <li>
               <strong>Verify the Entry List Hash:</strong> Sort all participant entry codes
               alphabetically, concatenate them (newline-separated), and compute SHA-256. The result must match the Entry List
@@ -142,14 +142,14 @@ const WinnerDetailsSection = ({ data }) => {
             </li>
             <li>
               <strong>Verify the Draw Seed:</strong> The Draw Seed is computed as{" "}
-              <code style={{ fontSize: "12px", backgroundColor: "#e8e8e8", padding: "2px 4px", borderRadius: "3px" }}>
+              <code style={{ fontSize: "12px", backgroundColor: "var(--ktd-bg, #e8e8e8)", padding: "2px 4px", borderRadius: "3px" }}>
                 SHA-256(canonical JSON of protocol inputs)
               </code>.{" "}
               Recompute this using the values above and confirm it matches.
             </li>
             <li>
               <strong>Verify the Shuffled Order:</strong> Derive the shuffle seed as{" "}
-              <code style={{ fontSize: "12px", backgroundColor: "#e8e8e8", padding: "2px 4px", borderRadius: "3px" }}>
+              <code style={{ fontSize: "12px", backgroundColor: "var(--ktd-bg, #e8e8e8)", padding: "2px 4px", borderRadius: "3px" }}>
                 SHA-256(drawSeed + ":shuffle")
               </code>{" "}
               and apply the deterministic cryptographic shuffle to the sorted entry list. The resulting shuffled list hash must match.
@@ -161,7 +161,7 @@ const WinnerDetailsSection = ({ data }) => {
               same inputs will arrive at the same winning participant.
             </li>
           </Box>
-          <Typography sx={{ fontSize: "12px", color: "#666", mt: 1, fontStyle: "italic" }}>
+          <Typography sx={{ fontSize: "12px", color: "var(--ktd-ink-soft, #666)", mt: 1, fontStyle: "italic" }}>
             All inputs are publicly available. No secret keys or private data were used in participant selection.
           </Typography>
         </Box>

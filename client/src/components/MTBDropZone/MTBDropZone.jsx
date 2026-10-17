@@ -17,10 +17,10 @@ const baseStyle = {
   padding: "16px",
   borderWidth: 2,
   borderRadius: 20,
-  borderColor: "#bebdbd",
+  borderColor: "var(--ktd-line, #bebdbd)",
   borderStyle: "dashed",
   backgroundColor: "#fafafa22",
-  color: "#bdbdbd",
+  color: "var(--ktd-ink-mute, #bdbdbd)",
   outline: "none",
   transition: "border .24s ease-in-out",
   justifyContent: "center",
@@ -32,11 +32,11 @@ const focusedStyle = {
 };
 
 const acceptStyle = {
-  borderColor: "#eeeeee",
+  borderColor: "var(--ktd-line, #eeeeee)",
 };
 
 const rejectStyle = {
-  borderColor: "#eeeeee",
+  borderColor: "var(--ktd-line, #eeeeee)",
 };
 
 export const processImage = async (imageSrc, tolerance) => {

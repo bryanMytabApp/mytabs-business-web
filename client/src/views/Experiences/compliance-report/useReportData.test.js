@@ -35,16 +35,22 @@ describe("useReportData", () => {
   });
 
   describe("parallel fetch initiation on mount", () => {
-    it("calls all 5 service functions on mount", async () => {
+    it("fetches every section on mount", async () => {
       renderHook(() => useReportData());
 
+      // Sections fetch independently, so shared endpoints are called more than once:
+      // getInstance  → eventInfo, raffleConfig
+      // getEntries   → raffleConfig (entry count), participants
+      // getDrawings  → raffleConfig (award date), participants (winners), drawings, drawStatus (proof)
+      // getTimeline  → drawStatus (proof enrichment), timeline
       await waitFor(() => {
-        expect(getInstance).toHaveBeenCalledTimes(2); // called for eventInfo + raffleConfig
-        expect(getEntries).toHaveBeenCalledTimes(1);
-        expect(getDrawings).toHaveBeenCalledTimes(1);
-        expect(getTimeline).toHaveBeenCalledTimes(1);
-        expect(getDrawStatus).toHaveBeenCalledTimes(1);
+        expect(getInstance).toHaveBeenCalledTimes(2);
+        expect(getEntries).toHaveBeenCalledTimes(2);
+        expect(getDrawings).toHaveBeenCalledTimes(4);
+        expect(getTimeline).toHaveBeenCalledTimes(2);
       });
+      // Draw status is now derived from the drawing metadata, not a separate endpoint.
+      expect(getDrawStatus).not.toHaveBeenCalled();
     });
 
     it("passes eventId and experienceId to all service calls", async () => {
@@ -52,10 +58,9 @@ describe("useReportData", () => {
 
       await waitFor(() => {
         expect(getInstance).toHaveBeenCalledWith("evt-1", "exp-1");
-        expect(getEntries).toHaveBeenCalledWith("evt-1", "exp-1");
+        expect(getEntries).toHaveBeenCalledWith("evt-1", "exp-1", { limit: 200 });
         expect(getDrawings).toHaveBeenCalledWith("evt-1", "exp-1");
         expect(getTimeline).toHaveBeenCalledWith("evt-1", "exp-1");
-        expect(getDrawStatus).toHaveBeenCalledWith("evt-1", "exp-1");
       });
     });
   });
@@ -90,11 +95,14 @@ describe("useReportData", () => {
         expect(result.current.drawStatus.loading).toBe(false);
       });
 
-      expect(result.current.eventInfo.data).toEqual({ name: "Test Event" });
-      expect(result.current.participants.data).toEqual([{ entryCode: "A1" }]);
+      expect(result.current.eventInfo.data).toMatchObject({ name: "Test Event" });
+      expect(result.current.participants.data).toEqual([
+        expect.objectContaining({ entryCode: "A1", giftSelection: "#1" }),
+      ]);
       expect(result.current.drawings.data).toEqual([{ id: "draw-1" }]);
       expect(result.current.timeline.data).toEqual([{ timestamp: "2024-01-01" }]);
-      expect(result.current.drawStatus.data).toEqual({ status: "completed" });
+      // Draw status is the cryptographic proof built from the latest drawing.
+      expect(result.current.drawStatus.data).toMatchObject({ protocolVersion: "tabs-raffle-v1" });
     });
 
     it("sets error state when a fetch fails", async () => {
@@ -137,15 +145,18 @@ describe("useReportData", () => {
       // timeline failed
       expect(result.current.timeline.error).toBe("Failed to load audit timeline");
       // others succeeded
-      expect(result.current.eventInfo.data).toEqual({ name: "Test Event" });
-      expect(result.current.participants.data).toEqual([{ entryCode: "A1" }]);
+      expect(result.current.eventInfo.data).toMatchObject({ name: "Test Event" });
+      expect(result.current.participants.data).toEqual([
+        expect.objectContaining({ entryCode: "A1" }),
+      ]);
       expect(result.current.drawings.data).toEqual([{ id: "draw-1" }]);
     });
   });
 
   describe("retry function re-fetches only the specified section", () => {
-    it("retry('participants') only re-calls getEntries", async () => {
-      getEntries.mockRejectedValueOnce(new Error("fail"));
+    it("retry('participants') only re-fetches participant data", async () => {
+      // raffleConfig also calls getEntries but ignores failures, so fail every call.
+      getEntries.mockRejectedValue(new Error("fail"));
 
       const { result } = renderHook(() => useReportData());
 
@@ -167,12 +178,15 @@ describe("useReportData", () => {
 
       await waitFor(() => {
         expect(result.current.participants.loading).toBe(false);
-        expect(result.current.participants.data).toEqual([{ entryCode: "B2" }]);
+        expect(result.current.participants.data).toEqual([
+          expect.objectContaining({ entryCode: "B2" }),
+        ]);
       });
 
       expect(getEntries).toHaveBeenCalledTimes(1);
+      // Participants also reads drawings once to mark winners.
+      expect(getDrawings).toHaveBeenCalledTimes(1);
       expect(getInstance).not.toHaveBeenCalled();
-      expect(getDrawings).not.toHaveBeenCalled();
       expect(getTimeline).not.toHaveBeenCalled();
       expect(getDrawStatus).not.toHaveBeenCalled();
     });

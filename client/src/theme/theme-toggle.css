@@ -1,0 +1,43 @@
+/* Sun / moon theme button (ThemeToggle.jsx). Same shape as the mytabs.app
+   top-bar toggle: a round outlined button that picks up the teal on hover. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--kt-line);
+  background: transparent;
+  color: var(--kt-ink);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--kt-teal);
+  color: var(--kt-teal);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #00bcd4;
+  outline-offset: 2px;
+}
+
+/* Pages without a top bar (login, tickets, jump pages, ...). */
+.theme-toggle--floating {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1300;
+  background: var(--kt-panel);
+  box-shadow: 0 6px 18px -8px rgba(10, 14, 39, 0.35);
+}
+
+@media (max-width: 640px) {
+  .theme-toggle--floating {
+    top: 10px;
+    right: 10px;
+  }
+}

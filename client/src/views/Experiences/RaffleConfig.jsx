@@ -429,7 +429,7 @@ const PrizeItem = memo(({ prize, idx, errors, onUpdate, onDelete, canDelete, eve
   };
 
   return (
-    <Box sx={{ mb: 2, p: 2, pt: 1.5, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+    <Box sx={{ mb: 2, p: 2, pt: 1.5, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>Prize {idx + 1}</Typography>
         {canDelete && (
@@ -502,20 +502,20 @@ const PrizeItem = memo(({ prize, idx, errors, onUpdate, onDelete, canDelete, eve
           )}
           {generatingDesc && (
             <Box sx={{ position: "absolute", top: 8, right: 8 }}>
-              <Box sx={{ width: 14, height: 14, border: "2px solid #e0e0e0", borderTopColor: "#00A9D6", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+              <Box sx={{ width: 14, height: 14, border: "2px solid var(--ktd-line, #e0e0e0)", borderTopColor: "#00A9D6", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
             </Box>
           )}
         </Box>
         {/* Prize Image Upload — only shown when banner style is "Photo Only" */}
         {bannerStyle === "image" && (
         <Box>
-          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#111827", mb: 0.5 }}>Prize Image</Typography>
+          <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>Prize Image</Typography>
           {prize.imagePreview ? (
             <Box sx={{ position: "relative", display: "inline-block", width: "100%" }}>
               <img
                 src={prize.imagePreview}
                 alt="Prize"
-                style={{ width: "100%", maxHeight: 64, objectFit: "cover", borderRadius: 8, border: "1px solid #E5E7EB" }}
+                style={{ width: "100%", maxHeight: 64, objectFit: "cover", borderRadius: 8, border: "1px solid var(--ktd-line, #E5E7EB)" }}
               />
               <button
                 onClick={() => onUpdate({ ...prize, imagePreview: null, imageFile: null })}
@@ -531,11 +531,11 @@ const PrizeItem = memo(({ prize, idx, errors, onUpdate, onDelete, canDelete, eve
           ) : (
             <label style={{
               display: "flex", flexDirection: "column", alignItems: "center", gap: 2,
-              padding: "10px 8px", border: "1.5px dashed #E5E7EB", borderRadius: 8,
-              cursor: "pointer", background: "#FAFBFC", textAlign: "center",
+              padding: "10px 8px", border: "1.5px dashed var(--ktd-line, #E5E7EB)", borderRadius: 8,
+              cursor: "pointer", background: "var(--ktd-bg, #FAFBFC)", textAlign: "center",
             }}>
               <span style={{ fontSize: 16 }}>📷</span>
-              <span style={{ fontSize: 11, color: "#6B7280", fontWeight: 600 }}>Upload photo</span>
+              <span style={{ fontSize: 11, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 600 }}>Upload photo</span>
               <input
                 type="file"
                 accept="image/*"
@@ -605,7 +605,7 @@ const SponsorCard = memo(({ sponsor, idx, form, errors, updateField, canDelete }
   };
 
   return (
-    <Box sx={{ border: "1px solid #E5E7EB", borderRadius: 2, mb: 2, background: "#FAFBFC", overflow: "hidden" }}>
+    <Box sx={{ border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, mb: 2, background: "var(--ktd-bg, #FAFBFC)", overflow: "hidden" }}>
       {/* Header */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", px: 2, pt: 1.5, pb: 0 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -624,14 +624,14 @@ const SponsorCard = memo(({ sponsor, idx, form, errors, updateField, canDelete }
         )}
       </Box>
       {/* Tab bar */}
-      <Box sx={{ display: "flex", borderBottom: "1px solid #E5E7EB", px: 1, mt: 1 }}>
+      <Box sx={{ display: "flex", borderBottom: "1px solid var(--ktd-line, #E5E7EB)", px: 1, mt: 1 }}>
         {SPONSOR_TABS.map((label, tabIdx) => (
           <Box
             key={label}
             onClick={() => setActiveTab(tabIdx)}
             sx={{
               px: 2, py: 1, cursor: "pointer", fontSize: 12, fontWeight: 600,
-              color: activeTab === tabIdx ? "#00AAD6" : "#6B7280",
+              color: activeTab === tabIdx ? "#00AAD6" : "var(--ktd-ink-soft, #6B7280)",
               borderBottom: activeTab === tabIdx ? "2px solid #00AAD6" : "2px solid transparent",
               marginBottom: "-1px", transition: "all 0.15s", whiteSpace: "nowrap",
               "&:hover": { color: "#00AAD6" },
@@ -707,16 +707,16 @@ const SponsorCard = memo(({ sponsor, idx, form, errors, updateField, canDelete }
                 placeholder="https://..."
               />
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-                <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#374151" }}>Or Upload Image</Typography>
+                <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>Or Upload Image</Typography>
                 {sponsor.logoPreview || (sponsor.logoUrl && !sponsor.logoFile) ? (
-                  <Box sx={{ display: "flex", flexDirection: "column", gap: 1, p: 1.5, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+                  <Box sx={{ display: "flex", flexDirection: "column", gap: 1, p: 1.5, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
                     <img
                       src={sponsor.logoPreview || sponsor.logoUrl}
                       alt={`${sponsor.name || "Sponsor"} logo`}
-                      style={{ width: "100%", height: 120, objectFit: "contain", borderRadius: 8, background: "#F9FAFB" }}
+                      style={{ width: "100%", height: 120, objectFit: "contain", borderRadius: 8, background: "var(--ktd-bg, #F9FAFB)" }}
                     />
                     <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                      <Typography sx={{ fontSize: 12, color: "#374151", fontWeight: 500 }}>Logo uploaded</Typography>
+                      <Typography sx={{ fontSize: 12, color: "var(--ktd-ink, #374151)", fontWeight: 500 }}>Logo uploaded</Typography>
                       <IconButton
                         size="small"
                         onClick={() => {
@@ -732,11 +732,11 @@ const SponsorCard = memo(({ sponsor, idx, form, errors, updateField, canDelete }
                 ) : (
                   <label style={{
                     display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-                    padding: "12px 16px", border: "1.5px dashed #D1D5DB", borderRadius: 8,
-                    cursor: "pointer", background: "#fff",
+                    padding: "12px 16px", border: "1.5px dashed var(--ktd-line, #D1D5DB)", borderRadius: 8,
+                    cursor: "pointer", background: "var(--ktd-panel, #fff)",
                   }}>
                     <span style={{ fontSize: 20 }}>📷</span>
-                    <span style={{ fontSize: 12, color: "#6B7280", fontWeight: 600 }}>Choose file (PNG, SVG, JPEG, max 2MB)</span>
+                    <span style={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 600 }}>Choose file (PNG, SVG, JPEG, max 2MB)</span>
                     <input
                       type="file"
                       accept="image/png,image/svg+xml,image/jpeg"
@@ -887,8 +887,8 @@ const PrizeAppearanceCard = memo(({ prize, idx, style, color, form, updateField,
   const CARD_HEIGHT = 164;
 
   return (
-    <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 3, background: "#fff" }}>
-      <Typography sx={{ fontSize: 13, fontWeight: 700, mb: 1.5, color: "#111827" }}>
+    <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 3, background: "var(--ktd-panel, #fff)" }}>
+      <Typography sx={{ fontSize: 13, fontWeight: 700, mb: 1.5, color: "var(--ktd-ink, #111827)" }}>
         {prize.name || `Prize ${idx + 1}`}
       </Typography>
 
@@ -941,8 +941,8 @@ const PrizeAppearanceCard = memo(({ prize, idx, style, color, form, updateField,
                   </Box>
                 ) : (
                   <Box sx={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Box sx={{ position: "relative", width: 60, height: 48, borderRadius: "5px", background: "linear-gradient(155deg, #fff 0%, #f1f4f6 100%)", boxShadow: "0 8px 16px -6px rgba(13,27,42,0.3)" }}>
-                      <Box sx={{ position: "absolute", top: -7, left: -3, right: -3, height: 15, borderRadius: "4px", background: "linear-gradient(155deg, #fff 0%, #e9edf0 100%)" }} />
+                    <Box sx={{ position: "relative", width: 60, height: 48, borderRadius: "5px", background: "var(--ktd-bg, linear-gradient(155deg, #fff 0%, #f1f4f6 100%))", boxShadow: "0 8px 16px -6px rgba(13,27,42,0.3)" }}>
+                      <Box sx={{ position: "absolute", top: -7, left: -3, right: -3, height: 15, borderRadius: "4px", background: "var(--ktd-bg, linear-gradient(155deg, #fff 0%, #e9edf0 100%))" }} />
                       <Box sx={{ position: "absolute", top: -7, bottom: 0, left: "50%", width: 9, ml: "-4.5px", background: `linear-gradient(180deg, ${color}cc, ${color})` }} />
                       <Box sx={{ position: "absolute", left: -3, right: -3, top: 20, height: 9, background: `linear-gradient(90deg, ${color}cc, ${color})` }} />
                     </Box>
@@ -976,16 +976,16 @@ const PrizeAppearanceCard = memo(({ prize, idx, style, color, form, updateField,
               </Box>
             </Box>
           </Box>
-          <Typography sx={{ fontSize: 10, color: "#9CA3AF", textAlign: "center", mt: 0.5 }}>↔ Drag to flip</Typography>
+          <Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9CA3AF)", textAlign: "center", mt: 0.5 }}>↔ Drag to flip</Typography>
         </Box>
 
         {/* Right: Radio-style selector + photo upload */}
         <Box sx={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 1.5 }}>
-          <Typography sx={{ fontSize: 11, color: "#6B7280", mb: 0.5, fontWeight: 600 }}>Card Style</Typography>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #6B7280)", mb: 0.5, fontWeight: 600 }}>Card Style</Typography>
           {[
-            { id: "gift", label: "Gift Box", desc: "Animated gift with ribbon", icon: <CardGiftcardOutlinedIcon sx={{ fontSize: 18, color: "#6B7280" }} /> },
-            { id: "card", label: "Gift Card", desc: "Credit card style", icon: <CreditCardOutlinedIcon sx={{ fontSize: 18, color: "#6B7280" }} /> },
-            { id: "image", label: "Photo Only", desc: "Upload a prize image", icon: <ImageOutlinedIcon sx={{ fontSize: 18, color: "#6B7280" }} /> },
+            { id: "gift", label: "Gift Box", desc: "Animated gift with ribbon", icon: <CardGiftcardOutlinedIcon sx={{ fontSize: 18, color: "var(--ktd-ink-soft, #6B7280)" }} /> },
+            { id: "card", label: "Gift Card", desc: "Credit card style", icon: <CreditCardOutlinedIcon sx={{ fontSize: 18, color: "var(--ktd-ink-soft, #6B7280)" }} /> },
+            { id: "image", label: "Photo Only", desc: "Upload a prize image", icon: <ImageOutlinedIcon sx={{ fontSize: 18, color: "var(--ktd-ink-soft, #6B7280)" }} /> },
           ].map(opt => (
             <Box
               key={opt.id}
@@ -997,37 +997,37 @@ const PrizeAppearanceCard = memo(({ prize, idx, style, color, form, updateField,
               sx={{
                 display: "flex", alignItems: "center", gap: 1.5,
                 p: 1.2, borderRadius: 1.5, cursor: "pointer",
-                border: style === opt.id ? "1.5px solid #E5E7EB" : "1px solid #E5E7EB",
-                background: style === opt.id ? "#F0FDFF" : "transparent",
+                border: style === opt.id ? "1.5px solid var(--ktd-line, #E5E7EB)" : "1px solid var(--ktd-line, #E5E7EB)",
+                background: style === opt.id ? "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "transparent",
                 transition: "all 0.15s",
               }}
             >
               <Box sx={{
                 width: 18, height: 18, borderRadius: "50%", flexShrink: 0,
-                border: style === opt.id ? "5px solid #00AAD6" : "2px solid #D1D5DB",
-                background: "#fff", transition: "all 0.15s",
+                border: style === opt.id ? "5px solid #00AAD6" : "2px solid var(--ktd-line, #D1D5DB)",
+                background: "var(--ktd-panel, #fff)", transition: "all 0.15s",
               }} />
               {opt.icon}
               <Box>
-                <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#111827" }}>{opt.label}</Typography>
-                <Typography sx={{ fontSize: 11, color: "#6B7280" }}>{opt.desc}</Typography>
+                <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #111827)" }}>{opt.label}</Typography>
+                <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #6B7280)" }}>{opt.desc}</Typography>
               </Box>
             </Box>
           ))}
           {style === "image" && (
             <Box sx={{ mt: 1 }}>
               {(prize.imagePreview || prize.imageUrl) ? (
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1, border: "1px solid #E5E7EB", borderRadius: 1.5, background: "#FAFBFC" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 1.5, background: "var(--ktd-bg, #FAFBFC)" }}>
                   <img src={prize.imagePreview || prize.imageUrl} alt="Prize" style={{ width: 40, height: 40, objectFit: "cover", borderRadius: 6 }} />
-                  <Typography sx={{ fontSize: 11, color: "#374151", flex: 1 }}>Image uploaded</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink, #374151)", flex: 1 }}>Image uploaded</Typography>
                   <IconButton size="small" onClick={() => { const updated = [...form.prizes]; updated[idx] = { ...updated[idx], imagePreview: null, imageFile: null, imageUrl: "" }; updateField("prizes", updated); }}>
                     <DeleteIcon sx={{ fontSize: 16 }} />
                   </IconButton>
                 </Box>
               ) : (
-                <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px", border: "1.5px dashed #D1D5DB", borderRadius: 8, cursor: "pointer", background: "#FAFBFC" }}>
+                <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px", border: "1.5px dashed var(--ktd-line, #D1D5DB)", borderRadius: 8, cursor: "pointer", background: "var(--ktd-bg, #FAFBFC)" }}>
                   <span style={{ fontSize: 18 }}>📷</span>
-                  <span style={{ fontSize: 12, color: "#6B7280", fontWeight: 600 }}>Upload prize image</span>
+                  <span style={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 600 }}>Upload prize image</span>
                   <input type="file" accept="image/*" hidden onChange={(e) => { const file = e.target.files[0]; if (file) { const updated = [...form.prizes]; updated[idx] = { ...updated[idx], imagePreview: URL.createObjectURL(file), imageFile: file, bannerStyle: "image" }; updateField("prizes", updated); } }} />
                 </label>
               )}
@@ -1464,7 +1464,7 @@ const RaffleConfig = () => {
   const renderRaffleType = () => (
     <Box>
       <Typography variant="h6" sx={{ mb: 1 }}>What type of raffle?</Typography>
-      <Typography variant="body2" sx={{ mb: 3, color: "#71727A", fontSize: 13 }}>
+      <Typography variant="body2" sx={{ mb: 3, color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
         Choose how prizes and winnings are distributed.
       </Typography>
       <Box sx={{ display: "flex", gap: 1.5 }}>
@@ -1478,15 +1478,15 @@ const RaffleConfig = () => {
               onClick={() => updateField("raffleType", type.value)}
               sx={{
                 flex: 1, p: 2.5, borderRadius: 2, cursor: "pointer", textAlign: "center",
-                border: isSelected ? "2px solid #00AAD6" : "1px solid #E5E7EB",
-                background: isSelected ? "#F0FDFF" : "#fff",
+                border: isSelected ? "2px solid #00AAD6" : "1px solid var(--ktd-line, #E5E7EB)",
+                background: isSelected ? "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
                 transition: "all 0.15s",
-                "&:hover": { borderColor: isSelected ? "#00AAD6" : "#D1D5DB", background: isSelected ? "#E6F9FC" : "#FAFBFC" },
+                "&:hover": { borderColor: isSelected ? "#00AAD6" : "var(--ktd-line, #D1D5DB)", background: isSelected ? "color-mix(in srgb, #E6F9FC var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #FAFBFC)" },
               }}
             >
-              <Icon sx={{ fontSize: 32, mb: 1, color: isSelected ? "#00AAD6" : "#9CA3AF" }} />
-              <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>{type.label}</Typography>
-              <Typography sx={{ fontSize: 11, color: "#71727A", mt: 0.5 }}>{type.description}</Typography>
+              <Icon sx={{ fontSize: 32, mb: 1, color: isSelected ? "#00AAD6" : "var(--ktd-ink-mute, #9CA3AF)" }} />
+              <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #111827)" }}>{type.label}</Typography>
+              <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mt: 0.5 }}>{type.description}</Typography>
             </Box>
           );
         })}
@@ -1502,12 +1502,12 @@ const RaffleConfig = () => {
     return (
     <Box>
       <Typography variant="h6" sx={{ mb: 1 }}>Appearance</Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>Choose how each prize appears to attendees</Typography>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>Choose how each prize appears to attendees</Typography>
 
       {/* Global Accent Color */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 3, background: "#fff" }}>
-        <Typography sx={{ fontSize: 13, fontWeight: 700, mb: 1, color: "#111827" }}>Theme Color</Typography>
-        <Typography sx={{ fontSize: 12, color: "#6B7280", mb: 1 }}>Accent color used across all prize displays</Typography>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 3, background: "var(--ktd-panel, #fff)" }}>
+        <Typography sx={{ fontSize: 13, fontWeight: 700, mb: 1, color: "var(--ktd-ink, #111827)" }}>Theme Color</Typography>
+        <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mb: 1 }}>Accent color used across all prize displays</Typography>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           {[
             { name: "Tabs Cyan", value: "#00A9D6" },
@@ -1525,7 +1525,7 @@ const RaffleConfig = () => {
               sx={{
                 width: 28, height: 28, borderRadius: "50%", cursor: "pointer",
                 background: c.value,
-                border: color === c.value ? "3px solid #0D1B2A" : "2px solid #fff",
+                border: color === c.value ? "3px solid #0D1B2A" : "2px solid var(--ktd-panel, #fff)",
                 boxShadow: color === c.value ? "0 0 0 1px #0D1B2A" : "0 0 0 1px #d9dee2",
                 transition: "all 0.2s",
               }}
@@ -1575,16 +1575,16 @@ const RaffleConfig = () => {
     return (
       <Box>
         <Typography variant="h6" sx={{ mb: 0.5 }}>Pot Split</Typography>
-        <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 3 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 3 }}>
           A 50/50 raffle has no fixed prizes. The prize is a share of the pot collected from ticket
           sales. Choose how the pot is split between the winner and the organizer.
         </Typography>
 
-        <Box sx={{ p: 3, border: "1px solid #E5E7EB", borderRadius: 3, background: "#fff", maxWidth: 640 }}>
+        <Box sx={{ p: 3, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 3, background: "var(--ktd-panel, #fff)", maxWidth: 640 }}>
           {/* Live split summary */}
           <Box sx={{ display: "flex", justifyContent: "space-between", mb: 2 }}>
             <Box sx={{ textAlign: "left" }}>
-              <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#6B7280", textTransform: "uppercase", letterSpacing: 1 }}>
+              <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink-soft, #6B7280)", textTransform: "uppercase", letterSpacing: 1 }}>
                 Winner
               </Typography>
               <Typography sx={{ fontSize: 32, fontWeight: 800, color: form.accentColor || "#00A9D6", lineHeight: 1.1 }}>
@@ -1592,10 +1592,10 @@ const RaffleConfig = () => {
               </Typography>
             </Box>
             <Box sx={{ textAlign: "right" }}>
-              <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#6B7280", textTransform: "uppercase", letterSpacing: 1 }}>
+              <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink-soft, #6B7280)", textTransform: "uppercase", letterSpacing: 1 }}>
                 Organizer
               </Typography>
-              <Typography sx={{ fontSize: 32, fontWeight: 800, color: "#111827", lineHeight: 1.1 }}>
+              <Typography sx={{ fontSize: 32, fontWeight: 800, color: "var(--ktd-ink, #111827)", lineHeight: 1.1 }}>
                 {organizerPct}%
               </Typography>
             </Box>
@@ -1618,7 +1618,7 @@ const RaffleConfig = () => {
             sx={{ color: form.accentColor || "#00A9D6", mt: 1 }}
           />
 
-          <Typography sx={{ fontSize: 12, color: "#6B7280", mt: 1 }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mt: 1 }}>
             Winner receives {winnerPct}% of the pot; {organizerPct}% goes to the organizer.
           </Typography>
 
@@ -1705,7 +1705,7 @@ const RaffleConfig = () => {
         <Typography variant="subtitle1" sx={{ mb: 1, fontWeight: 600 }}>
           Drawing Schedules ({form.drawingSchedules.length}/20)
         </Typography>
-        <Typography variant="body2" sx={{ mb: 2, color: "#71727A", fontSize: 12 }}>
+        <Typography variant="body2" sx={{ mb: 2, color: "var(--ktd-ink-soft, #71727A)", fontSize: 12 }}>
           A drawing randomly selects winners from entries. Schedule when each drawing occurs — entries must close before the first one.
         </Typography>
         {errors.drawingSchedules && (
@@ -1803,7 +1803,7 @@ const RaffleConfig = () => {
   const renderEligibility = () => (
     <Box>
       <Typography variant="h6" sx={{ mb: 1 }}>Who Can Enter?</Typography>
-      <Typography variant="body2" sx={{ mb: 3, color: "#71727A", fontSize: 13 }}>
+      <Typography variant="body2" sx={{ mb: 3, color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
         Choose who's eligible to enter this raffle. You can combine multiple rules.
       </Typography>
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, mb: 3 }}>
@@ -1855,31 +1855,31 @@ const RaffleConfig = () => {
                   p: 1.5, borderRadius: hasConfig ? "8px 8px 0 0" : 2,
                   cursor: isDisabled ? "not-allowed" : "pointer",
                   opacity: isDisabled ? 0.5 : 1,
-                  border: isSelected ? "2px solid #00AAD6" : "1px solid #E5E7EB",
+                  border: isSelected ? "2px solid #00AAD6" : "1px solid var(--ktd-line, #E5E7EB)",
                   borderBottom: hasConfig ? "none" : undefined,
-                  background: isDisabled ? "#F3F4F6" : isSelected ? "#F0FDFF" : "#fff",
+                  background: isDisabled ? "var(--ktd-bg, #F3F4F6)" : isSelected ? "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
                   transition: "all 0.15s",
-                  "&:hover": isDisabled ? {} : { borderColor: isSelected ? "#00AAD6" : "#D1D5DB", background: isSelected ? "#E6F9FC" : "#FAFBFC" },
+                  "&:hover": isDisabled ? {} : { borderColor: isSelected ? "#00AAD6" : "var(--ktd-line, #D1D5DB)", background: isSelected ? "color-mix(in srgb, #E6F9FC var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #FAFBFC)" },
                   position: "relative",
                 }}
               >
                 {isDisabled && (
-                  <Typography sx={{ position: "absolute", top: -8, left: 10, fontSize: 9, fontWeight: 600, color: "#9CA3AF", background: "#F3F4F6", px: 0.5 }}>
+                  <Typography sx={{ position: "absolute", top: -8, left: 10, fontSize: 9, fontWeight: 600, color: "var(--ktd-ink-mute, #9CA3AF)", background: "var(--ktd-bg, #F3F4F6)", px: 0.5 }}>
                     Only with Tabs Tickets
                   </Typography>
                 )}
-                <Box sx={{ width: 20, height: 20, borderRadius: "4px", border: isSelected ? "2px solid #00AAD6" : "2px solid #D1D5DB", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Box sx={{ width: 20, height: 20, borderRadius: "4px", border: isSelected ? "2px solid #00AAD6" : "2px solid var(--ktd-line, #D1D5DB)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   {isSelected && <Box sx={{ width: 10, height: 10, borderRadius: "2px", background: "#00AAD6" }} />}
                 </Box>
                 <Box sx={{ minWidth: 0 }}>
-                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: isDisabled ? "#9CA3AF" : "#111827" }}>{opt.label}</Typography>
-                  <Typography sx={{ fontSize: 12, color: "#71727A", mt: 0.3 }}>{ELIGIBILITY_DESCRIPTIONS[opt.value]}</Typography>
+                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: isDisabled ? "var(--ktd-ink-mute, #9CA3AF)" : "var(--ktd-ink, #111827)" }}>{opt.label}</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", mt: 0.3 }}>{ELIGIBILITY_DESCRIPTIONS[opt.value]}</Typography>
                 </Box>
               </Box>
 
               {/* Inline config for Max Entries */}
               {isSelected && opt.value === "max_entries" && (
-                <Box sx={{ border: "2px solid #00AAD6", borderTop: "none", borderRadius: "0 0 8px 8px", p: 1.5, background: "#F0FDFF" }}>
+                <Box sx={{ border: "2px solid #00AAD6", borderTop: "none", borderRadius: "0 0 8px 8px", p: 1.5, background: "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}>
                   <TextField
                     fullWidth
                     label="Max Entries Per Attendee"
@@ -1900,10 +1900,10 @@ const RaffleConfig = () => {
 
               {/* Inline config for Access Code */}
               {isSelected && opt.value === "access_code" && (
-                <Box sx={{ border: "2px solid #00AAD6", borderTop: "none", borderRadius: "0 0 8px 8px", p: 1.5, background: "#F0FDFF" }}>
-                  <Typography sx={{ fontSize: 11, color: "#71727A", mb: 0.5 }}>Share this code with eligible attendees:</Typography>
+                <Box sx={{ border: "2px solid #00AAD6", borderTop: "none", borderRadius: "0 0 8px 8px", p: 1.5, background: "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mb: 0.5 }}>Share this code with eligible attendees:</Typography>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Typography sx={{ fontFamily: "monospace", fontSize: 18, fontWeight: 800, color: "#111827", letterSpacing: 2 }}>
+                    <Typography sx={{ fontFamily: "monospace", fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #111827)", letterSpacing: 2 }}>
                       {form.accessCodes || "------"}
                     </Typography>
                     <Button
@@ -1924,8 +1924,8 @@ const RaffleConfig = () => {
 
               {/* Inline config for Ticket Type */}
               {isSelected && opt.value === "ticket_type" && hasTabsTicketing && (
-                <Box sx={{ border: "2px solid #00AAD6", borderTop: "none", borderRadius: "0 0 8px 8px", p: 1.5, background: "#F0FDFF" }}>
-                  <Typography sx={{ fontSize: 11, color: "#71727A", mb: 0.5 }}>Select which ticket holders can enter:</Typography>
+                <Box sx={{ border: "2px solid #00AAD6", borderTop: "none", borderRadius: "0 0 8px 8px", p: 1.5, background: "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mb: 0.5 }}>Select which ticket holders can enter:</Typography>
                   <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                     {eventTicketTypes.map((ticketType) => {
                       const selectedTypes = form.allowedTicketTypes ? form.allowedTicketTypes.split(',').map(t => t.trim()).filter(Boolean) : [];
@@ -1948,7 +1948,7 @@ const RaffleConfig = () => {
   const renderInfoCollection = () => (
     <Box>
       <Typography variant="h6" sx={{ mb: 1 }}>What info do you collect?</Typography>
-      <Typography variant="body2" sx={{ mb: 2, color: "#71727A", fontSize: 13 }}>
+      <Typography variant="body2" sx={{ mb: 2, color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
         Choose what information to collect from entrants before they enter the raffle.
       </Typography>
       <Box sx={{ display: "flex", gap: 1.5 }}>
@@ -1956,25 +1956,25 @@ const RaffleConfig = () => {
           onClick={() => updateField("infoCollection", "minimum")}
           sx={{
             flex: 1, p: 2, borderRadius: 2, cursor: "pointer", textAlign: "center",
-            border: form.infoCollection === "minimum" ? "2px solid #00AAD6" : "1.5px solid #E5E7EB",
-            background: form.infoCollection === "minimum" ? "rgba(0,170,214,0.06)" : "#fff",
+            border: form.infoCollection === "minimum" ? "2px solid #00AAD6" : "1.5px solid var(--ktd-line, #E5E7EB)",
+            background: form.infoCollection === "minimum" ? "rgba(0,170,214,0.06)" : "var(--ktd-panel, #fff)",
             transition: "all 0.2s",
           }}
         >
           <Typography sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>Minimum</Typography>
-          <Typography sx={{ fontSize: 12, color: "#71727A" }}>Name, Email, Phone</Typography>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>Name, Email, Phone</Typography>
         </Box>
         <Box
           onClick={() => updateField("infoCollection", "full")}
           sx={{
             flex: 1, p: 2, borderRadius: 2, cursor: "pointer", textAlign: "center",
-            border: form.infoCollection === "full" ? "2px solid #00AAD6" : "1.5px solid #E5E7EB",
-            background: form.infoCollection === "full" ? "rgba(0,170,214,0.06)" : "#fff",
+            border: form.infoCollection === "full" ? "2px solid #00AAD6" : "1.5px solid var(--ktd-line, #E5E7EB)",
+            background: form.infoCollection === "full" ? "rgba(0,170,214,0.06)" : "var(--ktd-panel, #fff)",
             transition: "all 0.2s",
           }}
         >
           <Typography sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>Full</Typography>
-          <Typography sx={{ fontSize: 12, color: "#71727A" }}>Name, Email, Phone, Address</Typography>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>Name, Email, Phone, Address</Typography>
         </Box>
       </Box>
     </Box>
@@ -1983,7 +1983,7 @@ const RaffleConfig = () => {
   const renderSponsor = () => (
     <Box>
       <Typography variant="h6" sx={{ mb: 1 }}>Is this raffle sponsored?</Typography>
-      <Typography variant="body2" sx={{ mb: 3, color: "#71727A", fontSize: 13 }}>
+      <Typography variant="body2" sx={{ mb: 3, color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
         If brands are funding the prizes, add their details here. Their logos will appear on the raffle page.
       </Typography>
 
@@ -1992,27 +1992,27 @@ const RaffleConfig = () => {
           onClick={() => updateField("hasSponsor", false)}
           sx={{
             flex: 1, p: 2, borderRadius: 2, cursor: "pointer",
-            border: !form.hasSponsor ? "2px solid #00AAD6" : "1px solid #E5E7EB",
-            background: !form.hasSponsor ? "#F0FDFF" : "#fff",
+            border: !form.hasSponsor ? "2px solid #00AAD6" : "1px solid var(--ktd-line, #E5E7EB)",
+            background: !form.hasSponsor ? "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
             textAlign: "center", transition: "all 0.15s",
-            "&:hover": { borderColor: !form.hasSponsor ? "#00AAD6" : "#D1D5DB" },
+            "&:hover": { borderColor: !form.hasSponsor ? "#00AAD6" : "var(--ktd-line, #D1D5DB)" },
           }}
         >
-          <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>No Sponsor</Typography>
-          <Typography sx={{ fontSize: 11, color: "#71727A", mt: 0.5 }}>I'm funding the prizes myself</Typography>
+          <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #111827)" }}>No Sponsor</Typography>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mt: 0.5 }}>I'm funding the prizes myself</Typography>
         </Box>
         <Box
           onClick={() => updateField("hasSponsor", true)}
           sx={{
             flex: 1, p: 2, borderRadius: 2, cursor: "pointer",
-            border: form.hasSponsor ? "2px solid #00AAD6" : "1px solid #E5E7EB",
-            background: form.hasSponsor ? "#F0FDFF" : "#fff",
+            border: form.hasSponsor ? "2px solid #00AAD6" : "1px solid var(--ktd-line, #E5E7EB)",
+            background: form.hasSponsor ? "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
             textAlign: "center", transition: "all 0.15s",
-            "&:hover": { borderColor: form.hasSponsor ? "#00AAD6" : "#D1D5DB" },
+            "&:hover": { borderColor: form.hasSponsor ? "#00AAD6" : "var(--ktd-line, #D1D5DB)" },
           }}
         >
-          <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>Add a Sponsor</Typography>
-          <Typography sx={{ fontSize: 11, color: "#71727A", mt: 0.5 }}>One or more brands are sponsoring this raffle</Typography>
+          <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #111827)" }}>Add a Sponsor</Typography>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mt: 0.5 }}>One or more brands are sponsoring this raffle</Typography>
         </Box>
       </Box>
 
@@ -2045,7 +2045,7 @@ const RaffleConfig = () => {
               updateField("sponsors", [...form.sponsors, newSponsor]);
             }}
             sx={{
-              borderColor: "#E5E7EB", color: "#6B7280", textTransform: "none",
+              borderColor: "var(--ktd-line, #E5E7EB)", color: "var(--ktd-ink-soft, #6B7280)", textTransform: "none",
               "&:hover": { borderColor: "#00AAD6", color: "#00AAD6" },
             }}
           >
@@ -2103,7 +2103,7 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
   const renderNotifications = () => (
     <Box>
       <Typography variant="h6" sx={{ mb: 1 }}>Notifications</Typography>
-      <Typography variant="body2" sx={{ mb: 2, color: "#71727A", fontSize: 13 }}>
+      <Typography variant="body2" sx={{ mb: 2, color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
         Messages sent to attendees at key moments. You can write your own or let AI generate them.
       </Typography>
 
@@ -2113,26 +2113,26 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
             onClick={() => !generatingAI && generateAITemplates()}
             sx={{
               flex: 1, p: 2.5, borderRadius: 2, cursor: generatingAI ? "wait" : "pointer", textAlign: "center",
-              border: "1px solid #E5E7EB", background: "#fff", transition: "all 0.15s",
-              "&:hover": { borderColor: "#00AAD6", background: "#F0FDFF" },
+              border: "1px solid var(--ktd-line, #E5E7EB)", background: "var(--ktd-panel, #fff)", transition: "all 0.15s",
+              "&:hover": { borderColor: "#00AAD6", background: "color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
               opacity: generatingAI ? 0.7 : 1,
             }}
           >
             <Typography sx={{ fontSize: 24, mb: 0.5 }}>{generatingAI ? "⏳" : "✨"}</Typography>
-            <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>{generatingAI ? "Generating..." : "Generate with AI"}</Typography>
-            <Typography sx={{ fontSize: 11, color: "#71727A", mt: 0.5 }}>Auto-write all 4 templates using OpenAI</Typography>
+            <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #111827)" }}>{generatingAI ? "Generating..." : "Generate with AI"}</Typography>
+            <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mt: 0.5 }}>Auto-write all 4 templates using OpenAI</Typography>
           </Box>
           <Box
             onClick={() => updateField("entryConfirmationTemplate", " ")}
             sx={{
               flex: 1, p: 2.5, borderRadius: 2, cursor: "pointer", textAlign: "center",
-              border: "1px solid #E5E7EB", background: "#fff", transition: "all 0.15s",
-              "&:hover": { borderColor: "#D1D5DB", background: "#FAFBFC" },
+              border: "1px solid var(--ktd-line, #E5E7EB)", background: "var(--ktd-panel, #fff)", transition: "all 0.15s",
+              "&:hover": { borderColor: "var(--ktd-line, #D1D5DB)", background: "var(--ktd-bg, #FAFBFC)" },
             }}
           >
             <Typography sx={{ fontSize: 24, mb: 0.5 }}>✏️</Typography>
-            <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>Write My Own</Typography>
-            <Typography sx={{ fontSize: 11, color: "#71727A", mt: 0.5 }}>Manually customize each notification</Typography>
+            <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #111827)" }}>Write My Own</Typography>
+            <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mt: 0.5 }}>Manually customize each notification</Typography>
           </Box>
         </Box>
       ) : (
@@ -2283,11 +2283,11 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
         <Typography variant="h6" sx={{ mb: 2 }}>Compliance</Typography>
 
         {/* Legal Details — required for Official Rules generation */}
-        <Box sx={{ mb: 2.5, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#FAFBFC" }}>
-          <Typography sx={{ fontWeight: 700, fontSize: 13, color: "#111827", mb: 1.5 }}>
+        <Box sx={{ mb: 2.5, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #FAFBFC)" }}>
+          <Typography sx={{ fontWeight: 700, fontSize: 13, color: "var(--ktd-ink, #111827)", mb: 1.5 }}>
             📋 Sponsor Legal Details
           </Typography>
-          <Typography sx={{ fontSize: 11.5, color: "#6B7280", mb: 2 }}>
+          <Typography sx={{ fontSize: 11.5, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
             These details will appear in the Official Rules shown to attendees.
           </Typography>
           <TextField
@@ -2345,13 +2345,13 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
         {matchedRules.length > 0 && (
           <Box sx={{ mb: 2 }}>
             {matchedRules.map((ruleSet, idx) => (
-              <Box key={idx} sx={{ p: 2, border: "1px solid #E5E7EB", borderRadius: 2, mb: 1.5, background: "#FAFBFC" }}>
-                <Typography sx={{ fontWeight: 700, fontSize: 13, color: "#111827", mb: 1 }}>
+              <Box key={idx} sx={{ p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, mb: 1.5, background: "var(--ktd-bg, #FAFBFC)" }}>
+                <Typography sx={{ fontWeight: 700, fontSize: 13, color: "var(--ktd-ink, #111827)", mb: 1 }}>
                   📋 {ruleSet.title}
                 </Typography>
                 <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
                   {ruleSet.rules.map((rule, rIdx) => (
-                    <Box component="li" key={rIdx} sx={{ fontSize: 12, color: "#4B5563", mb: 0.5, lineHeight: 1.5 }}>
+                    <Box component="li" key={rIdx} sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #4B5563)", mb: 0.5, lineHeight: 1.5 }}>
                       {rule}
                     </Box>
                   ))}
@@ -2362,11 +2362,11 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
         )}
 
         {selectedStates.length > 0 && matchedRules.length === 0 && (
-          <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#FAFBFC" }}>
-            <Typography sx={{ fontWeight: 700, fontSize: 13, color: "#111827", mb: 1 }}>
+          <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #FAFBFC)" }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 13, color: "var(--ktd-ink, #111827)", mb: 1 }}>
               📋 Rules Template
             </Typography>
-            <Typography sx={{ fontSize: 11.5, color: "#6B7280", mb: 1.5 }}>
+            <Typography sx={{ fontSize: 11.5, color: "var(--ktd-ink-soft, #6B7280)", mb: 1.5 }}>
               No state-specific rules template found for your jurisdiction. Choose a rules level below — this determines how strict the Official Rules shown to attendees will be.
             </Typography>
             <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
@@ -2380,24 +2380,24 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
                   onClick={() => updateField("rulesStrictness", option.value)}
                   sx={{
                     flex: 1, minWidth: 150, p: 1.5, cursor: "pointer", borderRadius: 2,
-                    border: form.rulesStrictness === option.value ? "2px solid #00AAD6" : "1px solid #E5E7EB",
-                    background: form.rulesStrictness === option.value ? "#f0fdff" : "#fff",
+                    border: form.rulesStrictness === option.value ? "2px solid #00AAD6" : "1px solid var(--ktd-line, #E5E7EB)",
+                    background: form.rulesStrictness === option.value ? "color-mix(in srgb, #f0fdff var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
                     transition: "all 0.15s",
                     "&:hover": { borderColor: "#00AAD6" },
                   }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 12, color: form.rulesStrictness === option.value ? "#00AAD6" : "#111827" }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 12, color: form.rulesStrictness === option.value ? "#00AAD6" : "var(--ktd-ink, #111827)" }}>
                     {option.label}
                   </Typography>
-                  <Typography sx={{ fontSize: 10.5, color: "#6B7280", mt: 0.5, lineHeight: 1.4 }}>
+                  <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #6B7280)", mt: 0.5, lineHeight: 1.4 }}>
                     {option.desc}
                   </Typography>
                 </Box>
               ))}
             </Box>
             {form.rulesStrictness && (
-              <Box sx={{ mt: 1.5, p: 1.5, background: form.rulesStrictness === 'restrictive' ? '#FEF3C7' : form.rulesStrictness === 'permissive' ? '#D1FAE5' : '#EFF6FF', borderRadius: 1.5 }}>
-                <Typography sx={{ fontSize: 11, color: "#374151", lineHeight: 1.5 }}>
+              <Box sx={{ mt: 1.5, p: 1.5, background: form.rulesStrictness === 'restrictive' ? 'color-mix(in srgb, #FEF3C7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : form.rulesStrictness === 'permissive' ? 'color-mix(in srgb, #D1FAE5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'color-mix(in srgb, #EFF6FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: 1.5 }}>
+                <Typography sx={{ fontSize: 11, color: "var(--ktd-ink, #374151)", lineHeight: 1.5 }}>
                   {form.rulesStrictness === 'standard' && '📋 Standard: Includes no-purchase-necessary clause, random selection disclosure, prize details, and basic eligibility (18+).'}
                   {form.rulesStrictness === 'restrictive' && '⚠️ Restrictive: Adds residency requirements, government ID verification, void-where-prohibited clause, and federal/state/local law compliance.'}
                   {form.rulesStrictness === 'permissive' && '✅ Permissive: Minimal restrictions — open to all attendees, no residency or ID requirements, simplified conditions.'}
@@ -2412,7 +2412,7 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
         </Alert>
 
         {/* Step 1: Require attendees to agree */}
-        <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#FAFBFC" }}>
+        <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #FAFBFC)" }}>
           <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1.5 }}>
             <Box sx={{ width: 24, height: 24, borderRadius: "50%", background: "#00AAD6", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0, mt: 0.25 }}>1</Box>
             <Box sx={{ flex: 1 }}>
@@ -2426,10 +2426,10 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
                 }
                 label={
                   <Box>
-                    <Typography sx={{ fontWeight: 700, fontSize: 13, color: "#111827" }}>
+                    <Typography sx={{ fontWeight: 700, fontSize: 13, color: "var(--ktd-ink, #111827)" }}>
                       Require attendees to agree to rules before entering
                     </Typography>
-                    <Typography sx={{ fontSize: 11.5, color: "#6B7280", mt: 0.25 }}>
+                    <Typography sx={{ fontSize: 11.5, color: "var(--ktd-ink-soft, #6B7280)", mt: 0.25 }}>
                       When enabled, attendees must review and accept the Official Rules before they can submit an entry.
                     </Typography>
                   </Box>
@@ -2440,16 +2440,16 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
         </Box>
 
         {/* Step 2: Preview the rules */}
-        <Box sx={{ mb: 2, p: 2, border: `1px solid ${form.rulesPreviewedByAdmin ? "#34c471" : "#E5E7EB"}`, borderRadius: 2, background: form.rulesPreviewedByAdmin ? "#f0fdf4" : "#FAFBFC" }}>
+        <Box sx={{ mb: 2, p: 2, border: `1px solid ${form.rulesPreviewedByAdmin ? "#34c471" : "#E5E7EB"}`, borderRadius: 2, background: form.rulesPreviewedByAdmin ? "color-mix(in srgb, #f0fdf4 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #FAFBFC)" }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
             <Box sx={{ width: 24, height: 24, borderRadius: "50%", background: form.rulesPreviewedByAdmin ? "#34c471" : "#00AAD6", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0 }}>
               {form.rulesPreviewedByAdmin ? "✓" : "2"}
             </Box>
             <Box sx={{ flex: 1 }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13, color: "#111827" }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13, color: "var(--ktd-ink, #111827)" }}>
                 Preview Official Rules
               </Typography>
-              <Typography sx={{ fontSize: 11.5, color: "#6B7280", mt: 0.25 }}>
+              <Typography sx={{ fontSize: 11.5, color: "var(--ktd-ink-soft, #6B7280)", mt: 0.25 }}>
                 You must review the generated rules before you can submit.
               </Typography>
             </Box>
@@ -2466,7 +2466,7 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
                 fontSize: 12,
                 borderColor: form.rulesPreviewedByAdmin ? "#34c471" : "#00AAD6",
                 color: form.rulesPreviewedByAdmin ? "#34c471" : "#00AAD6",
-                "&:hover": { borderColor: form.rulesPreviewedByAdmin ? "#1f9d55" : "#0088b0", background: form.rulesPreviewedByAdmin ? "#f0fdf4" : "#f0fdff" },
+                "&:hover": { borderColor: form.rulesPreviewedByAdmin ? "#1f9d55" : "#0088b0", background: form.rulesPreviewedByAdmin ? "color-mix(in srgb, #f0fdf4 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #f0fdff var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
               }}
             >
               {form.rulesPreviewedByAdmin ? "✓ Done" : "Preview"}
@@ -2480,7 +2480,7 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
         </Box>
 
         {/* Step 3: Acknowledge compliance */}
-        <Box sx={{ mb: 2, p: 2, border: `1px solid ${form.complianceAcknowledged ? "#34c471" : "#E5E7EB"}`, borderRadius: 2, background: form.complianceAcknowledged ? "#f0fdf4" : "#FAFBFC", opacity: form.rulesPreviewedByAdmin ? 1 : 0.5 }}>
+        <Box sx={{ mb: 2, p: 2, border: `1px solid ${form.complianceAcknowledged ? "#34c471" : "#E5E7EB"}`, borderRadius: 2, background: form.complianceAcknowledged ? "color-mix(in srgb, #f0fdf4 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #FAFBFC)", opacity: form.rulesPreviewedByAdmin ? 1 : 0.5 }}>
           <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1.5 }}>
             <Box sx={{ width: 24, height: 24, borderRadius: "50%", background: form.complianceAcknowledged ? "#34c471" : (form.rulesPreviewedByAdmin ? "#00AAD6" : "#9E9E9E"), color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0, mt: 0.25 }}>
               {form.complianceAcknowledged ? "✓" : "3"}
@@ -2497,10 +2497,10 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
                 }
                 label={
                   <Box>
-                    <Typography sx={{ fontWeight: 700, fontSize: 13, color: "#111827" }}>
+                    <Typography sx={{ fontWeight: 700, fontSize: 13, color: "var(--ktd-ink, #111827)" }}>
                       Acknowledge compliance
                     </Typography>
-                    <Typography sx={{ fontSize: 11.5, color: "#6B7280", mt: 0.25 }}>
+                    <Typography sx={{ fontSize: 11.5, color: "var(--ktd-ink-soft, #6B7280)", mt: 0.25 }}>
                       I confirm I have reviewed applicable local regulations for the selected jurisdictions.
                     </Typography>
                   </Box>
@@ -2527,7 +2527,7 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
           <div className="ecn-rv-h"><div className="ecn-rv-t">🎯 Raffle Type</div><button className="ecn-rv-e" onClick={() => goToStep(0)}>Edit</button></div>
           <div className="ecn-rv-r"><span className="ecn-rv-l">Type</span><span className="ecn-rv-v">{raffleLabel}</span></div>
           <div className="ecn-rv-r"><span className="ecn-rv-l">Banner</span><span className="ecn-rv-v">{form.bannerStyle === 'gift' ? '🎁 Gift Box' : form.bannerStyle === 'card' ? '💳 Gift Card' : '📷 Photo'}</span></div>
-          <div className="ecn-rv-r"><span className="ecn-rv-l">Color</span><span className="ecn-rv-v" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span style={{ width: 14, height: 14, borderRadius: '50%', background: form.accentColor, display: 'inline-block', border: '1px solid #ddd' }} />{form.accentColor}</span></div>
+          <div className="ecn-rv-r"><span className="ecn-rv-l">Color</span><span className="ecn-rv-v" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span style={{ width: 14, height: 14, borderRadius: '50%', background: form.accentColor, display: 'inline-block', border: '1px solid var(--ktd-line, #ddd)' }} />{form.accentColor}</span></div>
         </div>
 
         <div className="ecn-rv-s">
@@ -2571,14 +2571,14 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
     const tabs = ['Prizes', 'Appearance', 'Schedule'];
     return (
       <Box>
-        <Box sx={{ display: "flex", gap: 0, mb: 3, borderBottom: "2px solid #E5E7EB" }}>
+        <Box sx={{ display: "flex", gap: 0, mb: 3, borderBottom: "2px solid var(--ktd-line, #E5E7EB)" }}>
           {tabs.map((label, idx) => (
             <Box
               key={label}
               onClick={() => setInnerTab(idx)}
               sx={{
                 px: 2.5, py: 1.2, cursor: "pointer", fontWeight: 700, fontSize: 13,
-                color: innerTab === idx ? "#00AAD6" : "#6B7280",
+                color: innerTab === idx ? "#00AAD6" : "var(--ktd-ink-soft, #6B7280)",
                 borderBottom: innerTab === idx ? "2px solid #00AAD6" : "2px solid transparent",
                 marginBottom: "-2px", transition: "all 0.2s",
               }}
@@ -2598,14 +2598,14 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
     const tabs = ['Eligibility', 'Info Collection'];
     return (
       <Box>
-        <Box sx={{ display: "flex", gap: 0, mb: 3, borderBottom: "2px solid #E5E7EB" }}>
+        <Box sx={{ display: "flex", gap: 0, mb: 3, borderBottom: "2px solid var(--ktd-line, #E5E7EB)" }}>
           {tabs.map((label, idx) => (
             <Box
               key={label}
               onClick={() => setInnerTab(idx)}
               sx={{
                 px: 2.5, py: 1.2, cursor: "pointer", fontWeight: 700, fontSize: 13,
-                color: innerTab === idx ? "#00AAD6" : "#6B7280",
+                color: innerTab === idx ? "#00AAD6" : "var(--ktd-ink-soft, #6B7280)",
                 borderBottom: innerTab === idx ? "2px solid #00AAD6" : "2px solid transparent",
                 marginBottom: "-2px", transition: "all 0.2s",
               }}
@@ -2624,14 +2624,14 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
     const tabs = ['Sponsor', 'Notifications', 'Compliance'];
     return (
       <Box>
-        <Box sx={{ display: "flex", gap: 0, mb: 3, borderBottom: "2px solid #E5E7EB" }}>
+        <Box sx={{ display: "flex", gap: 0, mb: 3, borderBottom: "2px solid var(--ktd-line, #E5E7EB)" }}>
           {tabs.map((label, idx) => (
             <Box
               key={label}
               onClick={() => setInnerTab(idx)}
               sx={{
                 px: 2.5, py: 1.2, cursor: "pointer", fontWeight: 700, fontSize: 13,
-                color: innerTab === idx ? "#00AAD6" : "#6B7280",
+                color: innerTab === idx ? "#00AAD6" : "var(--ktd-ink-soft, #6B7280)",
                 borderBottom: innerTab === idx ? "2px solid #00AAD6" : "2px solid transparent",
                 marginBottom: "-2px", transition: "all 0.2s",
               }}
@@ -2898,7 +2898,7 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
           {/* Iframe container */}
           <Box sx={{
             width: "100%", height: "100%", borderRadius: "22px", overflow: "hidden",
-            background: "#fff",
+            background: "var(--ktd-panel, #fff)",
           }}>
             {demoPreviewUrl && (
               <iframe
@@ -2916,9 +2916,9 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
             sx={{
               position: "absolute", top: -12, right: -12,
               width: 32, height: 32, borderRadius: "50%",
-              background: "#fff", border: "2px solid #E5E7EB",
+              background: "var(--ktd-panel, #fff)", border: "2px solid var(--ktd-line, #E5E7EB)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "#666",
+              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "var(--ktd-ink-soft, #666)",
               boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
             }}
           >
@@ -2966,27 +2966,27 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
           {/* Content container */}
           <Box sx={{
             width: "100%", height: "100%", borderRadius: "22px", overflow: "auto",
-            background: "#fff", p: 2.5, pt: 4,
+            background: "var(--ktd-panel, #fff)", p: 2.5, pt: 4,
           }}>
-            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#111827", mb: 0.5, textAlign: "center" }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #111827)", mb: 0.5, textAlign: "center" }}>
               OFFICIAL RULES
             </Typography>
-            <Typography sx={{ fontSize: 10, color: "#6B7280", mb: 2, textAlign: "center" }}>
+            <Typography sx={{ fontSize: 10, color: "var(--ktd-ink-soft, #6B7280)", mb: 2, textAlign: "center" }}>
               {form.sponsorLegalName || '[Sponsor Name]'} — Promotion Period: {form.entryWindowStart?.format?.('MMM D, YYYY') || '[Start Date]'} through {form.entryWindowEnd?.format?.('MMM D, YYYY') || '[End Date]'}
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>1. NO PURCHASE NECESSARY</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>1. NO PURCHASE NECESSARY</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               NO PURCHASE OR PAYMENT OF ANY KIND IS NECESSARY TO ENTER OR WIN. A purchase will not improve your chances of winning. Void where prohibited by law.
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>2. SPONSOR</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>2. SPONSOR</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               This promotion ("Promotion") is sponsored by {form.sponsorLegalName || '[Sponsor Legal Name]'} ("Sponsor").{form.supportContact ? ` Contact: ${form.supportContact}.` : ''}
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>3. ELIGIBILITY</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>3. ELIGIBILITY</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               {form.rulesStrictness === 'permissive'
                 ? 'This Promotion is open to all attendees of the event. No minimum age, residency, or purchase requirements apply. Employees of the Sponsor and their immediate families are not eligible.'
                 : form.rulesStrictness === 'restrictive'
@@ -2995,53 +2995,53 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
               }
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>4. PROMOTION PERIOD</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>4. PROMOTION PERIOD</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               The Promotion begins on {form.entryWindowStart?.format?.('MMMM D, YYYY [at] h:mm A') || '[Start Date/Time]'} and ends on {form.entryWindowEnd?.format?.('MMMM D, YYYY [at] h:mm A') || '[End Date/Time]'} ("Promotion Period"). All entries must be received during the Promotion Period. The Sponsor's computer shall be the official timekeeping device.
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>5. HOW TO ENTER</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>5. HOW TO ENTER</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               To enter, navigate to the Promotion entry page and complete the required entry form. {form.entryModel === 'paid' ? `Entry requires purchase of raffle ticket(s) at $${form.ticketBundles[0]?.price || '0'} per ticket.` : 'Entry is free of charge.'} Limit one (1) entry per person unless otherwise stated. Multiple entries from the same individual beyond the stated limit will be void. All entries become the property of the Sponsor and will not be returned.
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>6. PRIZE(S)</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>6. PRIZE(S)</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               {form.prizes.map((p, i) => `(${i + 1}) ${p.name || '[Prize Name]'}${p.value ? ` — Approximate Retail Value ("ARV"): $${p.value}` : ''}${p.quantity > 1 ? ` (Qty: ${p.quantity})` : ''}`).join('; ')}. Total ARV of all prizes: ${form.prizes.reduce((sum, p) => sum + (parseFloat(p.value) || 0) * (p.quantity || 1), 0) || '[TBD]'}. Prizes are non-transferable and no substitution or cash equivalent is permitted, except at Sponsor's sole discretion. Sponsor reserves the right to substitute a prize of equal or greater value. All federal, state, and local taxes on prizes are the sole responsibility of the winner(s).
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>7. WINNER SELECTION & NOTIFICATION</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>7. WINNER SELECTION & NOTIFICATION</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               Winner(s) will be selected by random drawing from among all eligible entries received during the Promotion Period. Drawing(s) will be conducted on {form.drawingSchedules?.[0]?.time?.format?.('MMMM D, YYYY [at] h:mm A') || '[Drawing Date/Time]'}{form.drawingSchedules?.length > 1 ? ` and ${form.drawingSchedules.length - 1} additional drawing(s)` : ''}. Odds of winning depend on the number of eligible entries received. Winner(s) will be notified via the contact information provided at entry. If a potential winner cannot be contacted within forty-eight (48) hours of the drawing, the prize will be forfeited and an alternate winner may be selected.
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>8. GENERAL CONDITIONS</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>8. GENERAL CONDITIONS</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               By entering, each entrant agrees to be bound by these Official Rules and the decisions of the Sponsor, which are final and binding in all respects. Sponsor reserves the right, in its sole discretion, to disqualify any entrant who tampers with the entry process or violates these Official Rules. Sponsor further reserves the right to cancel, terminate, or modify this Promotion if it is not capable of completion as planned due to fraud, technical failures, or any other factor beyond Sponsor's reasonable control.
               {form.rulesStrictness === 'restrictive' && ' Void where prohibited or restricted by law. All federal, state, and local laws and regulations apply. Any dispute arising from this Promotion shall be governed by the laws of the applicable jurisdiction without regard to conflict of law principles.'}
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>9. LIMITATION OF LIABILITY</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>9. LIMITATION OF LIABILITY</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               By entering, entrants release and hold harmless Sponsor, its parent companies, subsidiaries, affiliates, and their respective officers, directors, employees, and agents from any and all liability for injuries, losses, or damages of any kind arising from participation in this Promotion or acceptance, use, or misuse of any prize.
             </Typography>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>10. PRIVACY</Typography>
-            <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>10. PRIVACY</Typography>
+            <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
               Information collected from entrants is subject to Sponsor's Privacy Policy{form.privacyPolicyUrl ? ` available at ${form.privacyPolicyUrl}` : ''}. Personal information will be used for the purpose of administering this Promotion and will not be sold to third parties.
             </Typography>
 
             {form.rulesStrictness === 'restrictive' && (
               <>
-                <Typography sx={{ fontWeight: 700, fontSize: 11, color: "#111827", mb: 0.5 }}>11. DISPUTE RESOLUTION</Typography>
-                <Typography sx={{ fontSize: 10.5, color: "#4B5563", mb: 1.5, lineHeight: 1.6 }}>
+                <Typography sx={{ fontWeight: 700, fontSize: 11, color: "var(--ktd-ink, #111827)", mb: 0.5 }}>11. DISPUTE RESOLUTION</Typography>
+                <Typography sx={{ fontSize: 10.5, color: "var(--ktd-ink-soft, #4B5563)", mb: 1.5, lineHeight: 1.6 }}>
                   Except where prohibited by law, as a condition of participating in this Promotion, each entrant agrees that any and all disputes which cannot be resolved between the parties shall be resolved individually, without resort to any form of class action. Any claim or cause of action arising out of or related to this Promotion must be filed within one (1) year after such claim or cause of action arose.
                 </Typography>
               </>
             )}
 
-            <Box sx={{ mt: 2, p: 1.5, background: "#F3F4F6", borderRadius: 1.5 }}>
-              <Typography sx={{ fontSize: 9.5, color: "#6B7280", lineHeight: 1.5 }}>
+            <Box sx={{ mt: 2, p: 1.5, background: "var(--ktd-bg, #F3F4F6)", borderRadius: 1.5 }}>
+              <Typography sx={{ fontSize: 9.5, color: "var(--ktd-ink-soft, #6B7280)", lineHeight: 1.5 }}>
                 🔒 PLATFORM DISCLOSURE: Tabs provides technology that enables the Promotion Sponsor to create and operate this experience. Tabs is not the sponsor, administrator, merchant, prize provider, judge, or promoter unless expressly identified otherwise. The Promotion Sponsor is solely responsible for the experience, its Official Rules, legal compliance, participant communications, prizes, winner selection, and fulfillment.
               </Typography>
             </Box>
@@ -3053,9 +3053,9 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
             sx={{
               position: "absolute", top: -12, right: -12,
               width: 32, height: 32, borderRadius: "50%",
-              background: "#fff", border: "2px solid #E5E7EB",
+              background: "var(--ktd-panel, #fff)", border: "2px solid var(--ktd-line, #E5E7EB)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "#666",
+              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "var(--ktd-ink-soft, #666)",
               boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
             }}
           >

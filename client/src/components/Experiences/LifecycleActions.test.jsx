@@ -2,31 +2,40 @@ import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import LifecycleActions from "./LifecycleActions";
 
+// Action buttons are icon-only; each one's accessible name comes from its title.
+const button = (name) => screen.getByRole("button", { name });
+
 describe("LifecycleActions", () => {
   it("renders without crashing for Live state", () => {
     render(<LifecycleActions state="Live" />);
-    expect(screen.getByText("Pause")).toBeInTheDocument();
-    expect(screen.getByText("Close")).toBeInTheDocument();
+    expect(button("Pause")).toBeInTheDocument();
+    expect(button("Close")).toBeInTheDocument();
   });
 
-  it("renders Configure for Draft state", () => {
+  it("renders Configure and Go Live for Draft state", () => {
     render(<LifecycleActions state="Draft" />);
-    expect(screen.getByText("Configure")).toBeInTheDocument();
+    expect(button("Configure")).toBeInTheDocument();
+    expect(button("Go Live")).toBeInTheDocument();
   });
 
   it("renders Configure and Activate for Scheduled state", () => {
     render(<LifecycleActions state="Scheduled" />);
-    expect(screen.getByText("Configure")).toBeInTheDocument();
-    expect(screen.getByText("Activate")).toBeInTheDocument();
+    expect(button("Configure")).toBeInTheDocument();
+    expect(button("Activate")).toBeInTheDocument();
   });
 
   it("renders Resume for Paused state", () => {
     render(<LifecycleActions state="Paused" />);
-    expect(screen.getByText("Resume")).toBeInTheDocument();
+    expect(button("Resume")).toBeInTheDocument();
   });
 
-  it("renders nothing for Closed state", () => {
-    const { container } = render(<LifecycleActions state="Closed" />);
+  it("renders Reset to Draft for Closed state while the draw is still open", () => {
+    render(<LifecycleActions state="Closed" drawState="OPEN" />);
+    expect(button("Reset to Draft")).toBeInTheDocument();
+  });
+
+  it("renders nothing for Closed state once a draw has been executed", () => {
+    const { container } = render(<LifecycleActions state="Closed" drawState="DRAW_COMPLETE" />);
     expect(container.innerHTML).toBe("");
   });
 
@@ -35,16 +44,23 @@ describe("LifecycleActions", () => {
     expect(container.innerHTML).toBe("");
   });
 
+  it("renders a Preview button when onPreview is provided", () => {
+    const onPreview = jest.fn();
+    render(<LifecycleActions state="Analytics" onPreview={onPreview} />);
+    fireEvent.click(button("Preview"));
+    expect(onPreview).toHaveBeenCalledTimes(1);
+  });
+
   it("calls onAction with the correct action string", () => {
     const onAction = jest.fn();
     render(<LifecycleActions state="Live" onAction={onAction} />);
-    fireEvent.click(screen.getByText("Pause"));
+    fireEvent.click(button("Pause"));
     expect(onAction).toHaveBeenCalledWith("pause");
   });
 
   it("disables buttons when disabled prop is true", () => {
     render(<LifecycleActions state="Live" disabled />);
-    expect(screen.getByText("Pause").closest("button")).toBeDisabled();
-    expect(screen.getByText("Close").closest("button")).toBeDisabled();
+    expect(button("Pause")).toBeDisabled();
+    expect(button("Close")).toBeDisabled();
   });
 });

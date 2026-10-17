@@ -237,9 +237,9 @@ const EventMembers = ({ eventId, visibility, businessId: businessIdProp, readOnl
             padding: 14px 16px !important;
             margin-bottom: 10px !important;
             border-radius: 10px !important;
-            background: #FCFCFC !important;
+            background: var(--ktd-panel, #FCFCFC) !important;
             box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
-            border: 1px solid #E5E7EB !important;
+            border: 1px solid var(--ktd-line, #E5E7EB) !important;
             gap: 4px 12px !important;
             position: relative !important;
           }
@@ -476,7 +476,7 @@ const containerStyle = {
   width: '100%',
   marginTop: '20px',
   padding: '16px',
-  background: 'rgba(253, 253, 253, 0.6)',
+  background: 'var(--ktd-glass, rgba(253, 253, 253, 0.6))',
   borderRadius: '10px',
   boxShadow: '0px 4.68px 9.36px 0px #32324702',
   boxSizing: 'border-box',
@@ -486,14 +486,14 @@ const headingStyle = {
   fontFamily: 'Outfit',
   fontSize: '18px',
   fontWeight: 500,
-  color: '#111827',
+  color: 'var(--ktd-ink, #111827)',
   margin: '0 0 4px 0',
 };
 
 const descriptionStyle = {
   fontFamily: 'Outfit',
   fontSize: '13px',
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
   margin: '0 0 16px 0',
 };
 
@@ -518,7 +518,7 @@ const inputStyle = {
   padding: '10px 12px',
   borderRadius: '8px',
   border: 'none',
-  background: '#FCFCFC',
+  background: 'var(--ktd-panel, #FCFCFC)',
   boxShadow: '0px 4.68px 4.68px 0px #00000014',
   fontSize: '14px',
   fontFamily: 'Outfit',
@@ -562,8 +562,8 @@ const actionsDropdownMenuStyle = {
   top: '100%',
   right: 0,
   marginTop: '4px',
-  background: 'white',
-  border: '1px solid #E5E7EB',
+  background: 'var(--ktd-panel, white)',
+  border: '1px solid var(--ktd-line, #E5E7EB)',
   borderRadius: '8px',
   boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
   zIndex: 50,
@@ -577,7 +577,7 @@ const actionsDropdownItemStyle = {
   padding: '10px 16px',
   border: 'none',
   background: 'transparent',
-  color: '#374151',
+  color: 'var(--ktd-ink, #374151)',
   fontSize: '14px',
   fontFamily: 'Outfit',
   textAlign: 'left',
@@ -590,7 +590,7 @@ const memberHeaderRowStyle = {
   alignItems: 'center',
   padding: '6px 12px',
   marginBottom: '4px',
-  borderBottom: '1px solid #E5E7EB',
+  borderBottom: '1px solid var(--ktd-line, #E5E7EB)',
 };
 
 const headerCellEmailStyle = {
@@ -598,7 +598,7 @@ const headerCellEmailStyle = {
   fontFamily: 'Outfit',
   fontSize: '11px',
   fontWeight: 600,
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
   textTransform: 'uppercase',
 };
 
@@ -607,7 +607,7 @@ const headerCellStyle = {
   fontFamily: 'Outfit',
   fontSize: '11px',
   fontWeight: 600,
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
   textTransform: 'uppercase',
 };
 
@@ -616,7 +616,7 @@ const headerCellActionsStyle = {
   fontFamily: 'Outfit',
   fontSize: '11px',
   fontWeight: 600,
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
   textTransform: 'uppercase',
   textAlign: 'right',
 };
@@ -629,7 +629,7 @@ const listContainerStyle = {
 const loadingStyle = {
   fontFamily: 'Outfit',
   fontSize: '14px',
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
   textAlign: 'center',
   padding: '20px 0',
 };
@@ -637,7 +637,7 @@ const loadingStyle = {
 const emptyStyle = {
   fontFamily: 'Outfit',
   fontSize: '14px',
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
   textAlign: 'center',
   padding: '20px 0',
 };
@@ -647,7 +647,7 @@ const memberRowStyle = {
   alignItems: 'center',
   padding: '10px 12px',
   borderRadius: '8px',
-  background: '#FCFCFC',
+  background: 'var(--ktd-panel, #FCFCFC)',
   boxShadow: '0px 2px 4px rgba(0,0,0,0.05)',
   marginBottom: '8px',
 };
@@ -657,7 +657,7 @@ const cellEmailStyle = {
   fontFamily: 'Outfit',
   fontSize: '13px',
   fontWeight: 500,
-  color: '#111827',
+  color: 'var(--ktd-ink, #111827)',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
@@ -667,14 +667,14 @@ const cellStyle = {
   flex: 1,
   fontFamily: 'Outfit',
   fontSize: '13px',
-  color: '#374151',
+  color: 'var(--ktd-ink, #374151)',
 };
 
 const cellCodeStyle = {
   flex: 1,
   fontFamily: 'monospace',
   fontSize: '12px',
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
 };
 
 const cellActionsStyle = {
@@ -701,15 +701,15 @@ const statusDotStyle = {
 const statusLabelStyle = {
   fontFamily: 'Outfit',
   fontSize: '12px',
-  color: '#374151',
+  color: 'var(--ktd-ink, #374151)',
 };
 
 const editButtonStyle = {
   padding: '6px 14px',
   borderRadius: '6px',
-  border: '1px solid #D1D5DB',
-  background: 'white',
-  color: '#374151',
+  border: '1px solid var(--ktd-line, #D1D5DB)',
+  background: 'var(--ktd-panel, white)',
+  color: 'var(--ktd-ink, #374151)',
   fontSize: '12px',
   fontFamily: 'Outfit',
   fontWeight: 500,
@@ -721,8 +721,8 @@ const dropdownWrapperStyle = {
 };
 
 const dropdownMenuStyle = {
-  background: 'white',
-  border: '1px solid #E5E7EB',
+  background: 'var(--ktd-panel, white)',
+  border: '1px solid var(--ktd-line, #E5E7EB)',
   borderRadius: '8px',
   boxShadow: '0px 4px 12px rgba(0,0,0,0.12)',
   zIndex: 9999,
@@ -738,7 +738,7 @@ const dropdownItemStyle = {
   padding: '8px 14px',
   border: 'none',
   background: 'transparent',
-  color: '#374151',
+  color: 'var(--ktd-ink, #374151)',
   fontSize: '13px',
   fontFamily: 'Outfit',
   textAlign: 'left',
@@ -768,7 +768,7 @@ const dropdownIconStyle = {
 
 const dropdownDividerStyle = {
   height: '1px',
-  background: '#E5E7EB',
+  background: 'var(--ktd-raised, #E5E7EB)',
   margin: '4px 0',
 };
 
@@ -781,7 +781,7 @@ const confirmContainerStyle = {
 const confirmTextStyle = {
   fontFamily: 'Outfit',
   fontSize: '12px',
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
 };
 
 const confirmYesStyle = {
@@ -798,9 +798,9 @@ const confirmYesStyle = {
 const confirmNoStyle = {
   padding: '4px 10px',
   borderRadius: '6px',
-  border: '1px solid #D1D5DB',
+  border: '1px solid var(--ktd-line, #D1D5DB)',
   background: 'transparent',
-  color: '#6B7280',
+  color: 'var(--ktd-ink-soft, #6B7280)',
   fontSize: '12px',
   fontFamily: 'Outfit',
   cursor: 'pointer',

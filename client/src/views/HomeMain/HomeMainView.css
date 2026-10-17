@@ -12,7 +12,7 @@
 .home-content {
   width: 95%;
   height: 100%;
-  background: rgba(253, 253, 253, 0.3);
+  background: var(--ktd-glass, rgba(253, 253, 253, 0.3));
   border-radius: 10px;
   padding: 24px;
   box-sizing: border-box;
@@ -23,7 +23,7 @@
 .welcome-section {
   margin-bottom: 24px;
   padding: 20px;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--ktd-glass, rgba(255, 255, 255, 0.6));
   border-radius: 12px;
 }
 
@@ -37,7 +37,7 @@
 
 .welcome-subtitle {
   font-size: 14px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
   font-family: Outfit, sans-serif;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .metric-card {
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 12px;
   padding: 12px 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -74,12 +74,12 @@
 .metric-value {
   font-size: 26px;
   font-weight: 700;
-  color: #333;
+  color: var(--ktd-ink, #333);
 }
 
 .metric-label {
   font-size: 12px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 500;
@@ -89,14 +89,14 @@
 .quick-actions-section {
   margin-bottom: 24px;
   padding: 20px;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--ktd-glass, rgba(255, 255, 255, 0.6));
   border-radius: 12px;
 }
 
 .section-title {
   font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: var(--ktd-ink, #333);
   margin-bottom: 16px;
   font-family: Outfit, sans-serif;
 }
@@ -138,7 +138,7 @@
 .recent-activity-section {
   margin-bottom: 24px;
   padding: 20px;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--ktd-glass, rgba(255, 255, 255, 0.6));
   border-radius: 12px;
 }
 
@@ -149,7 +149,7 @@
 }
 
 .event-item {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 16px;
   border-radius: 8px;
   display: flex;
@@ -165,18 +165,18 @@
 .event-name {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--ktd-ink, #333);
   margin-bottom: 4px;
 }
 
 .event-date {
   font-size: 13px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
 }
 
 .event-pta {
-  background: #e3f2fd;
-  color: #1976d2;
+  background: color-mix(in srgb, #e3f2fd var(--ktd-tint, 100%), var(--ktd-panel, #fff));
+  color: color-mix(in srgb, #1976d2 var(--ktd-text-mix, 100%), #fff);
   padding: 6px 12px;
   border-radius: 12px;
   font-weight: 600;
@@ -190,7 +190,7 @@
 }
 
 .activity-item {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 14px;
   border-radius: 8px;
   display: flex;
@@ -205,13 +205,13 @@
 
 .activity-text {
   font-size: 14px;
-  color: #333;
+  color: var(--ktd-ink, #333);
 }
 
 .empty-state {
   text-align: center;
   padding: 40px 20px;
-  color: #999;
+  color: var(--ktd-ink-mute, #999);
 }
 
 .empty-state-icon {
@@ -222,5 +222,5 @@
 
 .empty-state-text {
   font-size: 14px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
 }

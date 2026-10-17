@@ -16,7 +16,7 @@ const cardStyles = {
     borderRadius: '12px',
     padding: '24px',
     boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-    border: '1px solid #F3F4F6',
+    border: '1px solid var(--ktd-line, #F3F4F6)',
     marginBottom: '24px',
     transition: 'box-shadow 0.2s',
     '&:hover': {
@@ -37,11 +37,11 @@ const cardStyles = {
   title: {
     fontSize: '16px',
     fontWeight: 600,
-    color: '#111827',
+    color: 'var(--ktd-ink, #111827)',
   },
   subtitle: {
     fontSize: '13px',
-    color: '#6B7280',
+    color: 'var(--ktd-ink-soft, #6B7280)',
     marginTop: '2px',
   },
   dirtyDot: {
@@ -53,7 +53,7 @@ const cardStyles = {
   collapseIcon: (expanded) => ({
     transition: 'transform 0.2s',
     transform: expanded ? 'rotate(0deg)' : 'rotate(-90deg)',
-    color: '#9CA3AF',
+    color: 'var(--ktd-ink-mute, #9CA3AF)',
     fontSize: '20px',
   }),
   footer: {
@@ -61,7 +61,7 @@ const cardStyles = {
     gap: '12px',
     marginTop: '20px',
     paddingTop: '20px',
-    borderTop: '1px solid #F3F4F6',
+    borderTop: '1px solid var(--ktd-line, #F3F4F6)',
   },
   saveButton: {
     backgroundColor: '#4F46E5',
@@ -82,11 +82,11 @@ const cardStyles = {
     fontSize: '14px',
     borderRadius: '8px',
     padding: '9px 18px',
-    color: '#6B7280',
-    borderColor: '#E5E7EB',
+    color: 'var(--ktd-ink-soft, #6B7280)',
+    borderColor: 'var(--ktd-line, #E5E7EB)',
     '&:hover': {
-      backgroundColor: '#F9FAFB',
-      borderColor: '#D1D5DB',
+      backgroundColor: 'var(--ktd-bg, #F9FAFB)',
+      borderColor: 'var(--ktd-line, #D1D5DB)',
     },
   },
   errorContainer: {
@@ -95,9 +95,9 @@ const cardStyles = {
     gap: '8px',
     marginTop: '12px',
     padding: '10px 14px',
-    backgroundColor: '#FEF2F2',
+    backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
     borderRadius: '8px',
-    border: '1px solid #FECACA',
+    border: '1px solid color-mix(in srgb, #FECACA var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
   },
   errorText: {
     fontSize: '13px',

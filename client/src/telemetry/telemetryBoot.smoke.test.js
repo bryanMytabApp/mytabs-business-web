@@ -50,7 +50,32 @@ function Nav() {
   );
 }
 
+// The real credentials live only in .env.production, which Jest never loads
+// (NODE_ENV=test). Supply placeholder build-time credentials so this test drives
+// the real boot path; checking the production values belongs in the deploy step.
+const TEST_TELEMETRY_ENV = {
+  REACT_APP_TELEMETRY_INGEST_URL: 'https://telemetry.test.invalid/ingest',
+  REACT_APP_TELEMETRY_KEY_ID: 'test-key-id',
+  REACT_APP_TELEMETRY_KEY_SECRET: 'test-key-secret',
+};
+
 describe('keeptabs web telemetry BOOT path (smoke)', () => {
+  const savedEnv = {};
+
+  beforeAll(() => {
+    Object.keys(TEST_TELEMETRY_ENV).forEach((key) => {
+      savedEnv[key] = process.env[key];
+      process.env[key] = TEST_TELEMETRY_ENV[key];
+    });
+  });
+
+  afterAll(() => {
+    Object.keys(TEST_TELEMETRY_ENV).forEach((key) => {
+      if (savedEnv[key] === undefined) delete process.env[key];
+      else process.env[key] = savedEnv[key];
+    });
+  });
+
   afterEach(async () => {
     await telemetry.destroyTelemetry();
   });

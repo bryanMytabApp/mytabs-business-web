@@ -38,12 +38,12 @@ const STATE_ACTIONS = {
  */
 const BUTTON_STYLES = {
   configure: {
-    background: "#ffffff",
-    border: "1.5px solid #e3e7eb",
-    color: "#4b5563",
+    background: "var(--ktd-panel, #ffffff)",
+    border: "1.5px solid var(--ktd-line, #e3e7eb)",
+    color: "var(--ktd-ink-soft, #4b5563)",
     "&:hover": {
-      background: "#f8fafb",
-      borderColor: "#d5dbe1",
+      background: "var(--ktd-bg, #f8fafb)",
+      borderColor: "color-mix(in srgb, #d5dbe1 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
     },
   },
   golive: {
@@ -56,18 +56,18 @@ const BUTTON_STYLES = {
     },
   },
   close: {
-    background: "#ffffff",
-    border: "1.5px solid #fecaca",
-    color: "#dc2626",
+    background: "var(--ktd-panel, #ffffff)",
+    border: "1.5px solid color-mix(in srgb, #fecaca var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
+    color: "color-mix(in srgb, #dc2626 var(--ktd-text-mix, 100%), #fff)",
     "&:hover": {
-      background: "#fef2f2",
+      background: "color-mix(in srgb, #fef2f2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
       borderColor: "#f87171",
     },
   },
   preview: {
     background: "rgba(0,169,214,0.08)",
     border: "1.5px solid rgba(0,169,214,0.25)",
-    color: "#007a9e",
+    color: "color-mix(in srgb, #007a9e var(--ktd-text-mix, 100%), #fff)",
     "&:hover": {
       background: "rgba(0,169,214,0.14)",
       borderColor: "rgba(0,169,214,0.4)",

@@ -394,13 +394,13 @@ export default function TopHeaderProfile({ onSignOut }) {
                 <dd title={business.name}>
                   {allBusinesses.length > 1 ? (
                     switchingBusiness ? (
-                      <span style={{ fontSize: 12, color: '#4F46E5', fontWeight: 600 }}>Switching...</span>
+                      <span style={{ fontSize: 12, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontWeight: 600 }}>Switching...</span>
                     ) : (
                       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                           <span
                             onClick={() => setSwitchingBusiness(true)}
-                            style={{ fontWeight: 500, color: '#4F46E5', cursor: 'pointer', textDecoration: 'underline', textDecorationStyle: 'dotted', textUnderlineOffset: '3px' }}
+                            style={{ fontWeight: 500, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', cursor: 'pointer', textDecoration: 'underline', textDecorationStyle: 'dotted', textUnderlineOffset: '3px' }}
                             title="Click to switch business"
                           >
                             {business.name}
@@ -473,13 +473,13 @@ export default function TopHeaderProfile({ onSignOut }) {
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#fff', borderRadius: 16, padding: 24, width: '90%',
+              background: 'var(--ktd-panel, #fff)', borderRadius: 16, padding: 24, width: '90%',
               maxWidth: 400, boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
               fontFamily: "'Outfit', sans-serif",
             }}
           >
-            <div style={{ fontSize: 18, fontWeight: 700, color: '#111827', marginBottom: 4 }}>Switch Business</div>
-            <div style={{ fontSize: 13, color: '#6B7280', marginBottom: 16 }}>Select which business you want to manage</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--ktd-ink, #111827)', marginBottom: 4 }}>Switch Business</div>
+            <div style={{ fontSize: 13, color: 'var(--ktd-ink-soft, #6B7280)', marginBottom: 16 }}>Select which business you want to manage</div>
 
             <input
               type="text"
@@ -488,9 +488,9 @@ export default function TopHeaderProfile({ onSignOut }) {
               placeholder="Search businesses..."
               autoFocus
               style={{
-                padding: '10px 14px', borderRadius: 8, border: '1.5px solid #E5E7EB',
+                padding: '10px 14px', borderRadius: 8, border: '1.5px solid var(--ktd-line, #E5E7EB)',
                 fontSize: 14, fontFamily: "'Outfit', sans-serif", fontWeight: 500,
-                backgroundColor: '#F9FAFB', color: '#111827', width: '100%',
+                backgroundColor: 'var(--ktd-bg, #F9FAFB)', color: 'var(--ktd-ink, #111827)', width: '100%',
                 outline: 'none', marginBottom: 12, boxSizing: 'border-box',
               }}
               onFocus={(e) => { e.target.style.borderColor = '#4F46E5'; e.target.style.backgroundColor = '#fff'; }}
@@ -498,7 +498,7 @@ export default function TopHeaderProfile({ onSignOut }) {
             />
 
             <div style={{
-              maxHeight: 240, overflowY: 'auto', border: '1px solid #E5E7EB',
+              maxHeight: 240, overflowY: 'auto', border: '1px solid var(--ktd-line, #E5E7EB)',
               borderRadius: 8, marginBottom: 16,
             }}>
               {allBusinesses
@@ -514,21 +514,21 @@ export default function TopHeaderProfile({ onSignOut }) {
                       style={{
                         padding: '10px 14px', fontSize: 14, fontWeight: isPending ? 700 : 500,
                         cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                        backgroundColor: isPending ? '#EEF2FF' : 'transparent',
-                        color: isPending ? '#4F46E5' : '#111827',
-                        borderBottom: '1px solid #F3F4F6',
+                        backgroundColor: isPending ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'transparent',
+                        color: isPending ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink, #111827)',
+                        borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
                         transition: 'background-color 0.1s',
                       }}
                     >
                       <span>{biz.name}{biz.isPayer ? ' (Primary)' : ''}</span>
-                      {isActive && !isPending && <span style={{ fontSize: 11, color: '#6B7280', fontWeight: 600 }}>Current</span>}
-                      {isPending && <span style={{ fontSize: 11, color: '#4F46E5', fontWeight: 700 }}>✓</span>}
+                      {isActive && !isPending && <span style={{ fontSize: 11, color: 'var(--ktd-ink-soft, #6B7280)', fontWeight: 600 }}>Current</span>}
+                      {isPending && <span style={{ fontSize: 11, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontWeight: 700 }}>✓</span>}
                     </div>
                   );
                 })
               }
               {allBusinesses.filter(biz => !bizSearch || (biz.name || '').toLowerCase().includes(bizSearch.toLowerCase())).length === 0 && (
-                <div style={{ padding: '14px', fontSize: 13, color: '#9CA3AF', textAlign: 'center' }}>No businesses match your search</div>
+                <div style={{ padding: '14px', fontSize: 13, color: 'var(--ktd-ink-mute, #9CA3AF)', textAlign: 'center' }}>No businesses match your search</div>
               )}
             </div>
 
@@ -537,9 +537,9 @@ export default function TopHeaderProfile({ onSignOut }) {
                 type="button"
                 onClick={() => { setSwitchingBusiness(false); setPendingBusinessId(null); setBizSearch(""); }}
                 style={{
-                  padding: '8px 18px', borderRadius: 8, border: '1px solid #E5E7EB',
+                  padding: '8px 18px', borderRadius: 8, border: '1px solid var(--ktd-line, #E5E7EB)',
                   fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                  backgroundColor: '#fff', color: '#374151', fontFamily: "'Outfit', sans-serif",
+                  backgroundColor: 'var(--ktd-panel, #fff)', color: 'var(--ktd-ink, #374151)', fontFamily: "'Outfit', sans-serif",
                 }}
               >
                 Cancel

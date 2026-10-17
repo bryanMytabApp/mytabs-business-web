@@ -1,5 +1,5 @@
 .view {
-  background: url("../../assets/Rectangle.png") repeat center center fixed;
+  background: var(--ktd-bg, url("../../assets/Rectangle.png") repeat center center fixed);
   background-size: cover;
   width: 100%;
   height: 100%;
@@ -27,7 +27,7 @@ h1 {
   padding: 20px;
   width: 97%;
   flex: 1;
-  background: rgba(253, 253, 253, 0.3);
+  background: var(--ktd-glass, rgba(253, 253, 253, 0.3));
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -49,7 +49,7 @@ h1 {
   width: 170px;
   height: 170px;
   border-radius: 17px;
-  background-color: white;
+  background-color: var(--ktd-panel, white);
   /* margin-right: 10px; */
 }
 .baseButton {
@@ -91,17 +91,17 @@ h1 {
   border: none;
   width: 100%;
   height: 100%;
-  background: #FCFCFC;
+  background: var(--ktd-panel, #FCFCFC);
   font-size: 14px;
   font-family: Outfit;
   padding: 0;
 }
 .inputContainer span {
-  color: #8F8F8F;
+  color: var(--ktd-ink-mute, #8F8F8F);
 }
 .inputContainer {
   display: flex;
-  background: #FCFCFC;
+  background: var(--ktd-panel, #FCFCFC);
   padding: 10px 14px;
   border-radius: 8px;
   box-shadow: 0px 2px 4px 0px #32324702;
@@ -126,7 +126,7 @@ textarea:focus {
 }
 
 .secundary-color {
-  color: #A1A1AA;
+  color: var(--ktd-ink-mute, #A1A1AA);
 }
 
 .primary-background {
@@ -134,7 +134,7 @@ textarea:focus {
 }
 
 .white-background {
-  background: white;
+  background: var(--ktd-panel, white);
 }
 
 .white-color {
@@ -147,10 +147,10 @@ textarea:focus {
   font-weight: 400;
   line-height: 18px;
   font-size: 16px;
-  /* color: #514F4F; */
+  /* color: var(--ktd-ink-soft, #514F4F); */
 }
 .buttonsContainer {
-  background-color: white;
+  background-color: var(--ktd-panel, white);
   padding: 6px 8px;
   border-radius: 100px;
   box-sizing: border-box;
@@ -178,7 +178,7 @@ textarea:focus {
   display: flex;
 }
 .buttonAbsolute:hover {
-  background-color: white;
+  background-color: var(--ktd-panel, white);
   color: #00AAD6;
   border: 2px solid #00AAD6;
 }
@@ -194,7 +194,7 @@ textarea:focus {
   height: 40px;
   padding: 10px 15px  ;
   display: flex;
-  background-color: white;
+  background-color: var(--ktd-panel, white);
   color: #00AAD6;
   border: 2px solid #00AAD6;
 }
@@ -215,7 +215,7 @@ textarea:focus {
 }
 .subcategory-container {
   box-sizing: border-box;
-  background: #F4F4F4;
+  background: var(--ktd-bg, #F4F4F4);
   border: 1px solid #514F4F;
   width: Fill (85px)px;
   height: Hug (40px)px;
@@ -238,7 +238,7 @@ textarea:focus {
 .sub-media-container {
   width: 90%;
   height: 42%;
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 30px;
   display: flex;
   justify-content: center;

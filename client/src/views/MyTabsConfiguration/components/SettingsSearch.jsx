@@ -11,12 +11,12 @@ const styles = {
     '& .MuiOutlinedInput-root': {
       fontSize: '13px',
       borderRadius: '8px',
-      backgroundColor: '#FFFFFF',
+      backgroundColor: 'var(--ktd-panel, #FFFFFF)',
       '& fieldset': {
-        borderColor: '#E5E7EB',
+        borderColor: 'var(--ktd-line, #E5E7EB)',
       },
       '&:hover fieldset': {
-        borderColor: '#D1D5DB',
+        borderColor: 'var(--ktd-line, #D1D5DB)',
       },
       '&.Mui-focused fieldset': {
         borderColor: '#4F46E5',
@@ -27,13 +27,13 @@ const styles = {
     },
   },
   searchIcon: {
-    color: '#9CA3AF',
+    color: 'var(--ktd-ink-mute, #9CA3AF)',
     fontSize: '18px',
   },
   noResults: {
     padding: '12px 16px',
     fontSize: '13px',
-    color: '#9CA3AF',
+    color: 'var(--ktd-ink-mute, #9CA3AF)',
     textAlign: 'center',
   },
 };

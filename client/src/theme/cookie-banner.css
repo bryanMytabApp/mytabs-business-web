@@ -1,0 +1,136 @@
+/*
+ * Cookie consent bar (CookieBanner.jsx), copied from mytabs.app. Self-contained
+ * so it renders the same on every page and follows the light/dark theme.
+ */
+.cookie-banner {
+  --cb-bg: #ffffff;
+  --cb-ink: #1a1a2e;
+  --cb-soft: #5b6478;
+  --cb-line: rgba(26, 26, 46, 0.14);
+  --cb-link: #00838f;
+
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--cb-line);
+  background: var(--cb-bg);
+  color: var(--cb-ink);
+  box-shadow: 0 24px 60px -24px rgba(10, 14, 39, 0.45);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  animation: cookie-banner-in 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cookie-banner[data-theme="dark"] {
+  --cb-bg: #141a3a;
+  --cb-ink: #f4f5f8;
+  --cb-soft: rgba(244, 245, 248, 0.72);
+  --cb-line: rgba(244, 245, 248, 0.16);
+  --cb-link: #00bcd4;
+}
+
+@keyframes cookie-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.cookie-banner__inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cookie-banner__text {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--cb-soft);
+}
+
+.cookie-banner__text strong {
+  color: var(--cb-ink);
+}
+
+.cookie-banner__text a {
+  color: var(--cb-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-banner__btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cookie-banner__btn:active {
+  transform: scale(0.97);
+}
+
+.cookie-banner__btn:focus-visible {
+  outline: 3px solid #00bcd4;
+  outline-offset: 2px;
+}
+
+.cookie-banner__btn--primary {
+  background: #00bcd4;
+  color: #0a0e27;
+}
+
+.cookie-banner__btn--primary:hover {
+  background: #26c6da;
+}
+
+.cookie-banner__btn--ghost {
+  background: transparent;
+  color: var(--cb-ink);
+  border-color: var(--cb-line);
+}
+
+.cookie-banner__btn--ghost:hover {
+  border-color: var(--cb-ink);
+}
+
+@media (max-width: 640px) {
+  .cookie-banner {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 14px;
+  }
+  .cookie-banner__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .cookie-banner__actions .cookie-banner__btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner {
+    animation: none;
+  }
+}

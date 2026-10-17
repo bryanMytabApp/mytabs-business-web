@@ -34,10 +34,10 @@ class ErrorBoundary extends React.Component {
     if (!hasValidSession()) {
       return (
         <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "60vh", textAlign: "center", p: 4 }}>
-          <Typography variant="h5" sx={{ fontWeight: 700, color: "#1D1B20", mb: 1 }}>
+          <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 1 }}>
             Your session expired
           </Typography>
-          <Typography sx={{ color: "#71727A", mb: 3, maxWidth: 420, lineHeight: 1.6 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", mb: 3, maxWidth: 420, lineHeight: 1.6 }}>
             Sign in again to pick up where you left off.
           </Typography>
           <Button
@@ -59,10 +59,10 @@ class ErrorBoundary extends React.Component {
     return (
       <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "60vh", textAlign: "center", p: 4 }}>
         <ErrorOutlineIcon sx={{ fontSize: 56, color: ACCENT, mb: 2 }} />
-        <Typography variant="h5" sx={{ fontWeight: 700, color: "#1D1B20", mb: 1 }}>
+        <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 1 }}>
           {isChunkError ? "This page failed to load" : "Something went wrong on this page"}
         </Typography>
-        <Typography sx={{ color: "#71727A", mb: 3, maxWidth: 480, lineHeight: 1.6 }}>
+        <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", mb: 3, maxWidth: 480, lineHeight: 1.6 }}>
           {isChunkError
             ? "A newer version of the app is available. Reload to get it."
             : message}

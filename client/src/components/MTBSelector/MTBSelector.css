@@ -9,29 +9,29 @@
 .mtb-selector-value {
   display: flex;
   padding: 8px 12px;
-  border: 1px solid #ccc;
-  background-color: #fff;
+  border: 1px solid var(--ktd-line, #ccc);
+  background-color: var(--ktd-panel, #fff);
   border-radius: 8px;
   justify-content: space-between;
   height: 34px;
   align-items: center;
   font-family: Outfit;
   font-size: 13px;
-  color: #777777;
+  color: var(--ktd-ink-soft, #777777);
   box-shadow: 0px 0px 7px 0px rgba(0,0,0,0.15) inset;
 }
 .mtb-selector-value-disabled {
   display: flex;
   padding: 8px 12px;
-  border: 1px solid #ccc;
-  background-color: #fff;
+  border: 1px solid var(--ktd-line, #ccc);
+  background-color: var(--ktd-panel, #fff);
   border-radius: 8px;
   justify-content: space-between;
   height: 34px;
   align-items: center;
   font-family: Outfit;
   font-size: 13px;
-  color: #777777;
+  color: var(--ktd-ink-soft, #777777);
   box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.15) inset;
   opacity: 0.6;
   cursor: not-allowed;
@@ -39,8 +39,8 @@
 .mtb-selector-options {
   position: absolute;
   width: 100%;
-  border: 1px solid #ccc;
-  background-color: #fff;
+  border: 1px solid var(--ktd-line, #ccc);
+  background-color: var(--ktd-panel, #fff);
   z-index: 10;
   overflow: auto;
   max-height: 150px;

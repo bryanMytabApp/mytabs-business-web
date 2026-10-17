@@ -1,0 +1,176 @@
+/*
+ * Site-wide light / dark theme for keeptabs.app (same deep navy palette as
+ * mytabs.app). useTheme.js sets <html data-theme="light|dark">.
+ *
+ * Two sets of custom properties:
+ *
+ *   --kt-*   Theme tokens with a value in both modes. Use these in new code
+ *            (theme toggle, cookie banner, anything written theme-first).
+ *
+ *   --ktd-*  Dark-only tokens. They are defined ONLY in dark mode, so existing
+ *            styles written as `var(--ktd-panel, #fff)` keep their exact
+ *            original color in light mode (the fallback) and switch to the navy
+ *            palette in dark mode. Hard-coded light colors across the app's CSS,
+ *            embedded <style> strings and inline style/sx objects were rewritten
+ *            this way by role:
+ *              --ktd-bg        off-white page/section backgrounds and pale gradients
+ *              --ktd-panel     white cards, inputs, menus, modals
+ *              --ktd-raised    light-gray fills (chips, tracks, disabled buttons)
+ *              --ktd-ink       near-black text and icons
+ *              --ktd-ink-soft  gray secondary text
+ *              --ktd-ink-mute  light-gray hints and placeholders
+ *              --ktd-line      light-gray borders and dividers
+ *              --ktd-glass     translucent white "frosted glass" panels
+ *            Pale tints (status chips, info boxes) and dark colored text keep
+ *            their hue through color-mix() with --ktd-tint / --ktd-text-mix,
+ *            which are 100% (the original color) unless dark mode is on.
+ *
+ * Dark tokens are screen-only so printing (compliance reports, receipts)
+ * always uses the light colors.
+ */
+
+:root {
+  --kt-bg: #f5f7fa;
+  --kt-bg-deep: #eef1f6;
+  --kt-panel: #ffffff;
+  --kt-ink: #1a1a2e;
+  --kt-ink-soft: #5b6478;
+  --kt-line: rgba(26, 26, 46, 0.14);
+  --kt-cyan: #00bcd4;
+  --kt-on-cyan: #0a0e27;
+  --kt-teal: #00838f;
+  --kt-pink: #ff6b9d;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --kt-bg: #0a0e27;
+    --kt-bg-deep: #070a1d;
+    --kt-panel: #141a3a;
+    --kt-ink: #f4f5f8;
+    --kt-ink-soft: rgba(244, 245, 248, 0.72);
+    --kt-line: rgba(244, 245, 248, 0.12);
+    --kt-teal: #00bcd4;
+
+    --ktd-bg: #0a0e27;
+    --ktd-bg-deep: #070a1d;
+    --ktd-panel: #141a3a;
+    --ktd-raised: #222a55;
+    --ktd-ink: #f4f5f8;
+    --ktd-ink-soft: rgba(244, 245, 248, 0.72);
+    --ktd-ink-mute: rgba(244, 245, 248, 0.5);
+    --ktd-line: rgba(244, 245, 248, 0.12);
+    --ktd-glass: rgba(20, 26, 58, 0.72);
+    /* Full-bleed brand hero (plan picker) and its gradient headline text. */
+    --ktd-hero-bg: radial-gradient(ellipse 70% 60% at 85% 10%, rgba(0, 188, 212, 0.22), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 10% 90%, rgba(255, 107, 157, 0.14), transparent 70%), #0a0e27;
+    --ktd-hero-text: linear-gradient(90deg, #00bcd4, #f97316, #00bcd4);
+    --ktd-tint: 16%;
+    --ktd-tint-line: 40%;
+    --ktd-text-mix: 45%;
+  }
+
+  /* ---- Page shell ------------------------------------------------------ */
+  :root[data-theme="dark"],
+  :root[data-theme="dark"] body {
+    background: var(--kt-bg);
+    color: var(--kt-ink);
+  }
+
+  :root[data-theme="dark"] .App {
+    background: var(--kt-bg);
+    color: var(--kt-ink);
+  }
+
+  :root[data-theme="dark"] ::placeholder {
+    color: var(--ktd-ink-mute);
+  }
+
+  :root[data-theme="dark"] a:not([class]) {
+    color: var(--kt-cyan);
+  }
+
+  /* Native controls: navy instead of the browser's dark-mode gray. Zero
+     specificity (:where) so any component or inline style still wins. */
+  :where(:root[data-theme="dark"]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select) {
+    background-color: var(--kt-panel);
+    color: var(--kt-ink);
+    border-color: var(--kt-line);
+  }
+
+  /* ---- Charts (recharts) ----------------------------------------------- */
+  :root[data-theme="dark"] .recharts-cartesian-axis-tick-value,
+  :root[data-theme="dark"] .recharts-polar-angle-axis-tick-value,
+  :root[data-theme="dark"] .recharts-legend-item-text,
+  :root[data-theme="dark"] .recharts-label {
+    fill: var(--kt-ink-soft);
+  }
+  :root[data-theme="dark"] .recharts-legend-item-text {
+    color: var(--kt-ink-soft) !important;
+  }
+  :root[data-theme="dark"] .recharts-cartesian-grid line,
+  :root[data-theme="dark"] .recharts-polar-grid line,
+  :root[data-theme="dark"] .recharts-polar-grid polygon,
+  :root[data-theme="dark"] .recharts-cartesian-axis-line,
+  :root[data-theme="dark"] .recharts-cartesian-axis-tick-line {
+    stroke: var(--kt-line);
+  }
+  :root[data-theme="dark"] .recharts-default-tooltip {
+    background: var(--kt-panel) !important;
+    border-color: var(--kt-line) !important;
+    color: var(--kt-ink);
+  }
+  :root[data-theme="dark"] .recharts-tooltip-cursor {
+    fill: rgba(244, 245, 248, 0.06);
+  }
+  :root[data-theme="dark"] .recharts-pie-sector path,
+  :root[data-theme="dark"] .recharts-pie .recharts-sector {
+    stroke: var(--kt-panel);
+  }
+
+  /* ---- react-date-range ------------------------------------------------ */
+  :root[data-theme="dark"] .rdrCalendarWrapper,
+  :root[data-theme="dark"] .rdrDateDisplayWrapper,
+  :root[data-theme="dark"] .rdrDefinedRangesWrapper,
+  :root[data-theme="dark"] .rdrStaticRange,
+  :root[data-theme="dark"] .rdrDateDisplayItem,
+  :root[data-theme="dark"] .rdrMonthAndYearPickers select {
+    background: var(--kt-panel);
+    color: var(--kt-ink);
+    border-color: var(--kt-line);
+  }
+  :root[data-theme="dark"] .rdrDayNumber span,
+  :root[data-theme="dark"] .rdrStaticRangeLabel,
+  :root[data-theme="dark"] .rdrDateDisplayItem input {
+    color: var(--kt-ink);
+  }
+  :root[data-theme="dark"] .rdrDayPassive .rdrDayNumber span {
+    color: var(--ktd-ink-mute);
+  }
+  :root[data-theme="dark"] .rdrStaticRange:hover .rdrStaticRangeLabel,
+  :root[data-theme="dark"] .rdrNextPrevButton {
+    background: var(--ktd-raised);
+  }
+
+  /* ---- Google Places autocomplete ------------------------------------- */
+  :root[data-theme="dark"] .pac-container {
+    background: var(--kt-panel);
+    border-color: var(--kt-line);
+  }
+  :root[data-theme="dark"] .pac-item,
+  :root[data-theme="dark"] .pac-item-query {
+    color: var(--kt-ink);
+    border-color: var(--kt-line);
+  }
+  :root[data-theme="dark"] .pac-item:hover {
+    background: var(--ktd-raised);
+  }
+
+  /* ---- QR codes stay dark-on-white so they always scan ----------------- */
+  :root[data-theme="dark"] svg[data-qr],
+  :root[data-theme="dark"] canvas[data-qr] {
+    background: #ffffff;
+  }
+}

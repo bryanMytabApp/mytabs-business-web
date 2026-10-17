@@ -382,10 +382,10 @@ const AiAgentDashboard = () => {
       {/* Header */}
       <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" }, mb: 4, gap: 1 }}>
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 800, color: "#1D1B20", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", fontSize: { xs: "1.5rem", md: "2rem" } }}>
             AI Event Discovery Dashboard
           </Typography>
-          <Typography sx={{ color: "#71727A", fontSize: 14, mt: 0.5 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mt: 0.5 }}>
             Monitor your agents, review drafts, and track discovery activity.
           </Typography>
         </Box>
@@ -413,18 +413,18 @@ const AiAgentDashboard = () => {
           <Chip
             size="small"
             label={`Sourcing Agents: ${subUsage.sourcingAgents ?? 0}/${subLimits.sourcingAgents === Infinity ? "∞" : (subLimits.sourcingAgents ?? "—")}`}
-            sx={{ fontWeight: 600, fontSize: 12, background: "#F5F5F5", color: "#1D1B20" }}
+            sx={{ fontWeight: 600, fontSize: 12, background: "var(--ktd-bg, #F5F5F5)", color: "var(--ktd-ink, #1D1B20)" }}
           />
           <Chip
             size="small"
             label={`Creation Agents: ${subUsage.creationAgents ?? 0}/${subLimits.creationAgents === Infinity ? "∞" : (subLimits.creationAgents ?? "—")}`}
-            sx={{ fontWeight: 600, fontSize: 12, background: "#F5F5F5", color: "#1D1B20" }}
+            sx={{ fontWeight: 600, fontSize: 12, background: "var(--ktd-bg, #F5F5F5)", color: "var(--ktd-ink, #1D1B20)" }}
           />
           {subLimits.tokenPool != null && (
             <Chip
               size="small"
               label={`Token Pool: ${formatTokenPool(tokenPoolUsed)}/${formatTokenPool(subLimits.tokenPool)}`}
-              sx={{ fontWeight: 600, fontSize: 12, background: "#F5F5F5", color: "#1D1B20" }}
+              sx={{ fontWeight: 600, fontSize: 12, background: "var(--ktd-bg, #F5F5F5)", color: "var(--ktd-ink, #1D1B20)" }}
             />
           )}
         </Box>
@@ -438,15 +438,15 @@ const AiAgentDashboard = () => {
           const Icon = metric.icon;
           return (
             <Grid item xs={6} md={3} key={metric.label}>
-              <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", height: "100%", transition: "box-shadow 0.2s", "&:hover": { boxShadow: "0 4px 20px rgba(0,0,0,0.06)" } }}>
+              <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", height: "100%", transition: "box-shadow 0.2s", "&:hover": { boxShadow: "0 4px 20px rgba(0,0,0,0.06)" } }}>
                 <CardContent sx={{ p: 2.5 }}>
                   <Box sx={{ width: 40, height: 40, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", background: `${metric.color}14`, mb: 1.5 }}>
                     <Icon sx={{ color: metric.color, fontSize: 22 }} />
                   </Box>
-                  <Typography sx={{ fontSize: 28, fontWeight: 800, color: "#1D1B20", lineHeight: 1.2 }}>
+                  <Typography sx={{ fontSize: 28, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", lineHeight: 1.2 }}>
                     {dashLoading ? "—" : metric.value}
                   </Typography>
-                  <Typography sx={{ fontSize: 12, color: "#71727A", fontWeight: 600, mt: 0.5 }}>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, mt: 0.5 }}>
                     {metric.label}
                   </Typography>
                 </CardContent>
@@ -457,12 +457,12 @@ const AiAgentDashboard = () => {
       </Grid>
 
       {/* Agents Section */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <SmartToyOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-              <Typography sx={{ fontWeight: 700, color: "#1D1B20", fontSize: 16 }}>
+              <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", fontSize: 16 }}>
                 Agents
               </Typography>
             </Box>
@@ -479,10 +479,10 @@ const AiAgentDashboard = () => {
           {dashLoading ? (
             <Box sx={{ textAlign: "center", py: 4 }}><CircularProgress size={28} sx={{ color: ACCENT }} /></Box>
           ) : agents.length === 0 ? (
-            <Box sx={{ textAlign: "center", py: 5, border: "1.5px dashed #E0E0E0", borderRadius: 2, background: "#FAFAFA" }}>
-              <SmartToyOutlinedIcon sx={{ fontSize: 40, color: "#BDBDBD", mb: 1 }} />
-              <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 14 }}>No agents created yet</Typography>
-              <Typography sx={{ color: "#9E9E9E", fontSize: 13, mt: 0.5 }}>Create your first sourcing agent to start discovering events automatically.</Typography>
+            <Box sx={{ textAlign: "center", py: 5, border: "1.5px dashed var(--ktd-line, #E0E0E0)", borderRadius: 2, background: "var(--ktd-bg, #FAFAFA)" }}>
+              <SmartToyOutlinedIcon sx={{ fontSize: 40, color: "var(--ktd-ink-mute, #BDBDBD)", mb: 1 }} />
+              <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 14 }}>No agents created yet</Typography>
+              <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 13, mt: 0.5 }}>Create your first sourcing agent to start discovering events automatically.</Typography>
             </Box>
           ) : (
             <Grid container spacing={2}>
@@ -499,17 +499,17 @@ const AiAgentDashboard = () => {
                   }}>
                     <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <Box>
-                        <Typography sx={{ fontWeight: 700, fontSize: 14, color: "#1D1B20" }}>{agent.agentName}</Typography>
-                        <Typography sx={{ fontSize: 12, color: "#71727A" }}>{agent.agentType === "Sourcing_Agent" ? "Sourcing" : "Event Creation"}</Typography>
+                        <Typography sx={{ fontWeight: 700, fontSize: 14, color: "var(--ktd-ink, #1D1B20)" }}>{agent.agentName}</Typography>
+                        <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>{agent.agentType === "Sourcing_Agent" ? "Sourcing" : "Event Creation"}</Typography>
                       </Box>
                       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }} onClick={(e) => e.stopPropagation()}>
-                        <Chip size="small" label={agent.healthStatus} sx={{ fontSize: 11, fontWeight: 600, background: agent.healthStatus === "Active" ? "#E8F5E9" : agent.healthStatus === "Error" ? "#FFEBEE" : "#F5F5F5", color: agent.healthStatus === "Active" ? "#2E7D32" : agent.healthStatus === "Error" ? "#C62828" : "#757575" }} />
+                        <Chip size="small" label={agent.healthStatus} sx={{ fontSize: 11, fontWeight: 600, background: agent.healthStatus === "Active" ? "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : agent.healthStatus === "Error" ? "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #F5F5F5)", color: agent.healthStatus === "Active" ? "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" : agent.healthStatus === "Error" ? "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)" : "var(--ktd-ink-soft, #757575)" }} />
                         {agent.agentType === "Sourcing_Agent" && (
                           <IconButton
                             size="small"
                             onClick={() => handleVerifySources(agent.agentId)}
                             disabled={verifyingAgentIds.has(agent.agentId)}
-                            sx={{ color: "#00BCD4", "&:hover": { color: "#00838F" } }}
+                            sx={{ color: "#00BCD4", "&:hover": { color: "color-mix(in srgb, #00838F var(--ktd-text-mix, 100%), #fff)" } }}
                             title="Verify all sources"
                           >
                             {verifyingAgentIds.has(agent.agentId) ? <CircularProgress size={16} sx={{ color: "#00BCD4" }} /> : <FactCheckOutlinedIcon fontSize="small" />}
@@ -519,15 +519,15 @@ const AiAgentDashboard = () => {
                           size="small"
                           onClick={() => handleTriggerCrawl(agent.agentId)}
                           disabled={crawlingAgentIds.has(agent.agentId)}
-                          sx={{ color: "#7C4DFF", "&:hover": { color: "#5E35B1" } }}
+                          sx={{ color: "color-mix(in srgb, #7C4DFF var(--ktd-text-mix, 100%), #fff)", "&:hover": { color: "color-mix(in srgb, #5E35B1 var(--ktd-text-mix, 100%), #fff)" } }}
                           title="Run crawl now"
                         >
-                          {crawlingAgentIds.has(agent.agentId) ? <CircularProgress size={16} sx={{ color: "#7C4DFF" }} /> : <RocketLaunchOutlinedIcon fontSize="small" />}
+                          {crawlingAgentIds.has(agent.agentId) ? <CircularProgress size={16} sx={{ color: "color-mix(in srgb, #7C4DFF var(--ktd-text-mix, 100%), #fff)" }} /> : <RocketLaunchOutlinedIcon fontSize="small" />}
                         </IconButton>
                         <IconButton size="small" onClick={() => handleToggleAgent(agent.agentId, agent.healthStatus)} sx={{ color: agent.healthStatus === "Active" ? "#F09925" : "#4CAF50" }} title={agent.healthStatus === "Active" ? "Pause agent" : "Activate agent"}>
                           {agent.healthStatus === "Active" ? <PauseIcon fontSize="small" /> : <PlayArrowIcon fontSize="small" />}
                         </IconButton>
-                        <IconButton size="small" onClick={() => confirmDelete(agent.agentId)} sx={{ ml: 1, color: "#BDBDBD", "&:hover": { color: "#E53935" } }}>
+                        <IconButton size="small" onClick={() => confirmDelete(agent.agentId)} sx={{ ml: 1, color: "var(--ktd-ink-mute, #BDBDBD)", "&:hover": { color: "color-mix(in srgb, #E53935 var(--ktd-text-mix, 100%), #fff)" } }}>
                           <DeleteOutlineIcon fontSize="small" />
                         </IconButton>
                       </Box>
@@ -535,15 +535,15 @@ const AiAgentDashboard = () => {
                     <Box sx={{ display: "flex", gap: 2, mt: 1.5 }}>
                       {agent.agentType === "Sourcing_Agent" ? (
                         <>
-                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.sourcesMonitored || 0}</Typography><Typography sx={{ fontSize: 10, color: "#9E9E9E" }}>Found</Typography></Box>
-                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.sourcesVerified || 0}</Typography><Typography sx={{ fontSize: 10, color: "#9E9E9E" }}>Verified</Typography></Box>
-                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.sourcesPending || 0}</Typography><Typography sx={{ fontSize: 10, color: "#9E9E9E" }}>Pending</Typography></Box>
+                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.sourcesMonitored || 0}</Typography><Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9E9E9E)" }}>Found</Typography></Box>
+                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.sourcesVerified || 0}</Typography><Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9E9E9E)" }}>Verified</Typography></Box>
+                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.sourcesPending || 0}</Typography><Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9E9E9E)" }}>Pending</Typography></Box>
                         </>
                       ) : (
                         <>
-                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.draftsPendingReview || 0}</Typography><Typography sx={{ fontSize: 10, color: "#9E9E9E" }}>Drafts</Typography></Box>
-                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.publishedEventsCount || 0}</Typography><Typography sx={{ fontSize: 10, color: "#9E9E9E" }}>Published</Typography></Box>
-                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.eventsDiscoveredToday || 0}</Typography><Typography sx={{ fontSize: 10, color: "#9E9E9E" }}>Today</Typography></Box>
+                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.draftsPendingReview || 0}</Typography><Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9E9E9E)" }}>Drafts</Typography></Box>
+                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.publishedEventsCount || 0}</Typography><Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9E9E9E)" }}>Published</Typography></Box>
+                          <Box><Typography sx={{ fontSize: 16, fontWeight: 700 }}>{agent.eventsDiscoveredToday || 0}</Typography><Typography sx={{ fontSize: 10, color: "var(--ktd-ink-mute, #9E9E9E)" }}>Today</Typography></Box>
                         </>
                       )}
                     </Box>
@@ -556,27 +556,27 @@ const AiAgentDashboard = () => {
       </Card>
 
       {/* Recent Activity Section */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
             <HistoryOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-            <Typography sx={{ fontWeight: 700, color: "#1D1B20", fontSize: 16 }}>Recent Activity</Typography>
+            <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", fontSize: 16 }}>Recent Activity</Typography>
           </Box>
           {agents.length === 0 || !agents.some((a) => a.lastCrawlTimestamp) ? (
-            <Box sx={{ textAlign: "center", py: 5, border: "1.5px dashed #E0E0E0", borderRadius: 2, background: "#FAFAFA" }}>
-              <HistoryOutlinedIcon sx={{ fontSize: 40, color: "#BDBDBD", mb: 1 }} />
-              <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 14 }}>No crawl activity yet</Typography>
-              <Typography sx={{ color: "#9E9E9E", fontSize: 13, mt: 0.5 }}>Activity from your agents will appear here once they start running.</Typography>
+            <Box sx={{ textAlign: "center", py: 5, border: "1.5px dashed var(--ktd-line, #E0E0E0)", borderRadius: 2, background: "var(--ktd-bg, #FAFAFA)" }}>
+              <HistoryOutlinedIcon sx={{ fontSize: 40, color: "var(--ktd-ink-mute, #BDBDBD)", mb: 1 }} />
+              <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 14 }}>No crawl activity yet</Typography>
+              <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 13, mt: 0.5 }}>Activity from your agents will appear here once they start running.</Typography>
             </Box>
           ) : (
             <Box>
               {agents.filter((a) => a.lastCrawlTimestamp).map((a) => (
-                <Box key={a.agentId} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", py: 1.5, borderBottom: "1px solid #F5F5F5" }}>
+                <Box key={a.agentId} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", py: 1.5, borderBottom: "1px solid var(--ktd-line, #F5F5F5)" }}>
                   <Box>
-                    <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#1D1B20" }}>{a.agentName}</Typography>
-                    <Typography sx={{ fontSize: 11, color: "#9E9E9E" }}>Last crawl: {new Date(a.lastCrawlTimestamp).toLocaleString()}</Typography>
+                    <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #1D1B20)" }}>{a.agentName}</Typography>
+                    <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)" }}>Last crawl: {new Date(a.lastCrawlTimestamp).toLocaleString()}</Typography>
                   </Box>
-                  <Chip size="small" label={`${a.eventsDiscoveredToday} events`} sx={{ fontSize: 11, background: "#E8F5E9", color: "#2E7D32" }} />
+                  <Chip size="small" label={`${a.eventsDiscoveredToday} events`} sx={{ fontSize: 11, background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" }} />
                 </Box>
               ))}
             </Box>
@@ -585,36 +585,36 @@ const AiAgentDashboard = () => {
       </Card>
 
       {/* Tier Info / Usage */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8" }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)" }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" }, flexDirection: { xs: "column", sm: "row" }, mb: 2.5, gap: 1 }}>
-            <Typography sx={{ fontWeight: 700, color: "#1D1B20", fontSize: 16 }}>Plan & Usage</Typography>
+            <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", fontSize: 16 }}>Plan & Usage</Typography>
             <Button variant="outlined" size="small" onClick={() => navigate("/admin/settings/subscription")} sx={{ textTransform: "none", fontWeight: 700, borderColor: ACCENT, color: ACCENT, borderRadius: 2, "&:hover": { borderColor: "#D4820F", background: `${ACCENT}08` } }}>
               Manage Plan
             </Button>
           </Box>
           <Grid container spacing={3}>
             <Grid item xs={12} sm={4}>
-              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#71727A", mb: 0.5 }}>Current Plan</Typography>
+              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", mb: 0.5 }}>Current Plan</Typography>
               <Typography sx={{ fontSize: 18, fontWeight: 800, color: ACCENT }}>{tierName}</Typography>
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#71727A", mb: 0.5 }}>Token Pool Usage</Typography>
-              <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20", mb: 0.75 }}>
+              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", mb: 0.5 }}>Token Pool Usage</Typography>
+              <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 0.75 }}>
                 {formatTokenPool(tokenPoolUsed)} / {formatTokenPool(tokenPoolMax)}
               </Typography>
-              <LinearProgress variant="determinate" value={tokenPoolMax > 0 && tokenPoolMax !== Infinity ? (tokenPoolUsed / tokenPoolMax) * 100 : 0} sx={{ height: 6, borderRadius: 3, background: "#EEEEEE", "& .MuiLinearProgress-bar": { borderRadius: 3, background: ACCENT } }} />
+              <LinearProgress variant="determinate" value={tokenPoolMax > 0 && tokenPoolMax !== Infinity ? (tokenPoolUsed / tokenPoolMax) * 100 : 0} sx={{ height: 6, borderRadius: 3, background: "var(--ktd-bg, #EEEEEE)", "& .MuiLinearProgress-bar": { borderRadius: 3, background: ACCENT } }} />
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#71727A", mb: 0.5 }}>Agent Limits</Typography>
+              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", mb: 0.5 }}>Agent Limits</Typography>
               <Box sx={{ display: "flex", gap: 2 }}>
                 <Box>
-                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20" }}>{subLimits.sourcingAgents === Infinity ? "∞" : (subLimits.sourcingAgents ?? "—")}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Sourcing</Typography>
+                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>{subLimits.sourcingAgents === Infinity ? "∞" : (subLimits.sourcingAgents ?? "—")}</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Sourcing</Typography>
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20" }}>{subLimits.creationAgents === Infinity ? "∞" : (subLimits.creationAgents ?? "—")}</Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A" }}>Creation</Typography>
+                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>{subLimits.creationAgents === Infinity ? "∞" : (subLimits.creationAgents ?? "—")}</Typography>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>Creation</Typography>
                 </Box>
               </Box>
             </Grid>
@@ -624,14 +624,14 @@ const AiAgentDashboard = () => {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle sx={{ fontWeight: 700, color: "#C62828" }}>Delete Agent</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 700, color: "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)" }}>Delete Agent</DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: 14, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #1D1B20)" }}>
             Are you sure you want to permanently delete this agent? This will remove all its configuration, sources, and history. This action cannot be undone.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setDeleteOpen(false)} sx={{ textTransform: "none", color: "#71727A" }}>Cancel</Button>
+          <Button onClick={() => setDeleteOpen(false)} sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)" }}>Cancel</Button>
           <Button onClick={handleDeleteAgent} disabled={deleting} variant="contained" color="error" sx={{ textTransform: "none", fontWeight: 700 }}>
             {deleting ? <CircularProgress size={20} sx={{ color: "#fff" }} /> : "Delete Permanently"}
           </Button>
@@ -652,15 +652,15 @@ const AiAgentDashboard = () => {
                   flex: 1,
                   p: 2,
                   borderRadius: 2,
-                  border: form.agentType === t.value ? "2px solid #F09925" : "1.5px solid #E0E0E0",
-                  background: form.agentType === t.value ? "#FFF8F0" : "#fff",
+                  border: form.agentType === t.value ? "2px solid #F09925" : "1.5px solid var(--ktd-line, #E0E0E0)",
+                  background: form.agentType === t.value ? "color-mix(in srgb, #FFF8F0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
                   cursor: "pointer",
                   transition: "all 0.15s",
-                  "&:hover": { borderColor: "#F09925", background: "#FFFAF5" },
+                  "&:hover": { borderColor: "#F09925", background: "var(--ktd-bg, #FFFAF5)" },
                 }}
               >
-                <Typography sx={{ fontSize: 13, fontWeight: 700, color: form.agentType === t.value ? "#F09925" : "#1D1B20" }}>{t.label}</Typography>
-                <Typography sx={{ fontSize: 11, color: "#71727A", mt: 0.5 }}>{t.description}</Typography>
+                <Typography sx={{ fontSize: 13, fontWeight: 700, color: form.agentType === t.value ? "#F09925" : "var(--ktd-ink, #1D1B20)" }}>{t.label}</Typography>
+                <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mt: 0.5 }}>{t.description}</Typography>
               </Box>
             ))}
           </Box>
@@ -725,7 +725,7 @@ const AiAgentDashboard = () => {
           </TextField>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setCreateOpen(false)} sx={{ textTransform: "none", color: "#71727A" }}>Cancel</Button>
+          <Button onClick={() => setCreateOpen(false)} sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)" }}>Cancel</Button>
           <Button onClick={handleCreateAgent} disabled={creating || !form.name.trim() || (form.agentType === "Sourcing_Agent" ? (form.cities.length === 0 || form.categories.length === 0) : !form.linkedSourcingAgentId)} variant="contained" sx={{ background: ACCENT, textTransform: "none", fontWeight: 700, "&:hover": { background: "#D4820F" } }}>
             {creating ? <CircularProgress size={20} sx={{ color: "#fff" }} /> : "Create"}
           </Button>

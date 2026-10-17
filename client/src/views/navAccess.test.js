@@ -132,7 +132,7 @@ describe("navAccess — filterNavOptions integration", () => {
       userOrgName: "Red Rooster",
     }).map((o) => o.title);
     expect(visible).toContain("Home");
-    expect(visible).toContain("Experiences");
+    expect(visible).toContain("Engagements");
     expect(visible).not.toContain("AI Agents");
     expect(visible).not.toContain("Configuration");
   });
@@ -144,7 +144,7 @@ describe("navAccess — filterNavOptions integration", () => {
       planLevel: 1,
       userOrgName: "Starter Test",
     }).map((o) => o.title);
-    expect(visible).toContain("Experiences");
+    expect(visible).toContain("Engagements");
     expect(visible).not.toContain("AI Agents");
   });
 });

@@ -103,7 +103,7 @@ const MarketIntelligence = () => {
               <p className={styles.pcDesc} style={{ marginBottom: 24 }}>
                 Market Intelligence is currently in development. We'll notify you when it's available for your account.
               </p>
-              <div style={{ padding: "12px 24px", borderRadius: 12, background: "rgba(0,119,204,0.08)", color: "#0077cc", fontSize: 14, fontWeight: 700, display: "inline-block", marginBottom: 16 }}>
+              <div style={{ padding: "12px 24px", borderRadius: 12, background: "rgba(0,119,204,0.08)", color: "color-mix(in srgb, #0077cc var(--ktd-text-mix, 100%), #fff)", fontSize: 14, fontWeight: 700, display: "inline-block", marginBottom: 16 }}>
                 Stay Tuned
               </div>
               {/* <button className={styles.demoBtn} onClick={() => window.open("mailto:support@mytabs.app?subject=Market Intelligence Interest", "_blank")}>

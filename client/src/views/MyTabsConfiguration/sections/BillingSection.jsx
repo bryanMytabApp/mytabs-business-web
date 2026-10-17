@@ -101,14 +101,14 @@ const tableStyles = {
   headerCell: {
     fontWeight: 600,
     fontSize: '13px',
-    color: '#6B7280',
-    borderBottom: '1px solid #E5E7EB',
+    color: 'var(--ktd-ink-soft, #6B7280)',
+    borderBottom: '1px solid var(--ktd-line, #E5E7EB)',
     padding: '10px 12px',
   },
   bodyCell: {
     fontSize: '14px',
-    color: '#111827',
-    borderBottom: '1px solid #F3F4F6',
+    color: 'var(--ktd-ink, #111827)',
+    borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
     padding: '12px',
   },
 };
@@ -510,11 +510,11 @@ const BillingSection = () => {
   if (isOrgMember) {
     return (
       <Box data-testid="section-billing">
-        <Box sx={{ backgroundColor: '#fff', borderRadius: '16px', padding: '48px 32px', textAlign: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
-          <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#111827', mb: 1 }}>
+        <Box sx={{ backgroundColor: 'var(--ktd-panel, #fff)', borderRadius: '16px', padding: '48px 32px', textAlign: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
+          <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
             Billing Managed by Organization
           </Typography>
-          <Typography sx={{ fontSize: '14px', color: '#6B7280' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Your subscription is managed by your organization owner. Contact them for billing changes.
           </Typography>
         </Box>
@@ -564,9 +564,9 @@ const BillingSection = () => {
           sx={{
             mb: 3,
             borderRadius: '10px',
-            backgroundColor: '#FFFBEB',
-            border: '1px solid #FDE68A',
-            '& .MuiAlert-message': { fontSize: '14px', color: '#92400E' },
+            backgroundColor: 'color-mix(in srgb, #FFFBEB var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
+            border: '1px solid color-mix(in srgb, #FDE68A var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
+            '& .MuiAlert-message': { fontSize: '14px', color: 'color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)' },
           }}
           data-testid="past-due-banner"
         >
@@ -677,9 +677,9 @@ const BillingSection = () => {
                     borderRadius: '8px',
                     padding: '9px 18px',
                     color: '#EF4444',
-                    borderColor: '#FECACA',
+                    borderColor: 'color-mix(in srgb, #FECACA var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
                     '&:hover': {
-                      backgroundColor: '#FEF2F2',
+                      backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                       borderColor: '#EF4444',
                     },
                   }}
@@ -711,7 +711,7 @@ const BillingSection = () => {
             <TableBody>
               {invoices.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={4} sx={{ textAlign: 'center', py: 4, color: '#9CA3AF', fontSize: '14px' }}>
+                  <TableCell colSpan={4} sx={{ textAlign: 'center', py: 4, color: 'var(--ktd-ink-mute, #9CA3AF)', fontSize: '14px' }}>
                     No invoices yet. Invoices will appear here after your first payment.
                   </TableCell>
                 </TableRow>
@@ -724,7 +724,7 @@ const BillingSection = () => {
                       label={invoice.status === 'paid' ? 'Paid' : 'Pending'}
                       size="small"
                       sx={{
-                        backgroundColor: invoice.status === 'paid' ? '#ECFDF5' : '#FEF3C7',
+                        backgroundColor: invoice.status === 'paid' ? 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'color-mix(in srgb, #FEF3C7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                         color: invoice.status === 'paid' ? '#059669' : '#D97706',
                         fontWeight: 500,
                         fontSize: '12px',
@@ -746,10 +746,10 @@ const BillingSection = () => {
                       sx={{
                         textTransform: 'none',
                         fontSize: '13px',
-                        color: invoice.pdfUrl || invoice.hostedUrl ? '#4F46E5' : '#9CA3AF',
+                        color: invoice.pdfUrl || invoice.hostedUrl ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink-mute, #9CA3AF)',
                         fontWeight: 500,
                         padding: '4px 10px',
-                        '&:hover': { backgroundColor: '#EEF2FF' },
+                        '&:hover': { backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' },
                       }}
                       data-testid={`download-invoice-${invoice.id}`}
                     >
@@ -770,7 +770,7 @@ const BillingSection = () => {
       >
         {paymentMethods.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 4 }}>
-            <Typography sx={{ color: '#9CA3AF', fontSize: '14px' }}>
+            <Typography sx={{ color: 'var(--ktd-ink-mute, #9CA3AF)', fontSize: '14px' }}>
               No payment methods on file. Add a payment method to manage your subscription.
             </Typography>
           </Box>
@@ -781,7 +781,7 @@ const BillingSection = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              backgroundColor: '#FAFBFC',
+              backgroundColor: 'var(--ktd-bg, #FAFBFC)',
               borderRadius: '10px',
               padding: '16px',
               marginBottom: '12px',
@@ -791,10 +791,10 @@ const BillingSection = () => {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <Typography sx={{ fontSize: '20px' }}>💳</Typography>
               <Box>
-                <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827' }}>
+                <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
                   {method.brand} •••• {method.last4}
                 </Typography>
-                <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+                <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                   Expires {method.expiry}
                 </Typography>
               </Box>
@@ -805,8 +805,8 @@ const BillingSection = () => {
                   label="Default"
                   size="small"
                   sx={{
-                    backgroundColor: '#EEF2FF',
-                    color: '#4F46E5',
+                    backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
+                    color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)',
                     fontWeight: 500,
                     fontSize: '12px',
                     height: '24px',
@@ -820,10 +820,10 @@ const BillingSection = () => {
                   sx={{
                     textTransform: 'none',
                     fontSize: '13px',
-                    color: '#4F46E5',
+                    color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)',
                     fontWeight: 500,
                     padding: '4px 10px',
-                    '&:hover': { backgroundColor: '#EEF2FF' },
+                    '&:hover': { backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' },
                   }}
                   data-testid={`set-default-${method.id}`}
                 >
@@ -839,7 +839,7 @@ const BillingSection = () => {
                   color: '#EF4444',
                   fontWeight: 500,
                   padding: '4px 10px',
-                  '&:hover': { backgroundColor: '#FEF2F2' },
+                  '&:hover': { backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' },
                 }}
                 data-testid={`remove-method-${method.id}`}
               >
@@ -849,7 +849,7 @@ const BillingSection = () => {
           </Box>
         ))}
 
-        <Box sx={{ mt: 2, pt: 2, borderTop: '1px solid #F3F4F6' }}>
+        <Box sx={{ mt: 2, pt: 2, borderTop: '1px solid var(--ktd-line, #F3F4F6)' }}>
           <Button
             variant="outlined"
             onClick={async () => {
@@ -872,10 +872,10 @@ const BillingSection = () => {
               fontSize: '14px',
               borderRadius: '8px',
               padding: '9px 18px',
-              color: '#4F46E5',
-              borderColor: '#C7D2FE',
+              color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)',
+              borderColor: 'color-mix(in srgb, #C7D2FE var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
               '&:hover': {
-                backgroundColor: '#EEF2FF',
+                backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                 borderColor: '#4F46E5',
               },
             }}
@@ -900,10 +900,10 @@ const BillingSection = () => {
         }}
         data-testid="change-plan-dialog"
       >
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '20px', color: '#111827', pb: 0 }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '20px', color: 'var(--ktd-ink, #111827)', pb: 0 }}>
           Change Subscription Plan
         </DialogTitle>
-        <Typography sx={{ px: 3, pt: 1, color: '#6B7280', fontSize: '14px' }}>
+        <Typography sx={{ px: 3, pt: 1, color: 'var(--ktd-ink-soft, #6B7280)', fontSize: '14px' }}>
           {currentLevel > 0
             ? `You're currently on the ${getPlanName(currentLevel)} plan. Select a new plan below.`
             : 'Select a plan to subscribe to.'}
@@ -932,16 +932,16 @@ const BillingSection = () => {
                       ? '2px solid #4F46E5'
                       : isCurrent
                       ? '2px solid #10B981'
-                      : '1px solid #E5E7EB',
+                      : '1px solid var(--ktd-line, #E5E7EB)',
                     borderRadius: '12px',
                     padding: '16px 20px',
                     cursor: isCurrent ? 'default' : 'pointer',
-                    backgroundColor: isSelected && !isCurrent ? '#EEF2FF' : isCurrent ? '#F0FDF4' : '#fff',
+                    backgroundColor: isSelected && !isCurrent ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : isCurrent ? 'color-mix(in srgb, #F0FDF4 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
                     transition: 'all 0.15s ease',
                     opacity: isCurrent ? 0.8 : 1,
                     '&:hover': !isCurrent ? {
                       borderColor: '#4F46E5',
-                      backgroundColor: '#F5F3FF',
+                      backgroundColor: 'color-mix(in srgb, #F5F3FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                     } : {},
                   }}
                   data-testid={`plan-option-${planName.toLowerCase()}`}
@@ -949,7 +949,7 @@ const BillingSection = () => {
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <Box>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', mb: '4px' }}>
-                        <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#111827' }}>
+                        <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
                           {planName}
                         </Typography>
                         {isCurrent && (
@@ -958,7 +958,7 @@ const BillingSection = () => {
                             label="Current"
                             size="small"
                             sx={{
-                              backgroundColor: '#ECFDF5',
+                              backgroundColor: 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                               color: '#059669',
                               fontWeight: 500,
                               fontSize: '11px',
@@ -973,12 +973,12 @@ const BillingSection = () => {
                             label="Upgrade"
                             size="small"
                             sx={{
-                              backgroundColor: '#EEF2FF',
-                              color: '#4F46E5',
+                              backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
+                              color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)',
                               fontWeight: 500,
                               fontSize: '11px',
                               height: '22px',
-                              '& .MuiChip-icon': { color: '#4F46E5' },
+                              '& .MuiChip-icon': { color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' },
                             }}
                           />
                         )}
@@ -988,7 +988,7 @@ const BillingSection = () => {
                             label="Downgrade"
                             size="small"
                             sx={{
-                              backgroundColor: '#FEF3C7',
+                              backgroundColor: 'color-mix(in srgb, #FEF3C7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                               color: '#D97706',
                               fontWeight: 500,
                               fontSize: '11px',
@@ -998,27 +998,27 @@ const BillingSection = () => {
                           />
                         )}
                       </Box>
-                      <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+                      <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                         {meta.description}
                       </Typography>
                       <Box sx={{ display: 'flex', gap: '8px', mt: 1, flexWrap: 'wrap' }}>
                         {meta.features.slice(0, MAX_VISIBLE_PLAN_FEATURES).map((feat, i) => (
-                          <Typography key={i} sx={{ fontSize: '12px', color: '#9CA3AF' }}>
+                          <Typography key={i} sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
                             • {feat}
                           </Typography>
                         ))}
                         {meta.features.length > MAX_VISIBLE_PLAN_FEATURES && (
-                          <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>
+                          <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
                             +{meta.features.length - MAX_VISIBLE_PLAN_FEATURES} more
                           </Typography>
                         )}
                       </Box>
                     </Box>
                     <Box sx={{ textAlign: 'right', mt: 1 }}>
-                      <Typography sx={{ fontSize: '20px', fontWeight: 700, color: '#111827' }}>
+                      <Typography sx={{ fontSize: '20px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>
                         ${displayPrice}
                       </Typography>
-                      <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>
+                      <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                         /{selectedBillingPeriod === 'yearly' ? 'year' : selectedBillingPeriod === 'quarterly' ? 'quarter' : 'month'}
                       </Typography>
                     </Box>
@@ -1031,7 +1031,7 @@ const BillingSection = () => {
           {/* Billing Period Selection */}
           {selectedLevel && availablePeriods.length > 0 && (
             <Box sx={{ mt: 2 }}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827', mb: 1 }}>
+              <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
                 Billing Period
               </Typography>
               <Box sx={{ display: 'flex', gap: '10px' }}>
@@ -1045,12 +1045,12 @@ const BillingSection = () => {
                         flex: 1,
                         border: selectedBillingPeriod === period
                           ? '2px solid #4F46E5'
-                          : '1px solid #E5E7EB',
+                          : '1px solid var(--ktd-line, #E5E7EB)',
                         borderRadius: '10px',
                         padding: '12px',
                         textAlign: 'center',
                         cursor: 'pointer',
-                        backgroundColor: selectedBillingPeriod === period ? '#EEF2FF' : '#fff',
+                        backgroundColor: selectedBillingPeriod === period ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
                         transition: 'all 0.15s ease',
                         '&:hover': {
                           borderColor: '#4F46E5',
@@ -1058,11 +1058,11 @@ const BillingSection = () => {
                       }}
                       data-testid={`billing-period-${period}`}
                     >
-                      <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827', textTransform: 'capitalize' }}>
+                      <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', textTransform: 'capitalize' }}>
                         {period}
                       </Typography>
                       {price && (
-                        <Typography sx={{ fontSize: '12px', color: '#6B7280', mt: '2px' }}>
+                        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mt: '2px' }}>
                           ${price}/{period === 'yearly' ? 'yr' : period === 'quarterly' ? 'qtr' : 'mo'}
                         </Typography>
                       )}
@@ -1112,7 +1112,7 @@ const BillingSection = () => {
               fontSize: '14px',
               borderRadius: '8px',
               padding: '9px 18px',
-              color: '#6B7280',
+              color: 'var(--ktd-ink-soft, #6B7280)',
             }}
           >
             Cancel
@@ -1129,7 +1129,7 @@ const BillingSection = () => {
               padding: '9px 18px',
               backgroundColor: isDowngrade ? '#D97706' : '#4F46E5',
               '&:hover': { backgroundColor: isDowngrade ? '#B45309' : '#4338CA' },
-              '&:disabled': { backgroundColor: '#E5E7EB', color: '#9CA3AF' },
+              '&:disabled': { backgroundColor: 'var(--ktd-raised, #E5E7EB)', color: 'var(--ktd-ink-mute, #9CA3AF)' },
             }}
             data-testid="confirm-plan-change-button"
           >

@@ -163,8 +163,8 @@ const DomainVerification = ({ orgId }) => {
                   <span style={styles.domainName}>{d.domain}</span>
                   <span style={{
                     ...styles.statusBadge,
-                    backgroundColor: d.verified ? "#E8F5E9" : "#FFF3E0",
-                    color: d.verified ? "#2E7D32" : "#E65100",
+                    backgroundColor: d.verified ? "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #FFF3E0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+                    color: d.verified ? "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" : "#E65100",
                   }}>
                     {d.verified ? "Verified" : "Pending"}
                   </span>
@@ -215,9 +215,9 @@ const styles = {
   section: {
     marginTop: 32,
     padding: 24,
-    background: "#FFFFFF",
+    background: "var(--ktd-panel, #FFFFFF)",
     borderRadius: 16,
-    border: "1px solid #E8E8E8",
+    border: "1px solid var(--ktd-line, #E8E8E8)",
     fontFamily: "Outfit, sans-serif",
   },
   header: {
@@ -226,7 +226,7 @@ const styles = {
   title: {
     fontSize: 18,
     fontWeight: 700,
-    color: "#1A1A1A",
+    color: "var(--ktd-ink, #1A1A1A)",
     display: "flex",
     alignItems: "center",
     gap: 8,
@@ -234,11 +234,11 @@ const styles = {
     fontFamily: "Outfit, sans-serif",
   },
   titleIcon: {
-    color: "#1976D2",
+    color: "color-mix(in srgb, #1976D2 var(--ktd-text-mix, 100%), #fff)",
   },
   subtitle: {
     fontSize: 13,
-    color: "#71727A",
+    color: "var(--ktd-ink-soft, #71727A)",
     marginTop: 6,
     marginBottom: 0,
     fontFamily: "Outfit, sans-serif",
@@ -252,7 +252,7 @@ const styles = {
     flex: 1,
     padding: "10px 14px",
     fontSize: 14,
-    border: "1px solid #DDD",
+    border: "1px solid var(--ktd-line, #DDD)",
     borderRadius: 8,
     fontFamily: "Outfit, sans-serif",
     outline: "none",
@@ -276,9 +276,9 @@ const styles = {
   },
   domainCard: {
     padding: 16,
-    background: "#FAFAFA",
+    background: "var(--ktd-bg, #FAFAFA)",
     borderRadius: 12,
-    border: "1px solid #EAEAEA",
+    border: "1px solid var(--ktd-line, #EAEAEA)",
   },
   domainHeader: {
     display: "flex",
@@ -292,7 +292,7 @@ const styles = {
   domainName: {
     fontSize: 15,
     fontWeight: 600,
-    color: "#1A1A1A",
+    color: "var(--ktd-ink, #1A1A1A)",
     marginRight: 10,
   },
   statusBadge: {
@@ -312,8 +312,8 @@ const styles = {
     padding: "6px 12px",
     fontSize: 13,
     fontWeight: 600,
-    color: "#1976D2",
-    background: "#E3F2FD",
+    color: "color-mix(in srgb, #1976D2 var(--ktd-text-mix, 100%), #fff)",
+    background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
     border: "none",
     borderRadius: 6,
     cursor: "pointer",
@@ -323,7 +323,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     padding: "6px",
-    color: "#999",
+    color: "var(--ktd-ink-mute, #999)",
     background: "none",
     border: "none",
     cursor: "pointer",
@@ -332,13 +332,13 @@ const styles = {
   verificationBox: {
     marginTop: 12,
     padding: 14,
-    background: "#FFF",
+    background: "var(--ktd-panel, #FFF)",
     borderRadius: 8,
-    border: "1px solid #E0E0E0",
+    border: "1px solid var(--ktd-line, #E0E0E0)",
   },
   instructionText: {
     fontSize: 13,
-    color: "#555",
+    color: "var(--ktd-ink-soft, #555)",
     margin: "0 0 10px 0",
     fontFamily: "Outfit, sans-serif",
   },
@@ -351,23 +351,23 @@ const styles = {
     flex: 1,
     padding: "10px 12px",
     fontSize: 13,
-    background: "#F5F5F5",
+    background: "var(--ktd-bg, #F5F5F5)",
     borderRadius: 6,
-    border: "1px solid #E0E0E0",
+    border: "1px solid var(--ktd-line, #E0E0E0)",
     fontFamily: "monospace",
     wordBreak: "break-all",
   },
   copyButton: {
     padding: "8px",
-    color: "#1976D2",
-    background: "#E3F2FD",
+    color: "color-mix(in srgb, #1976D2 var(--ktd-text-mix, 100%), #fff)",
+    background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
     border: "none",
     borderRadius: 6,
     cursor: "pointer",
   },
   helpText: {
     fontSize: 12,
-    color: "#999",
+    color: "var(--ktd-ink-mute, #999)",
     marginTop: 10,
     marginBottom: 0,
     lineHeight: 1.5,
@@ -375,14 +375,14 @@ const styles = {
   },
   emptyState: {
     textAlign: "center",
-    color: "#999",
+    color: "var(--ktd-ink-mute, #999)",
     padding: "30px 20px",
     fontSize: 14,
     fontFamily: "Outfit, sans-serif",
   },
   loadingState: {
     textAlign: "center",
-    color: "#999",
+    color: "var(--ktd-ink-mute, #999)",
     padding: "20px",
     fontSize: 14,
     fontFamily: "Outfit, sans-serif",

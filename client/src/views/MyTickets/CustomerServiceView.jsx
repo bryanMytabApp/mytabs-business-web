@@ -5,58 +5,58 @@ import ticketManagementService from '../../services/ticketManagementService';
 // ─── STYLES (mirrors the EventCreateNew "ecn-*" design system, namespaced csv-*) ─
 const CSV = `
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-.csv-wrap{min-height:100vh;background:linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%);padding:24px;font-family:'Nunito',sans-serif;color:#2d3748;overflow-x:hidden}
+.csv-wrap{min-height:100vh;background:var(--ktd-bg, linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%));padding:24px;font-family:'Nunito',sans-serif;color:var(--ktd-ink, #2d3748);overflow-x:hidden}
 .csv-page{max-width:1000px;margin:0 auto;animation:csvFadeUp .25s ease both}
 .csv-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .csv-title{font-size:22px;font-weight:800;color:#F09925;font-family:'Outfit','Nunito',sans-serif;display:flex;align-items:center;gap:8px;min-width:0}
-.csv-title small{display:block;font-size:12.5px;font-weight:600;color:#6B7280;margin-top:2px}
-.csv-bb{background:rgba(255,255,255,.80);color:#2d3748;border:1.5px solid rgba(0,0,0,.09);border-radius:10px;padding:8px 17px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s cubic-bezier(.4,0,.2,1)}
-.csv-bb:hover{background:#fff}
-.csv-tabs{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,0.75);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:8px;margin-bottom:22px;width:100%;overflow-x:auto;scrollbar-width:none}
+.csv-title small{display:block;font-size:12.5px;font-weight:600;color:var(--ktd-ink-soft, #6B7280);margin-top:2px}
+.csv-bb{background:var(--ktd-panel, rgba(255,255,255,.80));color:var(--ktd-ink, #2d3748);border:1.5px solid var(--ktd-line, rgba(0,0,0,.09));border-radius:10px;padding:8px 17px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s cubic-bezier(.4,0,.2,1)}
+.csv-bb:hover{background:var(--ktd-panel, #fff)}
+.csv-tabs{display:flex;align-items:center;gap:4px;background:var(--ktd-panel, rgba(255,255,255,0.75));backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:8px;margin-bottom:22px;width:100%;overflow-x:auto;scrollbar-width:none}
 .csv-tabs::-webkit-scrollbar{display:none}
-.csv-tab{padding:9px 18px;border:none;border-radius:9px;font-size:13px;font-weight:600;color:#5a738a;cursor:pointer;transition:all .22s;font-family:'Nunito',sans-serif;background:none;white-space:nowrap;flex:0 0 auto}
-.csv-tab:hover:not(.cur){background:rgba(0,119,204,.06);color:#0077cc}
+.csv-tab{padding:9px 18px;border:none;border-radius:9px;font-size:13px;font-weight:600;color:var(--ktd-ink-soft, #5a738a);cursor:pointer;transition:all .22s;font-family:'Nunito',sans-serif;background:none;white-space:nowrap;flex:0 0 auto}
+.csv-tab:hover:not(.cur){background:rgba(0,119,204,.06);color:color-mix(in srgb, #0077cc var(--ktd-text-mix, 100%), #fff)}
 .csv-tab.cur{background:#0077cc;color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(0,119,204,0.25)}
-.csv-card{background:#FFFFFF;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
-.csv-cs{font-size:14px;font-weight:800;color:#111827;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.csv-card{background:var(--ktd-panel, #FFFFFF);border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+.csv-cs{font-size:14px;font-weight:800;color:var(--ktd-ink, #111827);margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .csv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
 .csv-fld{display:flex;flex-direction:column;gap:4px}
-.csv-fl{font-size:11px;font-weight:800;color:#8a9ab0;text-transform:uppercase;letter-spacing:.5px}
-.csv-fv{font-size:14px;font-weight:700;color:#2d3748;word-break:break-word}
-.csv-fi{width:100%;padding:10px 14px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;font-size:14px;font-weight:500;color:#2d3748;font-family:'Outfit','Nunito',sans-serif;transition:all .2s;outline:none;box-sizing:border-box}
+.csv-fl{font-size:11px;font-weight:800;color:var(--ktd-ink-mute, #8a9ab0);text-transform:uppercase;letter-spacing:.5px}
+.csv-fv{font-size:14px;font-weight:700;color:var(--ktd-ink, #2d3748);word-break:break-word}
+.csv-fi{width:100%;padding:10px 14px;background:var(--ktd-panel, #FFFFFF);border:1px solid var(--ktd-line, #E5E7EB);border-radius:8px;font-size:14px;font-weight:500;color:var(--ktd-ink, #2d3748);font-family:'Outfit','Nunito',sans-serif;transition:all .2s;outline:none;box-sizing:border-box}
 .csv-fi:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.1)}
-.csv-fi:disabled{background:#F3F4F6;color:#6B7280}
+.csv-fi:disabled{background:var(--ktd-bg, #F3F4F6);color:var(--ktd-ink-soft, #6B7280)}
 .csv-frow{display:flex;gap:10px;margin-top:6px}
 .csv-bn{background:#F09925;color:#fff;border:2px solid transparent;border-radius:10px;padding:10px 22px;font-size:13.5px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s}
-.csv-bn:hover{background:#fff;color:#00AAD6;border-color:#00AAD6}
-.csv-bsk{background:transparent;color:#8a9ab0;border:1.5px solid #dde4ed;border-radius:10px;padding:10px 22px;font-size:13.5px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s}
-.csv-bsk:hover{background:rgba(255,255,255,.7);color:#2d3748}
+.csv-bn:hover{background:var(--ktd-panel, #fff);color:#00AAD6;border-color:#00AAD6}
+.csv-bsk{background:transparent;color:var(--ktd-ink-mute, #8a9ab0);border:1.5px solid color-mix(in srgb, #dde4ed var(--ktd-tint-line, 100%), var(--ktd-panel, #fff));border-radius:10px;padding:10px 22px;font-size:13.5px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s}
+.csv-bsk:hover{background:var(--ktd-panel, rgba(255,255,255,.7));color:var(--ktd-ink, #2d3748)}
 .csv-purchase{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
-.csv-evt-name{font-size:17px;font-weight:800;color:#2d3748;display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.csv-evt-det{font-size:13px;color:#6B7280;font-weight:600;margin-bottom:8px}
-.csv-evt-tkt{font-size:14px;font-weight:700;color:#2d3748}
+.csv-evt-name{font-size:17px;font-weight:800;color:var(--ktd-ink, #2d3748);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.csv-evt-det{font-size:13px;color:var(--ktd-ink-soft, #6B7280);font-weight:600;margin-bottom:8px}
+.csv-evt-tkt{font-size:14px;font-weight:700;color:var(--ktd-ink, #2d3748)}
 .csv-qr{display:flex;flex-direction:column;align-items:center;gap:10px}
 .csv-qr-img{width:132px;height:132px;background:repeating-conic-gradient(#333 0% 25%,#fff 0% 50%) 50%/12px 12px;border-radius:10px;opacity:.16}
 .csv-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;text-transform:capitalize}
 .csv-chip.ok{background:rgba(22,163,74,.12);color:#16a34a}
-.csv-chip.bad{background:rgba(239,68,68,.12);color:#dc2626}
-.csv-hist{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#F8FAFC;border:1px solid #EEF2F7;border-radius:11px}
-.csv-hist-l{font-size:13.5px;font-weight:700;color:#2d3748}
-.csv-hist-s{font-size:12px;color:#6B7280;font-weight:600;margin-top:2px}
+.csv-chip.bad{background:rgba(239,68,68,.12);color:color-mix(in srgb, #dc2626 var(--ktd-text-mix, 100%), #fff)}
+.csv-hist{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--ktd-bg, #F8FAFC);border:1px solid var(--ktd-line, #EEF2F7);border-radius:11px}
+.csv-hist-l{font-size:13.5px;font-weight:700;color:var(--ktd-ink, #2d3748)}
+.csv-hist-s{font-size:12px;color:var(--ktd-ink-soft, #6B7280);font-weight:600;margin-top:2px}
 /* Body: persistent left action rail + right tab content */
 .csv-body{display:flex;gap:24px;align-items:flex-start}
-.csv-rail{width:240px;flex-shrink:0;position:sticky;top:24px;background:#FFFFFF;border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.csv-rail{width:240px;flex-shrink:0;position:sticky;top:24px;background:var(--ktd-panel, #FFFFFF);border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .csv-main{flex:1;min-width:0}
 .csv-actions{display:flex;flex-direction:column;gap:10px}
-.csv-act{display:flex;align-items:center;justify-content:flex-start;padding:13px 16px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;font-size:13.5px;font-weight:700;color:#2d3748;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s;text-align:left;width:100%}
-.csv-act:hover{border-color:#00AAD6;background:#F0FDFF;box-shadow:0 2px 8px rgba(0,170,214,.1)}
-.csv-act.danger{color:#dc2626;border-color:#f3c9c9}
-.csv-act.danger:hover{border-color:#ef4444;background:#fef2f2;box-shadow:0 2px 8px rgba(239,68,68,.1)}
-.csv-rail-div{height:1px;background:#EEF2F7;margin:12px 0}
-.csv-ta{width:100%;padding:12px 14px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;font-size:14px;font-weight:500;color:#2d3748;font-family:'Outfit','Nunito',sans-serif;resize:vertical;min-height:90px;line-height:1.6;outline:none;box-sizing:border-box}
+.csv-act{display:flex;align-items:center;justify-content:flex-start;padding:13px 16px;background:var(--ktd-panel, #FFFFFF);border:1px solid var(--ktd-line, #E5E7EB);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--ktd-ink, #2d3748);font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s;text-align:left;width:100%}
+.csv-act:hover{border-color:#00AAD6;background:color-mix(in srgb, #F0FDFF var(--ktd-tint, 100%), var(--ktd-panel, #fff));box-shadow:0 2px 8px rgba(0,170,214,.1)}
+.csv-act.danger{color:color-mix(in srgb, #dc2626 var(--ktd-text-mix, 100%), #fff);border-color:color-mix(in srgb, #f3c9c9 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))}
+.csv-act.danger:hover{border-color:#ef4444;background:color-mix(in srgb, #fef2f2 var(--ktd-tint, 100%), var(--ktd-panel, #fff));box-shadow:0 2px 8px rgba(239,68,68,.1)}
+.csv-rail-div{height:1px;background:var(--ktd-bg, #EEF2F7);margin:12px 0}
+.csv-ta{width:100%;padding:12px 14px;background:var(--ktd-panel, #FFFFFF);border:1px solid var(--ktd-line, #E5E7EB);border-radius:8px;font-size:14px;font-weight:500;color:var(--ktd-ink, #2d3748);font-family:'Outfit','Nunito',sans-serif;resize:vertical;min-height:90px;line-height:1.6;outline:none;box-sizing:border-box}
 .csv-ta:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.1)}
-.csv-note{padding:11px 14px;background:#F8FAFC;border:1px solid #EEF2F7;border-radius:10px;font-size:12.5px;color:#4b5563;font-weight:600;margin-top:8px}
-.csv-empty{font-size:12.5px;color:#9CA3AF;font-weight:600;padding:8px 0}
+.csv-note{padding:11px 14px;background:var(--ktd-bg, #F8FAFC);border:1px solid var(--ktd-line, #EEF2F7);border-radius:10px;font-size:12.5px;color:var(--ktd-ink-soft, #4b5563);font-weight:600;margin-top:8px}
+.csv-empty{font-size:12.5px;color:var(--ktd-ink-mute, #9CA3AF);font-weight:600;padding:8px 0}
 @keyframes csvFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:860px){.csv-body{flex-direction:column}.csv-rail{width:100%;position:static;top:auto}.csv-actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 @media(max-width:640px){.csv-wrap{padding:14px}.csv-card{padding:18px}.csv-grid2{grid-template-columns:1fr}.csv-fi{font-size:16px;padding:14px}.csv-purchase{flex-direction:column}.csv-qr{align-self:center}}
@@ -392,7 +392,7 @@ const CustomerServiceView = ({ purchase, onBack }) => {
               </div>
               <div className="csv-qr">
                 <div className="csv-qr-img" aria-hidden="true" />
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#8a9ab0' }}>QR • #{purchase.confirmationNumber}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--ktd-ink-mute, #8a9ab0)' }}>QR • #{purchase.confirmationNumber}</div>
               </div>
             </div>
           </div>

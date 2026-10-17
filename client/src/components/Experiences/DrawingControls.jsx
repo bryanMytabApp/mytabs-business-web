@@ -56,7 +56,7 @@ const DrawingControls = ({ onTriggerDraw, disabled = false, totalEntries = 0 }) 
           py: 1.2,
           fontSize: 14,
           "&:hover": { background: "#D4820F" },
-          "&:disabled": { background: "#E0E0E0", color: "#9E9E9E" },
+          "&:disabled": { background: "var(--ktd-raised, #E0E0E0)", color: "var(--ktd-ink-mute, #9E9E9E)" },
         }}
       >
         Trigger Manual Draw
@@ -73,14 +73,14 @@ const DrawingControls = ({ onTriggerDraw, disabled = false, totalEntries = 0 }) 
           Confirm Manual Drawing
         </DialogTitle>
         <DialogContent>
-          <Typography sx={{ color: "#71727A", fontSize: 14, mb: 1 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mb: 1 }}>
             This will immediately select winner(s) from the current entry pool.
           </Typography>
-          <Typography sx={{ fontWeight: 600, fontSize: 14, color: "#1D1B20" }}>
+          <Typography sx={{ fontWeight: 600, fontSize: 14, color: "var(--ktd-ink, #1D1B20)" }}>
             Eligible entries: {totalEntries}
           </Typography>
           {error && (
-            <Typography sx={{ color: "#D32F2F", fontSize: 13, mt: 1.5 }}>
+            <Typography sx={{ color: "color-mix(in srgb, #D32F2F var(--ktd-text-mix, 100%), #fff)", fontSize: 13, mt: 1.5 }}>
               {error}
             </Typography>
           )}
@@ -89,7 +89,7 @@ const DrawingControls = ({ onTriggerDraw, disabled = false, totalEntries = 0 }) 
           <Button
             onClick={() => setConfirmOpen(false)}
             disabled={drawing}
-            sx={{ textTransform: "none", color: "#71727A", fontWeight: 600 }}
+            sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}
           >
             Cancel
           </Button>

@@ -558,15 +558,15 @@ const RaffleLiveDashboard = () => {
       <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1.5, mb: 3 }}>
         <Box sx={{ flex: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
               Live Dashboard
             </Typography>
             <Chip
               label={stats?.state === "Closed" ? "CLOSED" : stats?.state === "Analytics" ? "ENDED" : "LIVE"}
               size="small"
               sx={{
-                background: stats?.state === "Closed" || stats?.state === "Analytics" ? "#FEE2E2" : "#E8F5E9",
-                color: stats?.state === "Closed" || stats?.state === "Analytics" ? "#DC2626" : "#2E7D32",
+                background: stats?.state === "Closed" || stats?.state === "Analytics" ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+                color: stats?.state === "Closed" || stats?.state === "Analytics" ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
                 fontWeight: 700,
                 fontSize: 11,
                 height: 22,
@@ -580,17 +580,17 @@ const RaffleLiveDashboard = () => {
               }}
             />
           </Box>
-          <Typography sx={{ color: "#71727A", fontSize: 13 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
             {stats?.experienceName || "Raffle"} — Real-time monitoring
           </Typography>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 0.5 }}>
-            <Typography sx={{ color: "#9E9E9E", fontSize: 11, fontFamily: "monospace" }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 11, fontFamily: "monospace" }}>
               {stats?.engagementCode || `ENG-${experienceId?.replace(/-/g, "").substring(0, 4).toUpperCase()}-${experienceId?.replace(/-/g, "").substring(4, 8).toUpperCase()}`}
             </Typography>
           </Box>
         </Box>
         {/* Mobile only: overflow menu */}
-        <IconButton onClick={(e) => setMenuAnchor(e.currentTarget)} sx={{ color: "#71727A", display: { xs: "flex", md: "none" } }}>
+        <IconButton onClick={(e) => setMenuAnchor(e.currentTarget)} sx={{ color: "var(--ktd-ink-soft, #71727A)", display: { xs: "flex", md: "none" } }}>
           <MoreVertIcon />
         </IconButton>
         <Menu
@@ -653,23 +653,23 @@ const RaffleLiveDashboard = () => {
 
       {/* Password Verification Modal */}
       <Modal open={showPasswordModal} onClose={() => { setShowPasswordModal(false); setPasswordInput(""); setPasswordError(""); setAccessCodeRevealed(false); }}>
-        <Box sx={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 360, bgcolor: "#fff", borderRadius: 3, p: 4, boxShadow: 24 }}>
+        <Box sx={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 360, bgcolor: "var(--ktd-panel, #fff)", borderRadius: 3, p: 4, boxShadow: 24 }}>
           {accessCodeRevealed ? (
             <>
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 Access Code
               </Typography>
-              <Typography sx={{ fontSize: 13, color: "#71727A", mb: 2 }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
                 Share this code with eligible attendees.
               </Typography>
               <Box sx={{ display: "flex", justifyContent: "center", gap: 1, mb: 2 }}>
                 {(stats?.accessCodeDisplay || []).map((code, idx) => (
-                  <Box key={idx} sx={{ fontFamily: "monospace", fontWeight: 800, fontSize: 28, letterSpacing: 4, color: "#E65100", background: "#FFF8E1", px: 3, py: 1.5, borderRadius: 2, border: "2px solid #FFE082" }}>
+                  <Box key={idx} sx={{ fontFamily: "monospace", fontWeight: 800, fontSize: 28, letterSpacing: 4, color: "#E65100", background: "color-mix(in srgb, #FFF8E1 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", px: 3, py: 1.5, borderRadius: 2, border: "2px solid color-mix(in srgb, #FFE082 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))" }}>
                     {code}
                   </Box>
                 ))}
               </Box>
-              <Typography sx={{ fontSize: 12, color: "#9E9E9E", textAlign: "center", mb: 2 }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9E9E9E)", textAlign: "center", mb: 2 }}>
                 Auto-hides in {Math.floor(revealTimeLeft / 60)}:{String(revealTimeLeft % 60).padStart(2, "0")}
               </Typography>
               <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
@@ -686,7 +686,7 @@ const RaffleLiveDashboard = () => {
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 Verify Identity
               </Typography>
-              <Typography sx={{ fontSize: 13, color: "#71727A", mb: 2 }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
                 Enter your account password to reveal the access code.
               </Typography>
               <TextField
@@ -703,7 +703,7 @@ const RaffleLiveDashboard = () => {
               <Box sx={{ display: "flex", gap: 1, justifyContent: "flex-end" }}>
                 <Button
                   onClick={() => { setShowPasswordModal(false); setPasswordInput(""); setPasswordError(""); }}
-                  sx={{ textTransform: "none", color: "#71727A" }}
+                  sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)" }}
                 >
                   Cancel
                 </Button>
@@ -725,7 +725,7 @@ const RaffleLiveDashboard = () => {
       <Box sx={{ display: "flex", gap: 3 }}>
         {/* Left Sidebar — Desktop only */}
         <Box sx={{ display: { xs: "none", md: "block" }, width: 200, flexShrink: 0 }}>
-          <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", position: "sticky", top: 24 }}>
+          <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", position: "sticky", top: 24 }}>
             <CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
               {[
                 ...(stats?.state === "Closed" || stats?.state === "Analytics"
@@ -756,12 +756,12 @@ const RaffleLiveDashboard = () => {
                     display: "flex", alignItems: "center", gap: 1.5, px: 2, py: 1.5,
                     cursor: item.disabled ? "not-allowed" : "pointer",
                     opacity: item.disabled ? 0.4 : 1,
-                    color: "#4A4A4A", fontSize: 13, fontWeight: 500,
+                    color: "var(--ktd-ink, #4A4A4A)", fontSize: 13, fontWeight: 500,
                     transition: "background 0.15s",
-                    "&:hover": item.disabled ? {} : { background: "#F5F5F5" },
+                    "&:hover": item.disabled ? {} : { background: "var(--ktd-bg, #F5F5F5)" },
                   }}
                 >
-                  <Box sx={{ color: "#71727A", display: "flex", alignItems: "center" }}>{item.icon}</Box>
+                  <Box sx={{ color: "var(--ktd-ink-soft, #71727A)", display: "flex", alignItems: "center" }}>{item.icon}</Box>
                   <Typography sx={{ fontSize: 13, fontWeight: 500 }}>{item.label}</Typography>
                 </Box>
               ))}
@@ -788,7 +788,7 @@ const RaffleLiveDashboard = () => {
                 elevation={0}
                 sx={{
                   borderRadius: 3,
-                  border: "1px solid #E8E8E8",
+                  border: "1px solid var(--ktd-line, #E8E8E8)",
                   height: "100%",
                   transition: "box-shadow 0.2s",
                   "&:hover": { boxShadow: "0 4px 20px rgba(0,0,0,0.06)" },
@@ -813,14 +813,14 @@ const RaffleLiveDashboard = () => {
                     sx={{
                       fontSize: 24,
                       fontWeight: 800,
-                      color: "#1D1B20",
+                      color: "var(--ktd-ink, #1D1B20)",
                       lineHeight: 1.2,
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
                     {metric.value}
                   </Typography>
-                  <Typography sx={{ fontSize: 11, color: "#71727A", fontWeight: 600, mt: 0.25 }}>
+                  <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, mt: 0.25 }}>
                     {metric.label}
                   </Typography>
                 </CardContent>
@@ -844,7 +844,7 @@ const RaffleLiveDashboard = () => {
       )}
 
       {/* Entry Search */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <EntrySearchBar onSearch={handleSearch} loading={searchLoading} />
 
@@ -852,7 +852,7 @@ const RaffleLiveDashboard = () => {
           {searchResults.length > 0 && (
             <Box sx={{ mt: 2 }}>
               <Divider sx={{ mb: 2 }} />
-              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#71727A", mb: 1 }}>
+              <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", mb: 1 }}>
                 Search Results ({searchResults.length})
               </Typography>
               <Box sx={{ maxHeight: 200, overflow: "auto" }}>
@@ -866,14 +866,14 @@ const RaffleLiveDashboard = () => {
                       py: 1,
                       px: 1.5,
                       borderRadius: 1.5,
-                      "&:hover": { background: "#F5F5F5" },
+                      "&:hover": { background: "var(--ktd-bg, #F5F5F5)" },
                     }}
                   >
                     <Box>
-                      <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#1D1B20" }}>
+                      <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #1D1B20)" }}>
                         {entry.attendeeName || entry.userId || "Unknown"}
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: "#9E9E9E" }}>
+                      <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)" }}>
                         Code: {entry.entryCode} · {entry.channel || "in-app"}
                       </Typography>
                     </Box>
@@ -883,8 +883,8 @@ const RaffleLiveDashboard = () => {
                       sx={{
                         fontSize: 10,
                         fontWeight: 600,
-                        background: entry.status === "invalidated" ? "#FFEBEE" : "#E8F5E9",
-                        color: entry.status === "invalidated" ? "#C62828" : "#2E7D32",
+                        background: entry.status === "invalidated" ? "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+                        color: entry.status === "invalidated" ? "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
                       }}
                     />
                   </Box>
@@ -897,11 +897,11 @@ const RaffleLiveDashboard = () => {
 
       {/* Winner Display */}
       {winners.length > 0 && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8F5E9", mb: 3, background: "#F6FFF8" }}>
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid color-mix(in srgb, #E8F5E9 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))", mb: 3, background: "var(--ktd-panel, #F6FFF8)" }}>
           <CardContent sx={{ p: 3 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
               <EmojiEventsOutlinedIcon sx={{ color: "#FFB300", fontSize: 22 }} />
-              <Typography sx={{ fontWeight: 700, color: "#1D1B20", fontSize: 15 }}>
+              <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", fontSize: 15 }}>
                 Winner{winners.length > 1 ? "s" : ""}
               </Typography>
             </Box>
@@ -915,8 +915,8 @@ const RaffleLiveDashboard = () => {
                   py: 1.5,
                   px: 2,
                   borderRadius: 2,
-                  background: "#fff",
-                  border: "1px solid #E0E0E0",
+                  background: "var(--ktd-panel, #fff)",
+                  border: "1px solid var(--ktd-line, #E0E0E0)",
                   mb: 1,
                 }}
               >
@@ -925,7 +925,7 @@ const RaffleLiveDashboard = () => {
                     width: 36,
                     height: 36,
                     borderRadius: "50%",
-                    background: "#FFF8E1",
+                    background: "color-mix(in srgb, #FFF8E1 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -934,10 +934,10 @@ const RaffleLiveDashboard = () => {
                   <EmojiEventsOutlinedIcon sx={{ color: "#FFB300", fontSize: 18 }} />
                 </Box>
                 <Box sx={{ flex: 1 }}>
-                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20" }}>
+                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
                     {winner.attendeeName || winner.name || winner.userId || "Winner"}
                   </Typography>
-                  <Typography sx={{ fontSize: 12, color: "#71727A" }}>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                     {winner.email || winner.phone || winner.entryCode || ""}
                   </Typography>
                 </Box>
@@ -947,8 +947,8 @@ const RaffleLiveDashboard = () => {
                   sx={{
                     fontSize: 10,
                     fontWeight: 700,
-                    background: winner.claimStatus === "claimed" ? "#E8F5E9" : "#FFF3E0",
-                    color: winner.claimStatus === "claimed" ? "#2E7D32" : "#E65100",
+                    background: winner.claimStatus === "claimed" ? "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #FFF3E0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+                    color: winner.claimStatus === "claimed" ? "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" : "#E65100",
                     textTransform: "capitalize",
                   }}
                 />
@@ -959,7 +959,7 @@ const RaffleLiveDashboard = () => {
       )}
 
       {/* Participants Panel */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box
             sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer" }}
@@ -967,18 +967,18 @@ const RaffleLiveDashboard = () => {
           >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <PeopleOutlinedIcon sx={{ color: "#2196F3", fontSize: 20 }} />
-              <Typography sx={{ fontWeight: 700, color: "#1D1B20", fontSize: 15 }}>
+              <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", fontSize: 15 }}>
                 Participants
               </Typography>
               {stats?.uniqueParticipants > 0 && (
                 <Chip
                   label={stats.uniqueParticipants}
                   size="small"
-                  sx={{ fontSize: 11, fontWeight: 700, height: 22, background: "#E3F2FD", color: "#1565C0" }}
+                  sx={{ fontSize: 11, fontWeight: 700, height: 22, background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)" }}
                 />
               )}
             </Box>
-            {showParticipants ? <ExpandLessIcon sx={{ color: "#9E9E9E", fontSize: 20 }} /> : <ExpandMoreIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />}
+            {showParticipants ? <ExpandLessIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} /> : <ExpandMoreIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />}
           </Box>
 
           <Collapse in={showParticipants}>
@@ -988,7 +988,7 @@ const RaffleLiveDashboard = () => {
                 <CircularProgress size={24} sx={{ color: ACCENT }} />
               </Box>
             ) : participants.length === 0 ? (
-              <Typography sx={{ color: "#9E9E9E", fontSize: 13, textAlign: "center", py: 2 }}>
+              <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 13, textAlign: "center", py: 2 }}>
                 No participants yet.
               </Typography>
             ) : (
@@ -1003,18 +1003,18 @@ const RaffleLiveDashboard = () => {
                       py: 1,
                       px: 1.5,
                       borderRadius: 1.5,
-                      "&:nth-of-type(even)": { background: "#FAFAFA" },
+                      "&:nth-of-type(even)": { background: "var(--ktd-bg, #FAFAFA)" },
                     }}
                   >
                     <Box>
-                      <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#1D1B20" }}>
+                      <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #1D1B20)" }}>
                         {entry.attendeeName || entry.name || entry.userId || "Anonymous"}
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: "#9E9E9E" }}>
+                      <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)" }}>
                         {entry.email || entry.phone || entry.entryCode || "—"}
                       </Typography>
                     </Box>
-                    <Typography sx={{ fontSize: 11, color: "#9E9E9E" }}>
+                    <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)" }}>
                       {entry.channel || "in-app"}
                     </Typography>
                   </Box>
@@ -1026,7 +1026,7 @@ const RaffleLiveDashboard = () => {
       </Card>
 
       {/* Timeline Feed */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8" }}>
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)" }}>
         <CardContent sx={{ p: 3 }}>
           <Box
             sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer" }}
@@ -1034,11 +1034,11 @@ const RaffleLiveDashboard = () => {
           >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <HistoryOutlinedIcon sx={{ color: ACCENT, fontSize: 20 }} />
-              <Typography sx={{ fontWeight: 700, color: "#1D1B20", fontSize: 15 }}>
+              <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", fontSize: 15 }}>
                 Timeline
               </Typography>
             </Box>
-            {showTimeline ? <ExpandLessIcon sx={{ color: "#9E9E9E", fontSize: 20 }} /> : <ExpandMoreIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />}
+            {showTimeline ? <ExpandLessIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} /> : <ExpandMoreIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />}
           </Box>
 
           <Collapse in={showTimeline}>
@@ -1052,16 +1052,16 @@ const RaffleLiveDashboard = () => {
                 textAlign: "center",
                 py: 4,
                 mt: 2,
-                border: "1.5px dashed #E0E0E0",
+                border: "1.5px dashed var(--ktd-line, #E0E0E0)",
                 borderRadius: 2,
-                background: "#FAFAFA",
+                background: "var(--ktd-bg, #FAFAFA)",
               }}
             >
-              <HistoryOutlinedIcon sx={{ fontSize: 36, color: "#BDBDBD", mb: 1 }} />
-              <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 13 }}>
+              <HistoryOutlinedIcon sx={{ fontSize: 36, color: "var(--ktd-ink-mute, #BDBDBD)", mb: 1 }} />
+              <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 13 }}>
                 No activity yet
               </Typography>
-              <Typography sx={{ color: "#9E9E9E", fontSize: 12, mt: 0.5 }}>
+              <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 12, mt: 0.5 }}>
                 Events will appear here as participants enter and drawings occur.
               </Typography>
             </Box>
@@ -1085,8 +1085,8 @@ const RaffleLiveDashboard = () => {
 
       {/* Quick Edit Modal */}
       <Modal open={showQuickEdit} onClose={() => setShowQuickEdit(false)} sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <Box sx={{ background: "#fff", borderRadius: 3, p: 3, maxWidth: 420, width: "90%", boxShadow: 24 }}>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20", mb: 2 }}>Quick Edit</Typography>
+        <Box sx={{ background: "var(--ktd-panel, #fff)", borderRadius: 3, p: 3, maxWidth: 420, width: "90%", boxShadow: 24 }}>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>Quick Edit</Typography>
           
           {/* Quick action buttons */}
           <Box sx={{ display: "flex", gap: 1.5, mb: 2.5 }}>
@@ -1144,7 +1144,7 @@ const RaffleLiveDashboard = () => {
                   }
                 }}
                 disabled={quickEditSaving}
-                sx={{ borderColor: "#FF9800", color: "#E65100", fontWeight: 700, textTransform: "none", borderRadius: 2, py: 1.2, fontSize: 13, "&:hover": { borderColor: "#E65100", background: "#FFF3E0" } }}
+                sx={{ borderColor: "#FF9800", color: "#E65100", fontWeight: 700, textTransform: "none", borderRadius: 2, py: 1.2, fontSize: 13, "&:hover": { borderColor: "#E65100", background: "color-mix(in srgb, #FFF3E0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" } }}
               >
                 Reschedule
               </Button>
@@ -1196,8 +1196,8 @@ const RaffleLiveDashboard = () => {
 
       {/* View Config Modal (Read-Only) */}
       <Modal open={showViewConfig} onClose={() => setShowViewConfig(false)} sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <Box sx={{ background: "#fff", borderRadius: 3, p: 3, maxWidth: 520, width: "92%", boxShadow: 24, maxHeight: "85vh", overflow: "auto" }}>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20", mb: 2 }}>Raffle Configuration</Typography>
+        <Box sx={{ background: "var(--ktd-panel, #fff)", borderRadius: 3, p: 3, maxWidth: 520, width: "92%", boxShadow: 24, maxHeight: "85vh", overflow: "auto" }}>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>Raffle Configuration</Typography>
           
           {viewConfigLoading ? (
             <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
@@ -1209,8 +1209,8 @@ const RaffleLiveDashboard = () => {
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               {/* General */}
               <Box>
-                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "#71727A", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>General</Typography>
-                <Box sx={{ background: "#F8F9FA", borderRadius: 2, p: 1.5 }}>
+                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>General</Typography>
+                <Box sx={{ background: "var(--ktd-bg, #F8F9FA)", borderRadius: 2, p: 1.5 }}>
                   <ConfigRow label="Name" value={viewConfigData.name} />
                   <ConfigRow label="State" value={viewConfigData.state} />
                   <ConfigRow label="Type" value={viewConfigData.experienceType} />
@@ -1220,8 +1220,8 @@ const RaffleLiveDashboard = () => {
 
               {/* Schedule */}
               <Box>
-                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "#71727A", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Schedule</Typography>
-                <Box sx={{ background: "#F8F9FA", borderRadius: 2, p: 1.5 }}>
+                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Schedule</Typography>
+                <Box sx={{ background: "var(--ktd-bg, #F8F9FA)", borderRadius: 2, p: 1.5 }}>
                   <ConfigRow label="Entry Window Start" value={viewConfigData.config?.entryWindowStart ? new Date(viewConfigData.config.entryWindowStart).toLocaleString() : "—"} />
                   <ConfigRow label="Entry Window End" value={viewConfigData.config?.entryWindowEnd ? new Date(viewConfigData.config.entryWindowEnd).toLocaleString() : "—"} />
                   {(viewConfigData.config?.drawingSchedules || []).map((s, i) => (
@@ -1233,8 +1233,8 @@ const RaffleLiveDashboard = () => {
               {/* Prizes */}
               {viewConfigData.config?.prizes?.length > 0 && (
                 <Box>
-                  <Typography sx={{ fontSize: 11, fontWeight: 700, color: "#71727A", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Prizes</Typography>
-                  <Box sx={{ background: "#F8F9FA", borderRadius: 2, p: 1.5 }}>
+                  <Typography sx={{ fontSize: 11, fontWeight: 700, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Prizes</Typography>
+                  <Box sx={{ background: "var(--ktd-bg, #F8F9FA)", borderRadius: 2, p: 1.5 }}>
                     {viewConfigData.config.prizes.map((p, i) => (
                       <Box key={i} sx={{ mb: i < viewConfigData.config.prizes.length - 1 ? 1 : 0 }}>
                         <ConfigRow label={`Prize ${i + 1}`} value={p.name || "Unnamed"} />
@@ -1249,8 +1249,8 @@ const RaffleLiveDashboard = () => {
 
               {/* Settings */}
               <Box>
-                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "#71727A", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Settings</Typography>
-                <Box sx={{ background: "#F8F9FA", borderRadius: 2, p: 1.5 }}>
+                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Settings</Typography>
+                <Box sx={{ background: "var(--ktd-bg, #F8F9FA)", borderRadius: 2, p: 1.5 }}>
                   <ConfigRow label="Raffle Type" value={viewConfigData.config?.raffleType || "standard"} />
                   <ConfigRow label="Currency" value={viewConfigData.config?.currency || "USD"} />
                   <ConfigRow label="Accent Color" value={viewConfigData.config?.accentColor || "#00A9D6"} />
@@ -1262,8 +1262,8 @@ const RaffleLiveDashboard = () => {
 
               {/* IDs */}
               <Box>
-                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "#71727A", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Identifiers</Typography>
-                <Box sx={{ background: "#F8F9FA", borderRadius: 2, p: 1.5 }}>
+                <Typography sx={{ fontSize: 11, fontWeight: 700, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 1, mb: 0.5 }}>Identifiers</Typography>
+                <Box sx={{ background: "var(--ktd-bg, #F8F9FA)", borderRadius: 2, p: 1.5 }}>
                   <ConfigRow label="Experience ID" value={viewConfigData.experienceId} mono />
                   <ConfigRow label="Event ID" value={viewConfigData.eventId} mono />
                 </Box>
@@ -1279,9 +1279,9 @@ const RaffleLiveDashboard = () => {
 
       {/* Trigger Draw Confirmation */}
       <Dialog open={showDrawConfirm} onClose={() => setShowDrawConfirm(false)} PaperProps={{ sx: { borderRadius: '16px', padding: '8px', maxWidth: '380px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.15)' } }}>
-        <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '18px', fontWeight: 600, color: '#111827', padding: '20px 24px 8px' }}>Trigger Draw</DialogTitle>
+        <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', padding: '20px 24px 8px' }}>Trigger Draw</DialogTitle>
         <DialogContent sx={{ padding: '12px 24px' }}>
-          <Typography sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: '#6B7280' }}>
+          <Typography sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Are you sure you want to trigger the raffle draw? This will select a winner from {stats?.totalEntries || 0} entries and close the raffle.
           </Typography>
         </DialogContent>
@@ -1289,7 +1289,7 @@ const RaffleLiveDashboard = () => {
           <Button
             onClick={() => setShowDrawConfirm(false)}
             variant="outlined"
-            sx={{ textTransform: 'none', fontWeight: 500, fontSize: '14px', borderRadius: '8px', padding: '8px 20px', color: '#6B7280', borderColor: '#E5E7EB', '&:hover': { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB' } }}
+            sx={{ textTransform: 'none', fontWeight: 500, fontSize: '14px', borderRadius: '8px', padding: '8px 20px', color: 'var(--ktd-ink-soft, #6B7280)', borderColor: 'var(--ktd-line, #E5E7EB)', '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderColor: 'var(--ktd-line, #D1D5DB)' } }}
           >
             Cancel
           </Button>
@@ -1313,8 +1313,8 @@ const RaffleLiveDashboard = () => {
 /** Read-only config row */
 const ConfigRow = ({ label, value, mono }) => (
   <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", py: 0.4 }}>
-    <Typography sx={{ fontSize: 12, color: "#71727A", fontWeight: 500, minWidth: 120 }}>{label}</Typography>
-    <Typography sx={{ fontSize: 12, color: "#1D1B20", fontWeight: 600, textAlign: "right", wordBreak: "break-all", ...(mono && { fontFamily: "monospace", fontSize: 10 }) }}>{value || "—"}</Typography>
+    <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 500, minWidth: 120 }}>{label}</Typography>
+    <Typography sx={{ fontSize: 12, color: "var(--ktd-ink, #1D1B20)", fontWeight: 600, textAlign: "right", wordBreak: "break-all", ...(mono && { fontFamily: "monospace", fontSize: 10 }) }}>{value || "—"}</Typography>
   </Box>
 );
 

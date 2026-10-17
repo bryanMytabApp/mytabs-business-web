@@ -39,6 +39,7 @@ import {hasMyTicketsAccess, isSuperAdmin} from "../utils/authUtils";
 import SessionManager from "../components/SessionManager";
 import TopHeaderProfile from "../components/TopHeaderProfile/TopHeaderProfile";
 import "../components/TopHeaderProfile/TopHeaderProfile.css";
+import ThemeToggle from "../theme/ThemeToggle";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
@@ -421,7 +422,7 @@ export default function HomeView() {
                 style={{
                   fontFamily: "Poppins",
                   flex: 5,
-                  backgroundColor: "white",
+                  backgroundColor: "var(--ktd-panel, white)",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-evenly",
@@ -468,7 +469,7 @@ export default function HomeView() {
                 <div
                   style={{
                     flex: 1,
-                    backgroundColor: "white",
+                    backgroundColor: "var(--ktd-panel, white)",
                     display: "flex",
                     flexDirection: "column-reverse",
                     justifyContent: "normal",
@@ -482,14 +483,14 @@ export default function HomeView() {
                       cursor: "pointer",
                       display: "flex",
                       alignItems: "center",
-                      backgroundColor: !isExpanded ? null : "white",
+                      backgroundColor: !isExpanded ? null : "var(--ktd-panel, white)",
                       borderRadius: "10px",
                     }}
                     className={isExpanded ? "Menu-option" : "Menu-option-expanded"}
                   >
                     <ReactSVG src={options[options.length - 1].icon} />
                     {isExpanded && (
-                      <span style={{marginLeft: "8px", backgroundColor: "white", fontWeight: 500}}>
+                      <span style={{marginLeft: "8px", backgroundColor: "var(--ktd-panel, white)", fontWeight: 500}}>
                         {options[options.length - 1].title}
                       </span>
                     )}
@@ -500,7 +501,7 @@ export default function HomeView() {
                       <NavLink
                         key="/admin/configuration"
                         style={{
-                          backgroundColor: !isExpanded ? null : "white",
+                          backgroundColor: !isExpanded ? null : "var(--ktd-panel, white)",
                           fontFamily: "Poppins",
                           fontWeight: 500,
                         }}
@@ -515,7 +516,7 @@ export default function HomeView() {
                               <ReactSVG src={configurationInactiveIcon} />
                             </div>
                             {isExpanded && (
-                              <span style={{marginLeft: "8px", backgroundColor: "white", fontWeight: 500}}>
+                              <span style={{marginLeft: "8px", backgroundColor: "var(--ktd-panel, white)", fontWeight: 500}}>
                                 Configuration
                               </span>
                             )}
@@ -528,7 +529,7 @@ export default function HomeView() {
                     <NavLink
                       key="/admin/admin-portal"
                       style={{
-                        backgroundColor: !isExpanded ? null : "white",
+                        backgroundColor: !isExpanded ? null : "var(--ktd-panel, white)",
                         fontFamily: "Poppins",
                         fontWeight: 500,
                       }}
@@ -543,7 +544,7 @@ export default function HomeView() {
                             <ReactSVG src={upgradesAddonsInactiveIcon} />
                           </div>
                           {isExpanded && (
-                            <span style={{marginLeft: "8px", backgroundColor: "white", fontWeight: 500}}>
+                            <span style={{marginLeft: "8px", backgroundColor: "var(--ktd-panel, white)", fontWeight: 500}}>
                               Admin Portal
                             </span>
                           )}
@@ -586,9 +587,9 @@ export default function HomeView() {
                     <>
                       <div className='TopHeaderSearchOverlay' onClick={() => setServicesOpen(false)} />
                       <div className='TopHeaderServicesDropdown'>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", borderBottom: "1px solid #f0f0f0" }}>
-                          <span style={{ fontFamily: "Outfit", fontSize: 16, fontWeight: 600, color: "#1a1a1a" }}>Tabs Services</span>
-                          <button onClick={() => setServicesOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#71727A", fontSize: 18 }}>✕</button>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", borderBottom: "1px solid var(--ktd-line, #f0f0f0)" }}>
+                          <span style={{ fontFamily: "Outfit", fontSize: 16, fontWeight: 600, color: "var(--ktd-ink, #1a1a1a)" }}>Tabs Services</span>
+                          <button onClick={() => setServicesOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--ktd-ink-soft, #71727A)", fontSize: 18 }}>✕</button>
                         </div>
                         <div style={{ padding: "8px 16px" }}>
                           <div className='TopHeaderSearch' style={{ margin: 0, maxWidth: "100%", minWidth: 0 }}>
@@ -627,7 +628,7 @@ export default function HomeView() {
                             };
                             return categories.map((cat) => (
                               <div key={cat}>
-                                <div style={{ fontFamily: "Outfit", fontSize: 11, fontWeight: 600, color: "#71727A", textTransform: "uppercase", letterSpacing: 0.5, padding: "8px 16px 4px" }}>{cat}</div>
+                                <div style={{ fontFamily: "Outfit", fontSize: 11, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 0.5, padding: "8px 16px 4px" }}>{cat}</div>
                                 {filtered.filter((s) => getCategory(s) === cat).map((s) => (
                                   <button
                                     key={s.id}
@@ -651,7 +652,7 @@ export default function HomeView() {
                                       <span className='TopHeaderSearchResultDesc'>{s.description}</span>
                                     </div>
                                     {s.subscribed && (
-                                      <span style={{ marginLeft: "auto", fontSize: 11, fontFamily: "Outfit", fontWeight: 600, color: "#2E7D32", background: "#E8F5E9", padding: "2px 8px", borderRadius: 4, whiteSpace: "nowrap" }}>Active</span>
+                                      <span style={{ marginLeft: "auto", fontSize: 11, fontFamily: "Outfit", fontWeight: 600, color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)", background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", padding: "2px 8px", borderRadius: 4, whiteSpace: "nowrap" }}>Active</span>
                                     )}
                                   </button>
                                 ))}
@@ -725,7 +726,7 @@ export default function HomeView() {
                                   fontFamily: "Outfit",
                                   fontSize: 11,
                                   marginTop: 4,
-                                  color: s.subscribed ? "#2E7D32" : "#F09925",
+                                  color: s.subscribed ? "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" : "#F09925",
                                   fontWeight: 500,
                                 }}>
                                   {s.subscribed ? "✓ Active" : s.pricing}
@@ -742,6 +743,7 @@ export default function HomeView() {
                 )}
               </div>
               <div className='TopHeaderRight'>
+                <ThemeToggle />
                 <TopHeaderProfile onSignOut={() => setShowLogoutConfirm(true)} />
               </div>
             </div>
@@ -752,15 +754,15 @@ export default function HomeView() {
         </div>
       )}
       <Dialog open={showLogoutConfirm} onClose={() => setShowLogoutConfirm(false)} PaperProps={{ sx: { borderRadius: '16px', padding: '8px', maxWidth: '380px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.15)' } }}>
-        <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '18px', fontWeight: 600, color: '#111827', padding: '20px 24px 8px' }}>Log Out</DialogTitle>
+        <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', padding: '20px 24px 8px' }}>Log Out</DialogTitle>
         <DialogContent sx={{ padding: '12px 24px' }}>
-          <Typography sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: '#6B7280' }}>Are you sure you want to log out?</Typography>
+          <Typography sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Are you sure you want to log out?</Typography>
         </DialogContent>
         <DialogActions sx={{ padding: '12px 24px 20px', gap: '12px' }}>
           <Button
             onClick={() => setShowLogoutConfirm(false)}
             variant="outlined"
-            sx={{ textTransform: 'none', fontWeight: 500, fontSize: '14px', borderRadius: '8px', padding: '8px 20px', color: '#6B7280', borderColor: '#E5E7EB', '&:hover': { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB' } }}
+            sx={{ textTransform: 'none', fontWeight: 500, fontSize: '14px', borderRadius: '8px', padding: '8px 20px', color: 'var(--ktd-ink-soft, #6B7280)', borderColor: 'var(--ktd-line, #E5E7EB)', '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderColor: 'var(--ktd-line, #D1D5DB)' } }}
           >
             Cancel
           </Button>

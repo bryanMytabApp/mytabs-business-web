@@ -165,22 +165,22 @@ const LoyaltyLiveDashboard = () => {
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
         <LoyaltyOutlinedIcon sx={{ color: ACCENT, fontSize: 26 }} />
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Loyalty &amp; Rewards
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#EDE9FE",
-            color: isClosed ? "#DC2626" : "#6D28D9",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #6D28D9 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
           }}
         />
         {isClosed && (
-          <Typography sx={{ fontSize: 13, color: "#6B7280" }} data-testid="closed-indicator">
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }} data-testid="closed-indicator">
             This experience is closed. Final metrics below.
           </Typography>
         )}
@@ -190,28 +190,28 @@ const LoyaltyLiveDashboard = () => {
       <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
         <Box
           data-testid="total-points-issued"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#EDE9FE", minWidth: 160 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 160 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Points Issued</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Points Issued</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {totalPointsIssued.toLocaleString()}
           </Typography>
         </Box>
         <Box
           data-testid="total-points-redeemed"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 160 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 160 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Points Redeemed</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Points Redeemed</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {totalPointsRedeemed.toLocaleString()}
           </Typography>
         </Box>
         <Box
           data-testid="active-members"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 160 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 160 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Active Members</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Active Members</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {activeMembers.toLocaleString()}
           </Typography>
         </Box>
@@ -225,9 +225,9 @@ const LoyaltyLiveDashboard = () => {
 
       {/* Empty state (Requirement 11.8). */}
       {!hasActivity && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="empty-state">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="empty-state">
           <CardContent sx={{ p: 3, textAlign: "center" }}>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }}>
               No loyalty activity yet.
             </Typography>
           </CardContent>
@@ -239,11 +239,11 @@ const LoyaltyLiveDashboard = () => {
       {tiers.length > 0 && (
         <Card
           elevation={0}
-          sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+          sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
           data-testid="tier-distribution"
         >
           <CardContent sx={{ p: 3 }}>
-            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 2 }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
               Tier Distribution
             </Typography>
             <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
@@ -252,10 +252,10 @@ const LoyaltyLiveDashboard = () => {
                   key={tier.tierId ?? `no-tier-${idx}`}
                   data-testid={`tier-${tier.tierId ?? "none"}`}
                 >
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>
                     {tier.tierName}
                   </Typography>
-                  <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+                  <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
                     {tier.memberCount.toLocaleString()}
                   </Typography>
                 </Box>
@@ -272,14 +272,14 @@ const LoyaltyLiveDashboard = () => {
           <Card
             key={reward.rewardId || idx}
             elevation={0}
-            sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+            sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
             data-testid={`reward-card-${reward.rewardId || idx}`}
           >
             <CardContent sx={{ p: 3 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5, flexWrap: "wrap" }}>
                 <CardGiftcardOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
                 <Box sx={{ flex: 1, minWidth: 160 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
                     {reward.rewardLabel || `Reward ${idx + 1}`}
                   </Typography>
                 </Box>
@@ -287,18 +287,18 @@ const LoyaltyLiveDashboard = () => {
 
               <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Redeemed</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Redeemed</Typography>
                   <Typography
-                    sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                    sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     data-testid={`reward-redeemed-${reward.rewardId || idx}`}
                   >
                     {redemptionCount.toLocaleString()}
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Remaining</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Remaining</Typography>
                   <Typography
-                    sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                    sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     data-testid={`reward-remaining-${reward.rewardId || idx}`}
                   >
                     {renderRemaining(reward.remainingInventory)}

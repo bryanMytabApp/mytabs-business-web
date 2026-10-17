@@ -7,7 +7,7 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '12px 0',
-    borderBottom: '1px solid #F9FAFB',
+    borderBottom: '1px solid var(--ktd-line, #F9FAFB)',
     '&:last-child': {
       borderBottom: 'none',
     },
@@ -18,17 +18,17 @@ const styles = {
   label: {
     fontSize: '14px',
     fontWeight: 500,
-    color: '#111827',
+    color: 'var(--ktd-ink, #111827)',
   },
   description: {
     fontSize: '12px',
-    color: '#6B7280',
+    color: 'var(--ktd-ink-soft, #6B7280)',
     marginTop: '2px',
   },
   switch: {
     marginLeft: '16px',
     '& .MuiSwitch-switchBase.Mui-checked': {
-      color: '#4F46E5',
+      color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)',
     },
     '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
       backgroundColor: '#4F46E5',

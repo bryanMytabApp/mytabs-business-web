@@ -162,7 +162,7 @@ const ServicesPanel = ({ open, onClose }) => {
         </div>
 
         <div className={styles.searchContainer}>
-          <SearchIcon fontSize="small" sx={{ color: "#8F8F8F" }} />
+          <SearchIcon fontSize="small" sx={{ color: "var(--ktd-ink-mute, #8F8F8F)" }} />
           <input
             className={styles.searchInput}
             placeholder="Search services..."

@@ -58,9 +58,9 @@ const MTBMenuActions = ({ row, callback}) => {
         id="long-button"
         variant="outlined"
         sx={{
-          backgroundColor: '#FCFCFC',
-          color: '#676565',
-          border: '1px solid #D3D3D3'
+          backgroundColor: 'var(--ktd-panel, #FCFCFC)',
+          color: 'var(--ktd-ink-soft, #676565)',
+          border: '1px solid var(--ktd-line, #D3D3D3)'
         }}
         onClick={(e) => handleClick(e, row)}
         deleteIcon={<KeyboardArrowDownIcon />}

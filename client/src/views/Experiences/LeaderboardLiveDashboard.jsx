@@ -154,7 +154,7 @@ const LeaderboardLiveDashboard = () => {
       {/* Header (Requirement 9.1). */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
         <LeaderboardOutlinedIcon sx={{ color: ACCENT, fontSize: 26 }} />
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           {stats?.experienceName || "Leaderboard"}
         </Typography>
         <Chip
@@ -162,8 +162,8 @@ const LeaderboardLiveDashboard = () => {
           size="small"
           data-testid="state-chip"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#DCFCE7",
-            color: isClosed ? "#DC2626" : "#15803D",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #DCFCE7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #15803D var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -175,8 +175,8 @@ const LeaderboardLiveDashboard = () => {
             size="small"
             data-testid="manual-mode-chip"
             sx={{
-              background: "#F3F4F6",
-              color: "#374151",
+              background: "var(--ktd-bg, #F3F4F6)",
+              color: "var(--ktd-ink, #374151)",
               fontWeight: 700,
               fontSize: 11,
               height: 22,
@@ -184,7 +184,7 @@ const LeaderboardLiveDashboard = () => {
           />
         )}
         {isClosed && (
-          <Typography sx={{ fontSize: 13, color: "#6B7280" }} data-testid="closed-indicator">
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }} data-testid="closed-indicator">
             This leaderboard is closed. Final standings below.
           </Typography>
         )}
@@ -206,9 +206,9 @@ const LeaderboardLiveDashboard = () => {
 
       {/* Empty state — zero accepted contributions (Requirement 9.6). */}
       {!hasStandings && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="empty-standings">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="empty-standings">
           <CardContent sx={{ p: 3, textAlign: "center" }}>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }}>
               No standings yet. Accepted point contributions will appear here.
             </Typography>
           </CardContent>
@@ -219,11 +219,11 @@ const LeaderboardLiveDashboard = () => {
       {hasStandings && (
         <Card
           elevation={0}
-          sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+          sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
           data-testid="standings"
         >
           <CardContent sx={{ p: 3 }}>
-            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 2 }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
               Standings
             </Typography>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
@@ -240,8 +240,8 @@ const LeaderboardLiveDashboard = () => {
                     data-testid={`standings-row-${attendeeId}`}
                     sx={{
                       borderRadius: 2,
-                      border: medal ? `1px solid ${medal}` : "1px solid #F0F0F0",
-                      background: medal ? `${medal}1A` : "#FFFFFF",
+                      border: medal ? `1px solid ${medal}` : "1px solid var(--ktd-line, #F0F0F0)",
+                      background: medal ? `${medal}1A` : "var(--ktd-panel, #FFFFFF)",
                       overflow: "hidden",
                     }}
                   >
@@ -263,17 +263,17 @@ const LeaderboardLiveDashboard = () => {
                         }}
                       >
                         {medal && <EmojiEventsOutlinedIcon sx={{ color: medal, fontSize: 18 }} />}
-                        <Typography sx={{ fontSize: 16, fontWeight: 800, color: medal || "#6B7280" }}>
+                        <Typography sx={{ fontSize: 16, fontWeight: 800, color: medal || "var(--ktd-ink-soft, #6B7280)" }}>
                           #{rank}
                         </Typography>
                       </Box>
                       <Box sx={{ flex: 1, minWidth: 140 }}>
-                        <Typography sx={{ fontSize: 14, color: "#1D1B20", fontWeight: 600 }}>
+                        <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #1D1B20)", fontWeight: 600 }}>
                           {entry.attendeeId || "(unknown attendee)"}
                         </Typography>
                       </Box>
                       <Typography
-                        sx={{ fontSize: 14, fontWeight: 800, color: "#1D1B20" }}
+                        sx={{ fontSize: 14, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                         data-testid={`combined-score-${attendeeId}`}
                       >
                         {num(entry.combinedScore).toLocaleString()} pts
@@ -310,13 +310,13 @@ const LeaderboardLiveDashboard = () => {
                                 justifyContent: "space-between",
                                 gap: 2,
                                 py: 0.5,
-                                borderTop: "1px solid #F0F0F0",
+                                borderTop: "1px solid var(--ktd-line, #F0F0F0)",
                               }}
                             >
-                              <Typography sx={{ fontSize: 13, color: "#6B7280" }}>
+                              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}>
                                 {source.sourceExperienceId || "(unknown source)"}
                               </Typography>
-                              <Typography sx={{ fontSize: 13, fontWeight: 700, color: "#1D1B20" }}>
+                              <Typography sx={{ fontSize: 13, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
                                 {num(source.weightedSourceScore).toLocaleString()} pts
                               </Typography>
                             </Box>

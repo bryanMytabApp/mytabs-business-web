@@ -2,9 +2,13 @@ import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
+// getInstance (engagement code) and getDrawings (winners) load alongside the analytics.
+// Plain functions, because CRA resets jest.fn() implementations before each test.
 jest.mock("../../services/experienceService", () => ({
   getAnalytics: jest.fn(),
   exportAnalytics: jest.fn(),
+  getInstance: () => Promise.resolve({ data: { data: { engagementCode: "ENG-1" } } }),
+  getDrawings: () => Promise.resolve({ data: { data: [] } }),
 }));
 
 // Mock recharts to avoid rendering issues in test environment

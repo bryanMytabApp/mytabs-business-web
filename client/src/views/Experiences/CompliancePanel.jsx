@@ -145,7 +145,7 @@ const CompliancePanel = () => {
           variant="h5"
           sx={{
             fontWeight: 800,
-            color: "#1D1B20",
+            color: "var(--ktd-ink, #1D1B20)",
             fontSize: { xs: "1.25rem", md: "1.5rem" },
           }}
         >
@@ -154,7 +154,7 @@ const CompliancePanel = () => {
           />
           Compliance
         </Typography>
-        <Typography sx={{ color: "#71727A", fontSize: 14, mt: 0.5 }}>
+        <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mt: 0.5 }}>
           Verify jurisdictional compliance for this raffle and acknowledge any
           restrictions before proceeding.
         </Typography>
@@ -183,11 +183,11 @@ const CompliancePanel = () => {
       {/* Jurisdiction Selection */}
       <Paper
         elevation={0}
-        sx={{ p: 3, borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}
+        sx={{ p: 3, borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}
       >
         <Typography
           variant="subtitle1"
-          sx={{ fontWeight: 700, mb: 2, color: "#1D1B20" }}
+          sx={{ fontWeight: 700, mb: 2, color: "var(--ktd-ink, #1D1B20)" }}
         >
           Jurisdiction Selection
         </Typography>
@@ -277,11 +277,11 @@ const CompliancePanel = () => {
       {validationResult && (
         <Paper
           elevation={0}
-          sx={{ p: 3, borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}
+          sx={{ p: 3, borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}
         >
           <Typography
             variant="subtitle1"
-            sx={{ fontWeight: 700, mb: 2, color: "#1D1B20" }}
+            sx={{ fontWeight: 700, mb: 2, color: "var(--ktd-ink, #1D1B20)" }}
           >
             Compliance Status
           </Typography>
@@ -291,7 +291,7 @@ const CompliancePanel = () => {
             {isCompliant && (
               <>
                 <CheckCircleIcon sx={{ color: "#4CAF50", fontSize: 28 }} />
-                <Typography sx={{ fontWeight: 700, fontSize: 15, color: "#2E7D32" }}>
+                <Typography sx={{ fontWeight: 700, fontSize: 15, color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" }}>
                   Compliant
                 </Typography>
               </>
@@ -306,8 +306,8 @@ const CompliancePanel = () => {
             )}
             {!isCompliant && !isRestricted && validationResult.status && (
               <>
-                <WarningAmberIcon sx={{ color: "#9E9E9E", fontSize: 28 }} />
-                <Typography sx={{ fontWeight: 700, fontSize: 15, color: "#616161" }}>
+                <WarningAmberIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 28 }} />
+                <Typography sx={{ fontWeight: 700, fontSize: 15, color: "var(--ktd-ink-soft, #616161)" }}>
                   {validationResult.status}
                 </Typography>
               </>
@@ -324,8 +324,8 @@ const CompliancePanel = () => {
                 mb: 2,
                 fontWeight: 600,
                 fontSize: 12,
-                background: "#E8F5E9",
-                color: "#2E7D32",
+                background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+                color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
               }}
             />
           )}
@@ -334,7 +334,7 @@ const CompliancePanel = () => {
           {hasWarnings && (
             <Box sx={{ mb: 2 }}>
               <Typography
-                sx={{ fontWeight: 600, fontSize: 13, color: "#71727A", mb: 1 }}
+                sx={{ fontWeight: 600, fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 1 }}
               >
                 Compliance Warnings:
               </Typography>
@@ -355,7 +355,7 @@ const CompliancePanel = () => {
             <Box sx={{ mb: 2 }}>
               <Divider sx={{ my: 2 }} />
               <Typography
-                sx={{ fontWeight: 600, fontSize: 13, color: "#71727A", mb: 1 }}
+                sx={{ fontWeight: 600, fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 1 }}
               >
                 Required Disclosures for Attendees:
               </Typography>
@@ -365,12 +365,12 @@ const CompliancePanel = () => {
                   sx={{
                     p: 1.5,
                     mb: 1,
-                    background: "#F5F5F5",
+                    background: "var(--ktd-bg, #F5F5F5)",
                     borderRadius: 2,
-                    border: "1px solid #E0E0E0",
+                    border: "1px solid var(--ktd-line, #E0E0E0)",
                   }}
                 >
-                  <Typography sx={{ fontSize: 13, color: "#424242" }}>
+                  <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #424242)" }}>
                     {disclosure}
                   </Typography>
                 </Box>
@@ -383,11 +383,11 @@ const CompliancePanel = () => {
             <Box sx={{ mt: 2 }}>
               <Divider sx={{ mb: 2 }} />
               <Typography
-                sx={{ fontWeight: 600, fontSize: 14, color: "#1D1B20", mb: 1.5 }}
+                sx={{ fontWeight: 600, fontSize: 14, color: "var(--ktd-ink, #1D1B20)", mb: 1.5 }}
               >
                 Acknowledgment Required
               </Typography>
-              <Typography sx={{ fontSize: 13, color: "#71727A", mb: 2 }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
                 You must acknowledge the compliance warnings above before this
                 raffle can proceed. Your acknowledgment will be recorded with your
                 identity and timestamp for audit purposes.
@@ -424,8 +424,8 @@ const CompliancePanel = () => {
                   borderRadius: 2,
                   "&:hover": { background: "#D4820F" },
                   "&.Mui-disabled": {
-                    background: "#E0E0E0",
-                    color: "#9E9E9E",
+                    background: "var(--ktd-raised, #E0E0E0)",
+                    color: "var(--ktd-ink-mute, #9E9E9E)",
                   },
                 }}
               >

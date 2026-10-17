@@ -338,8 +338,8 @@ const PayoutsSection = () => {
   const statusCard = (
     <Box
       sx={{
-        backgroundColor: '#FFFFFF',
-        border: '1px solid #EEF0F3',
+        backgroundColor: 'var(--ktd-panel, #FFFFFF)',
+        border: '1px solid var(--ktd-line, #EEF0F3)',
         borderRadius: '16px',
         padding: '20px',
         boxShadow: '0 1px 2px rgba(16,24,40,0.04)',
@@ -347,8 +347,8 @@ const PayoutsSection = () => {
       data-testid="payout-status-card"
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: '10px', mb: 1.5 }}>
-        <AccountBalanceOutlinedIcon sx={{ color: '#4F46E5', fontSize: '22px' }} />
-        <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827' }}>
+        <AccountBalanceOutlinedIcon sx={{ color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontSize: '22px' }} />
+        <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
           Payout status
         </Typography>
       </Box>
@@ -369,7 +369,7 @@ const PayoutsSection = () => {
         data-testid={`payout-status-chip-${currentStatus}`}
       />
 
-      <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+      <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
         {currentStatus === 'enabled'
           ? 'Bank account connected'
           : currentStatus === 'none'
@@ -379,14 +379,14 @@ const PayoutsSection = () => {
 
       {/* Org-managed note for a child business (read-only). */}
       {orgManaged && (
-        <Typography sx={{ fontSize: '12px', color: '#6B7280', mt: 2 }} data-testid="payout-org-managed-note">
+        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mt: 2 }} data-testid="payout-org-managed-note">
           Managed by your organization.
         </Typography>
       )}
 
       {/* Org owner note: this account covers all child businesses. */}
       {isOrgOwner && (
-        <Typography sx={{ fontSize: '12px', color: '#6B7280', mt: 2 }} data-testid="payout-org-owner-note">
+        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mt: 2 }} data-testid="payout-org-owner-note">
           Applies to all businesses in your organization.
         </Typography>
       )}
@@ -424,7 +424,7 @@ const PayoutsSection = () => {
           fullWidth
           onClick={() => setResetDialogOpen(true)}
           disabled={resetting || starting}
-          startIcon={resetting ? <CircularProgress size={14} sx={{ color: '#DC2626' }} /> : null}
+          startIcon={resetting ? <CircularProgress size={14} sx={{ color: 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)' }} /> : null}
           sx={{
             mt: 2,
             textTransform: 'none',
@@ -432,9 +432,9 @@ const PayoutsSection = () => {
             fontSize: '13px',
             borderRadius: '8px',
             padding: '8px 14px',
-            color: '#DC2626',
+            color: 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)',
             borderColor: '#FCA5A5',
-            '&:hover': { backgroundColor: '#FEF2F2', borderColor: '#EF4444' },
+            '&:hover': { backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderColor: '#EF4444' },
           }}
           data-testid="payout-reset-button"
         >
@@ -442,7 +442,7 @@ const PayoutsSection = () => {
         </Button>
       )}
 
-      <Typography sx={{ fontSize: '12px', color: '#9CA3AF', mt: 2 }}>
+      <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)', mt: 2 }}>
         Banking details are collected securely by our third-party banking system inside
         this page. My Tabs never sees your raw bank information.
       </Typography>
@@ -456,9 +456,9 @@ const PayoutsSection = () => {
       icon={<WarningAmberIcon />}
       sx={{
         borderRadius: '10px',
-        backgroundColor: '#FFFBEB',
-        border: '1px solid #FDE68A',
-        '& .MuiAlert-message': { fontSize: '14px', color: '#92400E' },
+        backgroundColor: 'color-mix(in srgb, #FFFBEB var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
+        border: '1px solid color-mix(in srgb, #FDE68A var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
+        '& .MuiAlert-message': { fontSize: '14px', color: 'color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)' },
       }}
       data-testid="payout-status-error"
     >
@@ -482,7 +482,7 @@ const PayoutsSection = () => {
       </ConnectComponentsProvider>
       <Button
         onClick={handleOnboardingExit}
-        sx={{ mt: 2, textTransform: 'none', fontSize: '13px', color: '#6B7280' }}
+        sx={{ mt: 2, textTransform: 'none', fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}
         data-testid="payout-onboarding-close"
       >
         Close
@@ -491,7 +491,7 @@ const PayoutsSection = () => {
   ) : orgManaged ? (
     // Child business under an organization: payouts are managed at the org level.
     <Box data-testid="payout-org-managed">
-      <Typography sx={{ fontSize: '14px', color: '#374151', mb: 2 }}>
+      <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)', mb: 2 }}>
         Payouts for this business are managed by your organization. Revenue is paid out to
         the organization's connected bank account.
       </Typography>
@@ -502,19 +502,19 @@ const PayoutsSection = () => {
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
-            backgroundColor: '#FAFBFC',
-            border: '1px solid #EEF0F3',
+            backgroundColor: 'var(--ktd-bg, #FAFBFC)',
+            border: '1px solid var(--ktd-line, #EEF0F3)',
             borderRadius: '10px',
             padding: '14px 16px',
           }}
           data-testid="payout-bank-details"
         >
-          <AccountBalanceOutlinedIcon sx={{ color: '#4F46E5', fontSize: '22px' }} />
+          <AccountBalanceOutlinedIcon sx={{ color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontSize: '22px' }} />
           <Box sx={{ minWidth: 0 }}>
-            <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827' }}>
+            <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
               {status.bankAccount.bankName || 'Bank account'}
             </Typography>
-            <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
               {status.bankAccount.last4 ? `Account ending in ${status.bankAccount.last4}` : 'Connected'}
             </Typography>
           </Box>
@@ -530,16 +530,16 @@ const PayoutsSection = () => {
             display: 'flex',
             alignItems: 'flex-start',
             gap: '10px',
-            backgroundColor: '#EEF2FF',
-            border: '1px solid #C7D2FE',
+            backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
+            border: '1px solid color-mix(in srgb, #C7D2FE var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
             borderRadius: '10px',
             padding: '12px 14px',
             mb: 2,
           }}
           data-testid="payout-org-owner-banner"
         >
-          <ApartmentOutlinedIcon sx={{ color: '#4F46E5', fontSize: '20px', mt: '1px' }} />
-          <Typography sx={{ fontSize: '13px', color: '#3730A3' }}>
+          <ApartmentOutlinedIcon sx={{ color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontSize: '20px', mt: '1px' }} />
+          <Typography sx={{ fontSize: '13px', color: 'color-mix(in srgb, #3730A3 var(--ktd-text-mix, 100%), #fff)' }}>
             This is your organization's bank account. Payouts set up here apply to your
             organization and <strong>all of its businesses</strong> — you only need to set
             this up once.
@@ -547,7 +547,7 @@ const PayoutsSection = () => {
         </Box>
       )}
 
-      <Typography sx={{ fontSize: '14px', color: '#374151', mb: 2 }} data-testid="payout-next-step">
+      <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)', mb: 2 }} data-testid="payout-next-step">
         {meta.nextStep}
       </Typography>
 
@@ -558,17 +558,17 @@ const PayoutsSection = () => {
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
-            backgroundColor: '#FAFBFC',
-            border: '1px solid #EEF0F3',
+            backgroundColor: 'var(--ktd-bg, #FAFBFC)',
+            border: '1px solid var(--ktd-line, #EEF0F3)',
             borderRadius: '10px',
             padding: '14px 16px',
             mb: 2,
           }}
           data-testid="payout-bank-details"
         >
-          <AccountBalanceOutlinedIcon sx={{ color: '#4F46E5', fontSize: '22px' }} />
+          <AccountBalanceOutlinedIcon sx={{ color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontSize: '22px' }} />
           <Box sx={{ minWidth: 0 }}>
-            <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827' }}>
+            <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
               {status.bankAccount.bankName || 'Bank account'}
               {status.bankAccount.currency ? (
                 <Box
@@ -577,8 +577,8 @@ const PayoutsSection = () => {
                     ml: 1,
                     fontSize: '11px',
                     fontWeight: 600,
-                    color: '#6B7280',
-                    backgroundColor: '#F3F4F6',
+                    color: 'var(--ktd-ink-soft, #6B7280)',
+                    backgroundColor: 'var(--ktd-bg, #F3F4F6)',
                     borderRadius: '6px',
                     padding: '2px 6px',
                     textTransform: 'uppercase',
@@ -588,7 +588,7 @@ const PayoutsSection = () => {
                 </Box>
               ) : null}
             </Typography>
-            <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
               {status.bankAccount.last4
                 ? `Account ending in ${status.bankAccount.last4}`
                 : 'Connected'}
@@ -600,7 +600,7 @@ const PayoutsSection = () => {
       {/* Payout history (journal-derived) — shown once payouts are active. */}
       {currentStatus === 'enabled' && history && (
         <Box sx={{ mt: 3 }} data-testid="payout-history">
-          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827', mb: 1.5 }}>
+          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1.5 }}>
             Payout history
           </Typography>
 
@@ -608,23 +608,23 @@ const PayoutsSection = () => {
           {history.summary && (
             <Box sx={{ display: 'flex', gap: '12px', flexWrap: 'wrap', mb: 2 }}>
               <Box
-                sx={{ flex: '1 1 140px', backgroundColor: '#F5F3FF', borderRadius: '10px', padding: '12px 14px' }}
+                sx={{ flex: '1 1 140px', backgroundColor: 'color-mix(in srgb, #F5F3FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '10px', padding: '12px 14px' }}
                 data-testid="payout-outstanding"
               >
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>Available to pay out</Typography>
-                <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#4F46E5' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Available to pay out</Typography>
+                <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }}>
                   {formatCents(history.summary.outstandingPayableCents, history.summary.currency)}
                 </Typography>
               </Box>
-              <Box sx={{ flex: '1 1 140px', backgroundColor: '#FAFBFC', borderRadius: '10px', padding: '12px 14px' }}>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>Lifetime earned</Typography>
-                <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827' }}>
+              <Box sx={{ flex: '1 1 140px', backgroundColor: 'var(--ktd-bg, #FAFBFC)', borderRadius: '10px', padding: '12px 14px' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Lifetime earned</Typography>
+                <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>
                   {formatCents(history.summary.lifetimeEarnedCents, history.summary.currency)}
                 </Typography>
               </Box>
-              <Box sx={{ flex: '1 1 140px', backgroundColor: '#FAFBFC', borderRadius: '10px', padding: '12px 14px' }}>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>Paid out</Typography>
-                <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#111827' }}>
+              <Box sx={{ flex: '1 1 140px', backgroundColor: 'var(--ktd-bg, #FAFBFC)', borderRadius: '10px', padding: '12px 14px' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>Paid out</Typography>
+                <Typography sx={{ fontSize: '18px', fontWeight: 700, color: 'var(--ktd-ink, #111827)' }}>
                   {formatCents(history.summary.lifetimePaidOutCents, history.summary.currency)}
                 </Typography>
               </Box>
@@ -633,7 +633,7 @@ const PayoutsSection = () => {
 
           {/* Rows */}
           {history.rows && history.rows.length > 0 ? (
-            <Box sx={{ border: '1px solid #EEF0F3', borderRadius: '10px', overflow: 'hidden' }}>
+            <Box sx={{ border: '1px solid var(--ktd-line, #EEF0F3)', borderRadius: '10px', overflow: 'hidden' }}>
               {history.rows.map((row) => (
                 <Box
                   key={row.transactionId}
@@ -643,15 +643,15 @@ const PayoutsSection = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '12px 14px',
-                    borderBottom: '1px solid #F3F4F6',
+                    borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
                     '&:last-child': { borderBottom: 'none' },
                   }}
                 >
                   <Box sx={{ minWidth: 0 }}>
-                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827' }}>
+                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
                       {row.type === 'SALE' ? 'Ticket sale' : row.type}
                     </Typography>
-                    <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>
+                    <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
                       {formatDate(row.effectiveAt)}
                     </Typography>
                   </Box>
@@ -659,7 +659,7 @@ const PayoutsSection = () => {
                     sx={{
                       fontSize: '14px',
                       fontWeight: 600,
-                      color: row.organizerAmountCents >= 0 ? '#059669' : '#DC2626',
+                      color: row.organizerAmountCents >= 0 ? '#059669' : 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)',
                     }}
                   >
                     {row.organizerAmountCents >= 0 ? '+' : ''}
@@ -670,7 +670,7 @@ const PayoutsSection = () => {
             </Box>
           ) : (
             <Typography
-              sx={{ fontSize: '13px', color: '#9CA3AF', py: 2 }}
+              sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)', py: 2 }}
               data-testid="payout-history-empty"
             >
               No payouts yet. Once you sell tickets, your payout activity will appear here.
@@ -697,9 +697,9 @@ const PayoutsSection = () => {
           icon={<WarningAmberIcon />}
           sx={{
             borderRadius: '10px',
-            backgroundColor: '#FFFBEB',
-            border: '1px solid #FDE68A',
-            '& .MuiAlert-message': { fontSize: '14px', color: '#92400E' },
+            backgroundColor: 'color-mix(in srgb, #FFFBEB var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
+            border: '1px solid color-mix(in srgb, #FDE68A var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))',
+            '& .MuiAlert-message': { fontSize: '14px', color: 'color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)' },
           }}
           data-testid="event-payouts-error"
         >
@@ -707,11 +707,11 @@ const PayoutsSection = () => {
         </Alert>
       ) : eventPayoutsLoading ? (
         <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }} data-testid="event-payouts-loading">
-          <CircularProgress size={22} sx={{ color: '#4F46E5' }} />
+          <CircularProgress size={22} sx={{ color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }} />
         </Box>
       ) : events.length === 0 ? (
         <Typography
-          sx={{ fontSize: '13px', color: '#9CA3AF', py: 2 }}
+          sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)', py: 2 }}
           data-testid="event-payouts-empty"
         >
           No event payouts yet. Once you sell tickets, each event's payout will appear here
@@ -719,7 +719,7 @@ const PayoutsSection = () => {
         </Typography>
       ) : (
         <Box
-          sx={{ border: '1px solid #EEF0F3', borderRadius: '10px', overflow: 'hidden' }}
+          sx={{ border: '1px solid var(--ktd-line, #EEF0F3)', borderRadius: '10px', overflow: 'hidden' }}
           data-testid="event-payouts-table"
         >
           {/* Header row */}
@@ -729,14 +729,14 @@ const PayoutsSection = () => {
               alignItems: 'center',
               gap: '12px',
               padding: '10px 14px',
-              backgroundColor: '#FAFBFC',
-              borderBottom: '1px solid #EEF0F3',
+              backgroundColor: 'var(--ktd-bg, #FAFBFC)',
+              borderBottom: '1px solid var(--ktd-line, #EEF0F3)',
             }}
           >
-            <Typography sx={{ flex: 2, fontSize: '12px', fontWeight: 600, color: '#6B7280' }}>Event</Typography>
-            <Typography sx={{ flex: 1, fontSize: '12px', fontWeight: 600, color: '#6B7280' }}>Release date</Typography>
-            <Typography sx={{ flex: 1, fontSize: '12px', fontWeight: 600, color: '#6B7280' }}>Status</Typography>
-            <Typography sx={{ flex: 1, fontSize: '12px', fontWeight: 600, color: '#6B7280', textAlign: 'right' }}>Net</Typography>
+            <Typography sx={{ flex: 2, fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink-soft, #6B7280)' }}>Event</Typography>
+            <Typography sx={{ flex: 1, fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink-soft, #6B7280)' }}>Release date</Typography>
+            <Typography sx={{ flex: 1, fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink-soft, #6B7280)' }}>Status</Typography>
+            <Typography sx={{ flex: 1, fontSize: '12px', fontWeight: 600, color: 'var(--ktd-ink-soft, #6B7280)', textAlign: 'right' }}>Net</Typography>
           </Box>
 
           {events.map((ev) => {
@@ -751,22 +751,22 @@ const PayoutsSection = () => {
                   alignItems: 'center',
                   gap: '12px',
                   padding: '12px 14px',
-                  borderBottom: '1px solid #F3F4F6',
+                  borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
                   '&:last-child': { borderBottom: 'none' },
                 }}
               >
                 {/* Event name + date */}
                 <Box sx={{ flex: 2, minWidth: 0 }}>
-                  <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827' }}>
+                  <Typography sx={{ fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
                     {ev.eventName || 'Event'}
                   </Typography>
-                  <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>
+                  <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
                     {formatDate(ev.eventDate)}
                   </Typography>
                 </Box>
 
                 {/* Release date */}
-                <Typography sx={{ flex: 1, fontSize: '13px', color: '#374151' }}>
+                <Typography sx={{ flex: 1, fontSize: '13px', color: 'var(--ktd-ink, #374151)' }}>
                   {formatDate(ev.releaseDate)}
                 </Typography>
 
@@ -802,7 +802,7 @@ const PayoutsSection = () => {
                 </Box>
 
                 {/* Net */}
-                <Typography sx={{ flex: 1, fontSize: '14px', fontWeight: 600, color: '#111827', textAlign: 'right' }}>
+                <Typography sx={{ flex: 1, fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', textAlign: 'right' }}>
                   {formatCents(netCents, eventPayouts?.currency)}
                 </Typography>
               </Box>
@@ -856,14 +856,14 @@ const PayoutsSection = () => {
             fontFamily: 'Outfit, sans-serif',
             fontSize: '18px',
             fontWeight: 600,
-            color: '#111827',
+            color: 'var(--ktd-ink, #111827)',
             padding: '20px 24px 8px',
           }}
         >
           Reset payouts
         </DialogTitle>
         <DialogContent sx={{ padding: '12px 24px' }}>
-          <Typography sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: '#6B7280' }}>
+          <Typography sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Are you sure you want to reset payouts? This releases the connected bank account
             for this business and starts setup over.
           </Typography>
@@ -878,9 +878,9 @@ const PayoutsSection = () => {
               fontSize: '14px',
               borderRadius: '8px',
               padding: '8px 20px',
-              color: '#6B7280',
-              borderColor: '#E5E7EB',
-              '&:hover': { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB' },
+              color: 'var(--ktd-ink-soft, #6B7280)',
+              borderColor: 'var(--ktd-line, #E5E7EB)',
+              '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderColor: 'var(--ktd-line, #D1D5DB)' },
             }}
             data-testid="payout-reset-cancel"
           >
@@ -920,7 +920,7 @@ const PayoutsSection = () => {
           mb: 3,
           minHeight: '40px',
           '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: '14px', minHeight: '40px' },
-          '& .Mui-selected': { color: '#4F46E5 !important' },
+          '& .Mui-selected': { color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff) !important' },
           '& .MuiTabs-indicator': { backgroundColor: '#4F46E5' },
         }}
       >

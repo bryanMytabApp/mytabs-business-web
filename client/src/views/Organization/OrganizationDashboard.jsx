@@ -194,7 +194,7 @@ const OrganizationDashboard = () => {
 
           <div className={styles.headerRight}>
             {isOwnerOrAdmin && (
-              <span style={{ fontSize: 13, color: '#71727A', marginRight: 12, fontFamily: 'Outfit' }}>
+              <span style={{ fontSize: 13, color: 'var(--ktd-ink-soft, #71727A)', marginRight: 12, fontFamily: 'Outfit' }}>
                 {businessesUsed}/{businessLimit} businesses
               </span>
             )}
@@ -379,7 +379,7 @@ const OrganizationDashboard = () => {
                     <div className={styles.nodeInfo}>
                       <div className={styles.nodeName}>
                         <span
-                          style={{ cursor: 'pointer', color: '#1976D2', textDecoration: 'none' }}
+                          style={{ cursor: 'pointer', color: 'color-mix(in srgb, #1976D2 var(--ktd-text-mix, 100%), #fff)', textDecoration: 'none' }}
                           onClick={() => navigate(`/admin/my-business`)}
                         >
                           {biz.name}
@@ -451,7 +451,7 @@ const OrganizationDashboard = () => {
                   <tr key={biz.linkedBusinessId}>
                     <td>
                       <span
-                        style={{ cursor: 'pointer', color: '#1976D2' }}
+                        style={{ cursor: 'pointer', color: 'color-mix(in srgb, #1976D2 var(--ktd-text-mix, 100%), #fff)' }}
                         onClick={() => navigate(`/admin/my-business`)}
                       >
                         {biz.name}
@@ -483,7 +483,7 @@ const OrganizationDashboard = () => {
                 ))}
                 {filteredBusinesses.length === 0 && !rootMatchesSearch && (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", color: "#71727A", padding: 32 }}>
+                    <td colSpan={5} style={{ textAlign: "center", color: "var(--ktd-ink-soft, #71727A)", padding: 32 }}>
                       No results match your search.
                     </td>
                   </tr>
@@ -535,14 +535,14 @@ const OrganizationDashboard = () => {
             background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000,
           }} onClick={() => setDeleteModalOpen(false)}>
             <div style={{
-              background: '#fff', borderRadius: 16, padding: 32, width: 420, maxWidth: '90vw',
+              background: 'var(--ktd-panel, #fff)', borderRadius: 16, padding: 32, width: 420, maxWidth: '90vw',
               boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
             }} onClick={(e) => e.stopPropagation()}>
-              <h2 style={{ fontFamily: 'Outfit', fontSize: 20, fontWeight: 700, marginBottom: 8, color: '#D32F2F' }}>Delete Organization</h2>
-              <p style={{ fontFamily: 'Outfit', fontSize: 14, color: '#555', marginBottom: 8 }}>
+              <h2 style={{ fontFamily: 'Outfit', fontSize: 20, fontWeight: 700, marginBottom: 8, color: 'color-mix(in srgb, #D32F2F var(--ktd-text-mix, 100%), #fff)' }}>Delete Organization</h2>
+              <p style={{ fontFamily: 'Outfit', fontSize: 14, color: 'var(--ktd-ink-soft, #555)', marginBottom: 8 }}>
                 Are you sure you want to delete <strong>{org?.name || 'this organization'}</strong>?
               </p>
-              <p style={{ fontFamily: 'Outfit', fontSize: 13, color: '#71727A', marginBottom: 24 }}>
+              <p style={{ fontFamily: 'Outfit', fontSize: 13, color: 'var(--ktd-ink-soft, #71727A)', marginBottom: 24 }}>
                 This will unlink all businesses, remove all members, and cancel the subscription. This action cannot be undone.
               </p>
               {businesses.length > 0 && (
@@ -553,7 +553,7 @@ const OrganizationDashboard = () => {
                     onChange={(e) => setDeleteLinkedBusinesses(e.target.checked)}
                     style={{ marginTop: 3, width: 16, height: 16, accentColor: '#D32F2F' }}
                   />
-                  <span style={{ fontFamily: 'Outfit', fontSize: 13, color: '#555' }}>
+                  <span style={{ fontFamily: 'Outfit', fontSize: 13, color: 'var(--ktd-ink-soft, #555)' }}>
                     Also delete all linked businesses ({businesses.length}) that are not the primary payer account
                   </span>
                 </label>
@@ -561,7 +561,7 @@ const OrganizationDashboard = () => {
               <div style={{ display: 'flex', gap: 12 }}>
                 <button
                   onClick={() => setDeleteModalOpen(false)}
-                  style={{ flex: 1, padding: '12px', borderRadius: 50, border: '1px solid #E0E0E0', background: '#fff', fontFamily: 'Outfit', fontSize: 15, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '12px', borderRadius: 50, border: '1px solid var(--ktd-line, #E0E0E0)', background: 'var(--ktd-panel, #fff)', fontFamily: 'Outfit', fontSize: 15, cursor: 'pointer' }}
                 >
                   Cancel
                 </button>

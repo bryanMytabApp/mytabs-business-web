@@ -186,11 +186,11 @@ const FulfillmentManagement = () => {
         <Box>
           <Typography
             variant="h5"
-            sx={{ fontWeight: 800, color: "#1D1B20", fontSize: { xs: "1.25rem", md: "1.5rem" } }}
+            sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", fontSize: { xs: "1.25rem", md: "1.5rem" } }}
           >
             Fulfillment Management
           </Typography>
-          <Typography sx={{ color: "#71727A", fontSize: 14, mt: 0.5 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mt: 0.5 }}>
             Track and manage prize shipping and delivery status.
           </Typography>
         </Box>
@@ -244,7 +244,7 @@ const FulfillmentManagement = () => {
                   sx={{
                     fontWeight: 700,
                     fontSize: 13,
-                    color: "#1D1B20",
+                    color: "var(--ktd-ink, #1D1B20)",
                     textTransform: "uppercase",
                     letterSpacing: 0.5,
                   }}
@@ -281,12 +281,12 @@ const FulfillmentManagement = () => {
                     sx={{
                       p: 2,
                       textAlign: "center",
-                      border: "1.5px dashed #E0E0E0",
+                      border: "1.5px dashed var(--ktd-line, #E0E0E0)",
                       borderRadius: 2,
-                      background: "#FAFAFA",
+                      background: "var(--ktd-bg, #FAFAFA)",
                     }}
                   >
-                    <Typography sx={{ color: "#BDBDBD", fontSize: 12, fontWeight: 500 }}>
+                    <Typography sx={{ color: "var(--ktd-ink-mute, #BDBDBD)", fontSize: 12, fontWeight: 500 }}>
                       No items
                     </Typography>
                   </Box>
@@ -301,8 +301,8 @@ const FulfillmentManagement = () => {
                         variant="outlined"
                         sx={{
                           borderRadius: 2,
-                          borderColor: overdue ? "#E53935" : "#E8E8E8",
-                          background: overdue ? "#FFF5F5" : "#FFFFFF",
+                          borderColor: overdue ? "#E53935" : "var(--ktd-line, #E8E8E8)",
+                          background: overdue ? "var(--ktd-bg, #FFF5F5)" : "var(--ktd-panel, #FFFFFF)",
                           transition: "box-shadow 0.2s, border-color 0.2s",
                           "&:hover": {
                             boxShadow: "0 2px 12px rgba(0,0,0,0.08)",
@@ -317,7 +317,7 @@ const FulfillmentManagement = () => {
                               sx={{
                                 fontWeight: 700,
                                 fontSize: 13,
-                                color: "#1D1B20",
+                                color: "var(--ktd-ink, #1D1B20)",
                                 lineHeight: 1.3,
                               }}
                             >
@@ -325,7 +325,7 @@ const FulfillmentManagement = () => {
                             </Typography>
                             {overdue && (
                               <WarningAmberIcon
-                                sx={{ color: "#E53935", fontSize: 16 }}
+                                sx={{ color: "color-mix(in srgb, #E53935 var(--ktd-text-mix, 100%), #fff)", fontSize: 16 }}
                                 titleAccess="Overdue — more than 7 days in this status"
                               />
                             )}
@@ -335,7 +335,7 @@ const FulfillmentManagement = () => {
                           <Typography
                             sx={{
                               fontSize: 12,
-                              color: "#616161",
+                              color: "var(--ktd-ink-soft, #616161)",
                               mb: 1,
                               overflow: "hidden",
                               textOverflow: "ellipsis",
@@ -353,8 +353,8 @@ const FulfillmentManagement = () => {
                               fontSize: 10,
                               fontWeight: 600,
                               height: 18,
-                              background: overdue ? "#FFEBEE" : "#F5F5F5",
-                              color: overdue ? "#E53935" : "#757575",
+                              background: overdue ? "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #F5F5F5)",
+                              color: overdue ? "color-mix(in srgb, #E53935 var(--ktd-text-mix, 100%), #fff)" : "var(--ktd-ink-soft, #757575)",
                               mb: 1,
                             }}
                           />
@@ -363,7 +363,7 @@ const FulfillmentManagement = () => {
                           {(item.carrierName || item.trackingNumber) && (
                             <Box sx={{ mt: 0.5, mb: 1 }}>
                               {item.carrierName && (
-                                <Typography sx={{ fontSize: 11, color: "#9E9E9E" }}>
+                                <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)" }}>
                                   <LocalShippingIcon sx={{ fontSize: 12, mr: 0.5, verticalAlign: "middle" }} />
                                   {item.carrierName}
                                 </Typography>
@@ -372,7 +372,7 @@ const FulfillmentManagement = () => {
                                 <Typography
                                   sx={{
                                     fontSize: 11,
-                                    color: "#616161",
+                                    color: "var(--ktd-ink-soft, #616161)",
                                     fontFamily: "monospace",
                                     mt: 0.25,
                                   }}
@@ -428,13 +428,13 @@ const FulfillmentManagement = () => {
         <DialogContent>
           {selectedItem && (
             <Box sx={{ mb: 2 }}>
-              <Typography sx={{ fontSize: 13, color: "#71727A", mb: 0.5 }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 0.5 }}>
                 Winner: <strong>{selectedItem.winnerName || "Unknown"}</strong>
               </Typography>
-              <Typography sx={{ fontSize: 13, color: "#71727A" }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)" }}>
                 Prize: <strong>{selectedItem.prizeName || "—"}</strong>
               </Typography>
-              <Typography sx={{ fontSize: 12, color: "#9E9E9E", mt: 0.5 }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9E9E9E)", mt: 0.5 }}>
                 Current status:{" "}
                 <Chip
                   size="small"
@@ -496,7 +496,7 @@ const FulfillmentManagement = () => {
         <DialogActions sx={{ px: 3, pb: 2.5 }}>
           <Button
             onClick={handleCloseUpdateDialog}
-            sx={{ textTransform: "none", color: "#71727A", fontWeight: 600 }}
+            sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}
           >
             Cancel
           </Button>

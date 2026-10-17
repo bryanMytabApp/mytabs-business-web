@@ -111,7 +111,7 @@ const TaxOverrideModal = ({ open, onClose, orgId, business, onSuccess }) => {
         )}
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
-        <Button onClick={handleClose} sx={{ fontFamily: "Outfit", color: "#71727A" }}>
+        <Button onClick={handleClose} sx={{ fontFamily: "Outfit", color: "var(--ktd-ink-soft, #71727A)" }}>
           Cancel
         </Button>
         <Button

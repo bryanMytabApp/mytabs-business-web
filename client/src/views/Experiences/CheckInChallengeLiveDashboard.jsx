@@ -122,15 +122,15 @@ const CheckInChallengeLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 900, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Check-In Challenges
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#E8F5E9",
-            color: isClosed ? "#DC2626" : "#2E7D32",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -145,17 +145,17 @@ const CheckInChallengeLiveDashboard = () => {
       )}
 
       {/* Per-check-in-point counts (Requirement 12.1, 12.3, 12.8). */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="checkin-points">
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="checkin-points">
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
             <PlaceOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
               Check-In Points
             </Typography>
           </Box>
 
           {points.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14, py: 2 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, py: 2 }}>
               No check-in points configured yet.
             </Typography>
           ) : (
@@ -166,17 +166,17 @@ const CheckInChallengeLiveDashboard = () => {
               return (
                 <Box key={pt.pointId} sx={{ mb: 1.75 }} data-testid={`point-row-${pt.pointId}`}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                    <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#374151" }}>
+                    <Typography sx={{ fontSize: 14, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
                       {pt.label || pt.pointId}
                     </Typography>
                     <Typography
-                      sx={{ fontSize: 14, color: isZero ? "#9CA3AF" : "#6B7280", fontWeight: 700 }}
+                      sx={{ fontSize: 14, color: isZero ? "var(--ktd-ink-mute, #9CA3AF)" : "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}
                       data-testid={`point-count-${pt.pointId}`}
                     >
                       {count}
                     </Typography>
                   </Box>
-                  <Box sx={{ height: 10, borderRadius: 5, background: "#F3F4F6", overflow: "hidden" }}>
+                  <Box sx={{ height: 10, borderRadius: 5, background: "var(--ktd-bg, #F3F4F6)", overflow: "hidden" }}>
                     <Box
                       data-testid={`point-bar-${pt.pointId}`}
                       sx={{
@@ -190,7 +190,7 @@ const CheckInChallengeLiveDashboard = () => {
                   </Box>
                   {isZero && (
                     <Typography
-                      sx={{ fontSize: 12, color: "#9CA3AF", mt: 0.5 }}
+                      sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 0.5 }}
                       data-testid={`point-zero-${pt.pointId}`}
                     >
                       No check-ins yet
@@ -205,11 +205,11 @@ const CheckInChallengeLiveDashboard = () => {
 
       {/* Milestone completions (Requirement 12.4). */}
       {milestones.length > 0 && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="milestones">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="milestones">
           <CardContent sx={{ p: 3 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
               <CardGiftcardOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-              <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
                 Milestone Completions
               </Typography>
             </Box>
@@ -222,14 +222,14 @@ const CheckInChallengeLiveDashboard = () => {
                   alignItems: "center",
                   justifyContent: "space-between",
                   py: 1,
-                  borderBottom: "1px solid #F3F4F6",
+                  borderBottom: "1px solid var(--ktd-line, #F3F4F6)",
                 }}
               >
-                <Typography sx={{ fontSize: 14, color: "#374151" }}>
+                <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #374151)" }}>
                   {ms.rewardLabel || ms.id}
                 </Typography>
                 <Typography
-                  sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20" }}
+                  sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}
                   data-testid={`milestone-count-${ms.id}`}
                 >
                   {ms.grantedCount || 0} granted
@@ -242,16 +242,16 @@ const CheckInChallengeLiveDashboard = () => {
 
       {/* Leaderboard (Requirement 12.5, 12.6) — omitted when disabled. */}
       {showLeaderboard && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8" }} data-testid="leaderboard">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)" }} data-testid="leaderboard">
           <CardContent sx={{ p: 3 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
               <EmojiEventsOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-              <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
                 Leaderboard
               </Typography>
             </Box>
             {entries.length === 0 ? (
-              <Typography sx={{ color: "#9CA3AF", fontSize: 14, py: 1 }}>
+              <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, py: 1 }}>
                 No check-ins recorded yet.
               </Typography>
             ) : (
@@ -266,25 +266,25 @@ const CheckInChallengeLiveDashboard = () => {
                       alignItems: "center",
                       justifyContent: "space-between",
                       py: 1,
-                      borderBottom: "1px solid #F3F4F6",
+                      borderBottom: "1px solid var(--ktd-line, #F3F4F6)",
                     }}
                   >
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                       <Typography sx={{ fontWeight: 800, color: ACCENT, minWidth: 28 }}>
                         #{entry.rank}
                       </Typography>
-                      <Typography sx={{ fontSize: 14, color: "#374151" }}>
+                      <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #374151)" }}>
                         {entry.attendeeId}
                       </Typography>
                     </Box>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                      <Typography sx={{ fontSize: 13, color: "#6B7280" }}>
+                      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}>
                         {entry.checkInCount} check-in{entry.checkInCount === 1 ? "" : "s"}
                       </Typography>
-                      <Typography sx={{ fontSize: 13, color: "#6B7280" }}>
+                      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}>
                         {entry.milestonesGranted} milestone{entry.milestonesGranted === 1 ? "" : "s"}
                       </Typography>
-                      <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20" }}>
+                      <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
                         {entry.score} pts
                       </Typography>
                     </Box>

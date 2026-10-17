@@ -24,14 +24,14 @@ const StatTile = React.memo(({ label, value, testId }) => (
       minWidth: 120,
       p: 2,
       borderRadius: 3,
-      border: "1px solid #E8E8E8",
-      background: "#fff",
+      border: "1px solid var(--ktd-line, #E8E8E8)",
+      background: "var(--ktd-panel, #fff)",
     }}
   >
-    <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 700, textTransform: "uppercase" }}>
+    <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 700, textTransform: "uppercase" }}>
       {label}
     </Typography>
-    <Typography sx={{ fontSize: 24, fontWeight: 800, color: "#1D1B20" }} data-testid={testId}>
+    <Typography sx={{ fontSize: 24, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }} data-testid={testId}>
       {value}
     </Typography>
   </Box>
@@ -52,11 +52,11 @@ const TierCard = React.memo(({ tier }) => {
     <Card
       elevation={0}
       data-testid={`tier-card-${tier.tierId}`}
-      sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+      sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
     >
       <CardContent sx={{ p: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, mb: 1.5 }}>
-          <Typography sx={{ fontWeight: 700, fontSize: 15, color: "#1D1B20" }} data-testid={`tier-label-${tier.tierId}`}>
+          <Typography sx={{ fontWeight: 700, fontSize: 15, color: "var(--ktd-ink, #1D1B20)" }} data-testid={`tier-label-${tier.tierId}`}>
             {tier.prizeLabel || tier.tierId}
           </Typography>
           {soldOut && (
@@ -64,14 +64,14 @@ const TierCard = React.memo(({ tier }) => {
               label="Sold out"
               size="small"
               data-testid={`tier-soldout-${tier.tierId}`}
-              sx={{ background: "#FEE2E2", color: "#DC2626", fontWeight: 700, fontSize: 11, height: 22 }}
+              sx={{ background: "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)", fontWeight: 700, fontSize: 11, height: 22 }}
             />
           )}
         </Box>
 
         <Box sx={{ display: "flex", gap: 3 }}>
           <Box>
-            <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 700, textTransform: "uppercase" }}>
+            <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 700, textTransform: "uppercase" }}>
               Awards
             </Typography>
             <Typography sx={{ fontSize: 20, fontWeight: 800, color: ACCENT }} data-testid={`tier-awards-${tier.tierId}`}>
@@ -79,18 +79,18 @@ const TierCard = React.memo(({ tier }) => {
             </Typography>
           </Box>
           <Box>
-            <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 700, textTransform: "uppercase" }}>
+            <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 700, textTransform: "uppercase" }}>
               Remaining
             </Typography>
-            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "#1D1B20" }} data-testid={`tier-remaining-${tier.tierId}`}>
+            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }} data-testid={`tier-remaining-${tier.tierId}`}>
               {remaining}
             </Typography>
           </Box>
           <Box>
-            <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 700, textTransform: "uppercase" }}>
+            <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 700, textTransform: "uppercase" }}>
               Quantity
             </Typography>
-            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "#6B7280" }}>
+            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "var(--ktd-ink-soft, #6B7280)" }}>
               {tier.prizeQuantity ?? 0}
             </Typography>
           </Box>
@@ -186,7 +186,7 @@ const InstantWinLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 800, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }} data-testid="instantwin-title">
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }} data-testid="instantwin-title">
           Instant Win
         </Typography>
         <Chip
@@ -194,8 +194,8 @@ const InstantWinLiveDashboard = () => {
           size="small"
           data-testid="availability-chip"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#E8F5E9",
-            color: isClosed ? "#DC2626" : "#2E7D32",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -204,7 +204,7 @@ const InstantWinLiveDashboard = () => {
       </Box>
 
       {isClosed && (
-        <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }} data-testid="closed-indicator">
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }} data-testid="closed-indicator">
           This instant win is closed. Showing final metrics.
         </Typography>
       )}
@@ -226,14 +226,14 @@ const InstantWinLiveDashboard = () => {
       {totalPlays === 0 ? (
         <Box
           data-testid="empty-state"
-          sx={{ textAlign: "center", py: 6, color: "#9CA3AF" }}
+          sx={{ textAlign: "center", py: 6, color: "var(--ktd-ink-mute, #9CA3AF)" }}
         >
           <Typography sx={{ fontSize: 14 }}>
             No plays yet. Metrics will appear as attendees play the instant win.
           </Typography>
         </Box>
       ) : tiers.length === 0 ? (
-        <Typography sx={{ color: "#9CA3AF", fontSize: 14, textAlign: "center", py: 6 }}>
+        <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, textAlign: "center", py: 6 }}>
           No prize tiers configured yet.
         </Typography>
       ) : (

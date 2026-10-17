@@ -1,14 +1,42 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { useStripe } from '@stripe/react-stripe-js';
 import styles from './TicketPurchase.module.css';
 import axios from 'axios';
 import logo from '../../assets/logoTwo.png';
 
+// 'Tabs Tickets' is the current label; 'Tickets with Tabs' is kept for older events.
+const TABS_TICKET_OPTIONS = ['Tabs Tickets', 'Tickets with Tabs'];
+const isTabsTicket = (t) => TABS_TICKET_OPTIONS.includes(t?.option);
+
+// True when this page is rendered inside another site's iframe (mytabs.app ticket popup).
+const isFramed = () => {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+};
+
+// Stripe Checkout refuses to render inside an iframe, so when framed we hand the
+// checkout URL to the embedding page and let it navigate the top window.
+const sendCheckoutToParent = (url) => {
+  let parentOrigin = '*';
+  try {
+    if (document.referrer) parentOrigin = new URL(document.referrer).origin;
+  } catch {
+    // keep '*'
+  }
+  window.parent.postMessage({ type: 'tabs:checkout', url }, parentOrigin);
+};
+
 const API_URL = process.env.REACT_APP_API_URL || 'https://16psjhr9ni.execute-api.us-east-1.amazonaws.com/prod';
 
 const TicketPurchase = () => {
   const { eventId } = useParams();
+  const [searchParams] = useSearchParams();
+  const embedded = searchParams.get('embed') === '1';
+  const containerClass = embedded ? `${styles.container} ${styles.embedded}` : styles.container;
   const stripe = useStripe();
   
   const [event, setEvent] = useState(null);
@@ -41,7 +69,7 @@ const TicketPurchase = () => {
       setEvent(response.data);
       
       // Auto-select first ticket with Tabs
-      const tabsTicket = response.data.tickets?.find(t => t.option === 'Tickets with Tabs');
+      const tabsTicket = response.data.tickets?.find(isTabsTicket);
       if (tabsTicket) {
         setSelectedTicket(tabsTicket);
       }
@@ -99,6 +127,11 @@ const TicketPurchase = () => {
         buyerName: buyerInfo.name
       });
 
+      if (isFramed() && response.data.checkoutUrl) {
+        sendCheckoutToParent(response.data.checkoutUrl);
+        return;
+      }
+
       // Redirect to Stripe Checkout
       const { error } = await stripe.redirectToCheckout({
         sessionId: response.data.sessionId
@@ -118,7 +151,7 @@ const TicketPurchase = () => {
 
   if (loading) {
     return (
-      <div className={styles.container}>
+      <div className={containerClass}>
         <div className={styles.loading}>Loading event details...</div>
       </div>
     );
@@ -126,27 +159,29 @@ const TicketPurchase = () => {
 
   if (!event) {
     return (
-      <div className={styles.container}>
+      <div className={containerClass}>
         <div className={styles.error}>Event not found</div>
       </div>
     );
   }
 
-  const tabsTickets = event.tickets?.filter(t => t.option === 'Tickets with Tabs') || [];
+  const tabsTickets = event.tickets?.filter(isTabsTicket) || [];
 
   if (tabsTickets.length === 0) {
     return (
-      <div className={styles.container}>
+      <div className={containerClass}>
         <div className={styles.error}>No tickets available for this event</div>
       </div>
     );
   }
 
   return (
-    <div className={styles.container}>
-      <div className={styles.logo}>
-        <img src={logo} alt="Tabs Logo" />
-      </div>
+    <div className={containerClass}>
+      {!embedded && (
+        <div className={styles.logo}>
+          <img src={logo} alt="Tabs Logo" />
+        </div>
+      )}
       <div className={styles.card}>
         <div className={styles.header}>
           <h1>{event.name}</h1>

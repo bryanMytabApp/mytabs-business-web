@@ -207,7 +207,7 @@ const AiAgentSubscribe = () => {
         onClick={() => navigate(-1)}
         sx={{
           mb: 3,
-          color: "#555",
+          color: "var(--ktd-ink-soft, #555)",
           textTransform: "none",
           fontWeight: 600,
           "&:hover": { background: "rgba(0,0,0,0.04)" },
@@ -222,7 +222,7 @@ const AiAgentSubscribe = () => {
           variant="h4"
           sx={{
             fontWeight: 800,
-            color: "#1D1B20",
+            color: "var(--ktd-ink, #1D1B20)",
             mb: 1.5,
             fontSize: { xs: "1.6rem", md: "2.2rem" },
           }}
@@ -231,7 +231,7 @@ const AiAgentSubscribe = () => {
         </Typography>
         <Typography
           variant="body1"
-          sx={{ color: "#71727A", maxWidth: 560, mx: "auto", lineHeight: 1.7 }}
+          sx={{ color: "var(--ktd-ink-soft, #71727A)", maxWidth: 560, mx: "auto", lineHeight: 1.7 }}
         >
           Automated event discovery powered by AI. Configure agents to crawl
           trusted sources, extract events, and create draft listings — 24/7.
@@ -266,7 +266,7 @@ const AiAgentSubscribe = () => {
                     ? `2px solid ${tier.color}`
                     : isPopular
                     ? "2px solid #F09925"
-                    : "1px solid #E0E0E0",
+                    : "1px solid var(--ktd-line, #E0E0E0)",
                   position: "relative",
                   transition: "transform 0.2s, box-shadow 0.2s",
                   "&:hover": {
@@ -333,7 +333,7 @@ const AiAgentSubscribe = () => {
                     >
                       <TierIcon sx={{ color: tier.color, fontSize: 24 }} />
                     </Box>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: "#1D1B20" }}>
+                    <Typography variant="h6" sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
                       {tier.name}
                     </Typography>
                   </Box>
@@ -342,13 +342,13 @@ const AiAgentSubscribe = () => {
                   <Box sx={{ mb: 2.5 }}>
                     <Typography
                       component="span"
-                      sx={{ fontSize: 36, fontWeight: 800, color: "#1D1B20" }}
+                      sx={{ fontSize: 36, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     >
                       ${tier.price}
                     </Typography>
                     <Typography
                       component="span"
-                      sx={{ fontSize: 14, color: "#71727A", ml: 0.5 }}
+                      sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #71727A)", ml: 0.5 }}
                     >
                       /month
                     </Typography>
@@ -363,14 +363,14 @@ const AiAgentSubscribe = () => {
                       mb: 2.5,
                       p: 2,
                       borderRadius: 2,
-                      background: "#F8F9FA",
+                      background: "var(--ktd-bg, #F8F9FA)",
                     }}
                   >
                     <Box>
                       <Typography sx={{ fontSize: 20, fontWeight: 700, color: tier.color }}>
                         {tier.features.sourcingAgents}
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: "#71727A", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}>
                         Sourcing Agents
                       </Typography>
                     </Box>
@@ -378,7 +378,7 @@ const AiAgentSubscribe = () => {
                       <Typography sx={{ fontSize: 20, fontWeight: 700, color: tier.color }}>
                         {tier.features.creationAgents}
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: "#71727A", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}>
                         Creation Agents
                       </Typography>
                     </Box>
@@ -386,7 +386,7 @@ const AiAgentSubscribe = () => {
                       <Typography sx={{ fontSize: 20, fontWeight: 700, color: tier.color }}>
                         {tier.features.tokenPool}
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: "#71727A", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}>
                         Token Pool / month
                       </Typography>
                     </Box>
@@ -407,7 +407,7 @@ const AiAgentSubscribe = () => {
                         <CheckCircleIcon
                           sx={{ fontSize: 16, color: tier.color, flexShrink: 0 }}
                         />
-                        <Typography sx={{ fontSize: 13, color: "#555", fontWeight: 500 }}>
+                        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #555)", fontWeight: 500 }}>
                           {feature}
                         </Typography>
                       </Box>
@@ -459,15 +459,15 @@ const AiAgentSubscribe = () => {
           mt: 5,
           p: 3,
           borderRadius: 3,
-          background: "linear-gradient(135deg, #F8F9FA 0%, #EEF2FF 100%)",
-          border: "1px solid #E0E0E0",
+          background: "var(--ktd-bg, linear-gradient(135deg, #F8F9FA 0%, #EEF2FF 100%))",
+          border: "1px solid var(--ktd-line, #E0E0E0)",
           textAlign: "center",
         }}
       >
-        <Typography sx={{ fontWeight: 700, color: "#1D1B20", mb: 0.5 }}>
+        <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 0.5 }}>
           Need unlimited agents and tokens?
         </Typography>
-        <Typography sx={{ fontSize: 14, color: "#71727A", mb: 2 }}>
+        <Typography sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
           Our Organization tier offers unlimited Sourcing Agents, Creation Agents,
           and tokens with custom pricing.
         </Typography>
@@ -477,7 +477,7 @@ const AiAgentSubscribe = () => {
             textTransform: "none",
             fontWeight: 700,
             borderColor: "#7C4DFF",
-            color: "#7C4DFF",
+            color: "color-mix(in srgb, #7C4DFF var(--ktd-text-mix, 100%), #fff)",
             "&:hover": { borderColor: "#5E35B1", background: "rgba(124,77,255,0.04)" },
           }}
           onClick={() => navigate("/admin/service/organization")}

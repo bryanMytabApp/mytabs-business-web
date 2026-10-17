@@ -239,7 +239,7 @@ const PricingSystem = () => {
   return (
     <Box className="pricing-system" data-testid="pricing-system" sx={{ p: 1 }}>
       <h2 style={{ marginTop: 0 }}>Pricing System</h2>
-      <p style={{ color: '#666', marginTop: 0 }}>
+      <p style={{ color: 'var(--ktd-ink-soft, #666)', marginTop: 0 }}>
         System-wide pricing controls: review the active pricing version, author prices to Stripe TEST, promote
         TEST → LIVE, and set the cutover date (affects new signups only). These are not per-business.
       </p>

@@ -196,7 +196,7 @@ const QuestionEditor = memo(
     return (
       <Box
         data-testid={`question-editor-${idx}`}
-        sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+        sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -243,7 +243,7 @@ const QuestionEditor = memo(
         />
 
         <Box>
-          <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#374151", mb: 1 }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #374151)", mb: 1 }}>
             Answer Options ({options.length}/{LIMITS.MAX_OPTIONS}) — select the correct answer
           </Typography>
           {errors[`questions[${idx}].options`] && (
@@ -493,7 +493,7 @@ const TriviaConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Questions ({form.questions.length}/{LIMITS.MAX_QUESTIONS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Author your trivia questions. Set a prompt, answer options, the correct answer, a countdown time limit, and a point value for each.
       </Typography>
 
@@ -543,7 +543,7 @@ const TriviaConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Scoring &amp; Review
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Choose whether faster correct answers earn a speed bonus, then save the configuration to this experience.
       </Typography>
 
@@ -564,15 +564,15 @@ const TriviaConfig = () => {
         </Select>
       </FormControl>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.questions.length} question{form.questions.length === 1 ? "" : "s"} · Speed bonus {form.speedBonus}
         </Typography>
         {form.questions.map((q, idx) => (
           <Box key={q.id} sx={{ mb: 1 }}>
-            <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>
+            <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
               {idx + 1}. {q.prompt || `Question ${idx + 1}`}{" "}
-              <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+              <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                 ({q.timeLimit}s · {q.pointValue} pts)
               </Typography>
             </Typography>

@@ -37,7 +37,7 @@ const platformStyles = {
     alignItems: 'flex-start',
     padding: '24px',
     boxSizing: 'border-box',
-    background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%)',
+    background: 'var(--ktd-bg, linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%))',
     minHeight: '100%',
     flex: 1,
   },
@@ -56,7 +56,7 @@ const platformStyles = {
   navPanel: {
     width: '220px',
     flexShrink: 0,
-    background: 'rgba(255,255,255,0.75)',
+    background: 'var(--ktd-panel, rgba(255,255,255,0.75))',
     backdropFilter: 'blur(18px)',
     border: '1.5px solid rgba(200,220,240,0.6)',
     borderRadius: '14px',
@@ -76,7 +76,7 @@ const platformStyles = {
     height: '100%',
     padding: '16px',
     boxSizing: 'border-box',
-    background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%)',
+    background: 'var(--ktd-bg, linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%))',
     minHeight: 'calc(100vh - 44px)',
   },
   mobileWrapper: {
@@ -87,7 +87,7 @@ const platformStyles = {
     boxSizing: 'border-box',
   },
   mobileTabsContainer: {
-    backgroundColor: 'rgba(255,255,255,0.75)',
+    backgroundColor: 'var(--ktd-panel, rgba(255,255,255,0.75))',
     backdropFilter: 'blur(18px)',
     border: '1.5px solid rgba(200,220,240,0.6)',
     borderRadius: '14px',
@@ -101,10 +101,10 @@ const platformStyles = {
       fontWeight: 500,
       minWidth: 'auto',
       padding: '10px 16px',
-      color: '#374151',
+      color: 'var(--ktd-ink, #374151)',
     },
     '& .Mui-selected': {
-      color: '#0077cc',
+      color: 'color-mix(in srgb, #0077cc var(--ktd-text-mix, 100%), #fff)',
     },
     '& .MuiTabs-indicator': {
       backgroundColor: '#0077cc',
@@ -178,10 +178,10 @@ const SettingsContent = () => {
     <Box sx={platformStyles.container}>
       <Box sx={{ maxWidth: '1200px', width: '100%', margin: '0 auto' }}>
         <Box sx={{ mb: 3 }}>
-          <Box sx={{ fontSize: '26px', fontWeight: 1000, color: '#0d1b35', fontFamily: "'Nunito', sans-serif" }}>
+          <Box sx={{ fontSize: '26px', fontWeight: 1000, color: 'var(--ktd-ink, #0d1b35)', fontFamily: "'Nunito', sans-serif" }}>
             Configuration <span style={{ color: '#f97316' }}>Management</span>
           </Box>
-          <Box sx={{ fontSize: '13px', color: '#2a4a6e', fontWeight: 600, mt: 0.5 }}>
+          <Box sx={{ fontSize: '13px', color: 'color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)', fontWeight: 600, mt: 0.5 }}>
             Manage your account settings, security, notifications, and preferences
           </Box>
         </Box>

@@ -272,7 +272,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
               <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 0.5 }}>
                 What is your primary goal?
               </Typography>
-              <Typography sx={{ fontSize: 12, color: "#71727A", mb: 2 }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
                 This helps us narrow down the best engagement types for your event.
               </Typography>
               <RadioGroup
@@ -287,12 +287,12 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
                     label={
                       <Box>
                         <Typography sx={{ fontWeight: 600, fontSize: 13 }}>{opt.label}</Typography>
-                        <Typography sx={{ fontSize: 11, color: "#71727A" }}>{opt.description}</Typography>
+                        <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>{opt.description}</Typography>
                       </Box>
                     }
                     sx={{
                       border: "1px solid",
-                      borderColor: answers.goal === opt.id ? ACCENT : "#E0E0E0",
+                      borderColor: answers.goal === opt.id ? ACCENT : "var(--ktd-line, #E0E0E0)",
                       borderRadius: 2,
                       mx: 0,
                       mb: 1,
@@ -315,7 +315,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
               <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 0.5 }}>
                 What features are important to you?
               </Typography>
-              <Typography sx={{ fontSize: 12, color: "#71727A", mb: 2 }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
                 Select all that apply. This helps refine recommendations.
               </Typography>
               <FormGroup>
@@ -337,7 +337,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
                     label={<Typography sx={{ fontSize: 13, fontWeight: 500 }}>{opt.label}</Typography>}
                     sx={{
                       border: "1px solid",
-                      borderColor: answers.features.includes(opt.id) ? ACCENT : "#E0E0E0",
+                      borderColor: answers.features.includes(opt.id) ? ACCENT : "var(--ktd-line, #E0E0E0)",
                       borderRadius: 2,
                       mx: 0,
                       mb: 1,
@@ -360,7 +360,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
               <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 0.5 }}>
                 Do you plan to give away prizes or gifts?
               </Typography>
-              <Typography sx={{ fontSize: 12, color: "#71727A", mb: 2 }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
                 This helps us recommend the right prize-oriented engagement types.
               </Typography>
               <RadioGroup
@@ -375,12 +375,12 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
                     label={
                       <Box>
                         <Typography sx={{ fontWeight: 600, fontSize: 13 }}>{opt.label}</Typography>
-                        <Typography sx={{ fontSize: 11, color: "#71727A" }}>{opt.description}</Typography>
+                        <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)" }}>{opt.description}</Typography>
                       </Box>
                     }
                     sx={{
                       border: "1px solid",
-                      borderColor: answers.budget === opt.id ? ACCENT : "#E0E0E0",
+                      borderColor: answers.budget === opt.id ? ACCENT : "var(--ktd-line, #E0E0E0)",
                       borderRadius: 2,
                       mx: 0,
                       mb: 1,
@@ -403,12 +403,12 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
               <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 0.5 }}>
                 Recommended Engagements
               </Typography>
-              <Typography sx={{ fontSize: 12, color: "#71727A", mb: 2 }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
                 Based on your answers, here are the best engagement types for your event.
               </Typography>
               {recommendations.length === 0 ? (
                 <Box sx={{ textAlign: "center", py: 4 }}>
-                  <Typography sx={{ color: "#71727A", fontSize: 13 }}>
+                  <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
                     No strong matches found. Try adjusting your answers.
                   </Typography>
                   <Button
@@ -425,7 +425,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
                     <Box
                       key={rec.typeId}
                       sx={{
-                        border: "1px solid #E0E0E0",
+                        border: "1px solid var(--ktd-line, #E0E0E0)",
                         borderRadius: 2,
                         p: 2,
                         cursor: "pointer",
@@ -444,10 +444,10 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
                         <Chip
                           label={rec.category}
                           size="small"
-                          sx={{ fontSize: 10, fontWeight: 600, height: 18, background: "#F5F5F5", color: "#757575" }}
+                          sx={{ fontSize: 10, fontWeight: 600, height: 18, background: "var(--ktd-bg, #F5F5F5)", color: "var(--ktd-ink-soft, #757575)" }}
                         />
                       </Box>
-                      <Typography sx={{ fontSize: 12, color: "#71727A" }}>
+                      <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                         {rec.reason}
                       </Typography>
                     </Box>
@@ -464,7 +464,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
           <>
             <Button
               onClick={handleReset}
-              sx={{ textTransform: "none", fontWeight: 600, color: "#616161" }}
+              sx={{ textTransform: "none", fontWeight: 600, color: "var(--ktd-ink-soft, #616161)" }}
             >
               Start Over
             </Button>
@@ -485,7 +485,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
           <>
             <Button
               onClick={activeStep === 0 ? handleClose : handleBack}
-              sx={{ textTransform: "none", fontWeight: 600, color: "#616161" }}
+              sx={{ textTransform: "none", fontWeight: 600, color: "var(--ktd-ink-soft, #616161)" }}
             >
               {activeStep === 0 ? "Cancel" : "Back"}
             </Button>
@@ -498,7 +498,7 @@ const EngagementWizard = ({ open, onClose, onSelectType, catalogTypes }) => {
                 fontWeight: 700,
                 background: ACCENT,
                 "&:hover": { background: "#D4820F" },
-                "&.Mui-disabled": { background: "#E0E0E0" },
+                "&.Mui-disabled": { background: "var(--ktd-raised, #E0E0E0)" },
               }}
             >
               {activeStep === 2 ? "See Recommendations" : "Next"}

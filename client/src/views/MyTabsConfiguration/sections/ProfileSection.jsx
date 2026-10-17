@@ -31,7 +31,7 @@ const LANGUAGES = [
 const inputStyle = {
   width: '100%',
   borderRadius: '8px',
-  border: '1px solid #E5E7EB',
+  border: '1px solid var(--ktd-line, #E5E7EB)',
   padding: '9px 12px',
   fontSize: '14px',
   fontFamily: 'inherit',
@@ -44,10 +44,10 @@ const selectStyle = {
   borderRadius: '8px',
   fontSize: '14px',
   '& .MuiOutlinedInput-notchedOutline': {
-    borderColor: '#E5E7EB',
+    borderColor: 'var(--ktd-line, #E5E7EB)',
   },
   '&:hover .MuiOutlinedInput-notchedOutline': {
-    borderColor: '#D1D5DB',
+    borderColor: 'var(--ktd-line, #D1D5DB)',
   },
   '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
     borderColor: '#4F46E5',
@@ -289,7 +289,7 @@ const ProfileSection = () => {
               placeholder="Enter first name"
               style={{
                 ...inputStyle,
-                borderColor: errors.firstName ? '#EF4444' : '#E5E7EB',
+                borderColor: errors.firstName ? '#EF4444' : 'var(--ktd-line, #E5E7EB)',
               }}
               data-testid="input-firstName"
             />
@@ -303,7 +303,7 @@ const ProfileSection = () => {
               placeholder="Enter last name"
               style={{
                 ...inputStyle,
-                borderColor: errors.lastName ? '#EF4444' : '#E5E7EB',
+                borderColor: errors.lastName ? '#EF4444' : 'var(--ktd-line, #E5E7EB)',
               }}
               data-testid="input-lastName"
             />
@@ -329,7 +329,7 @@ const ProfileSection = () => {
               placeholder="Enter username"
               style={{
                 ...inputStyle,
-                borderColor: errors.username ? '#EF4444' : '#E5E7EB',
+                borderColor: errors.username ? '#EF4444' : 'var(--ktd-line, #E5E7EB)',
               }}
               data-testid="input-username"
             />
@@ -344,7 +344,7 @@ const ProfileSection = () => {
               placeholder="Enter email address"
               style={{
                 ...inputStyle,
-                borderColor: errors.email ? '#EF4444' : '#E5E7EB',
+                borderColor: errors.email ? '#EF4444' : 'var(--ktd-line, #E5E7EB)',
               }}
               data-testid="input-email"
             />
@@ -413,12 +413,12 @@ const ProfileSection = () => {
               width: 80,
               height: 80,
               borderRadius: '50%',
-              backgroundColor: '#EEF2FF',
+              backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               overflow: 'hidden',
-              border: '2px solid #E5E7EB',
+              border: '2px solid var(--ktd-line, #E5E7EB)',
               flexShrink: 0,
             }}
             data-testid="avatar-preview"
@@ -431,7 +431,7 @@ const ProfileSection = () => {
               />
             ) : (
               <Typography
-                sx={{ fontSize: '24px', fontWeight: 600, color: '#4F46E5' }}
+                sx={{ fontSize: '24px', fontWeight: 600, color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }}
               >
                 {getInitials()}
               </Typography>
@@ -439,10 +439,10 @@ const ProfileSection = () => {
           </Box>
 
           <Box>
-            <Typography sx={{ fontSize: '14px', color: '#374151', mb: 1 }}>
+            <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)', mb: 1 }}>
               Upload a new avatar
             </Typography>
-            <Typography sx={{ fontSize: '12px', color: '#9CA3AF', mb: 1.5 }}>
+            <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)', mb: 1.5 }}>
               JPEG or PNG, max 5MB
             </Typography>
             <label
@@ -450,12 +450,12 @@ const ProfileSection = () => {
               style={{
                 display: 'inline-block',
                 padding: '8px 16px',
-                backgroundColor: '#F9FAFB',
-                border: '1px solid #E5E7EB',
+                backgroundColor: 'var(--ktd-bg, #F9FAFB)',
+                border: '1px solid var(--ktd-line, #E5E7EB)',
                 borderRadius: '8px',
                 fontSize: '13px',
                 fontWeight: 500,
-                color: '#374151',
+                color: 'var(--ktd-ink, #374151)',
                 cursor: 'pointer',
                 transition: 'background-color 0.2s',
               }}

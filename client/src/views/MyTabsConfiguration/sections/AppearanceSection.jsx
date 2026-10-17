@@ -15,8 +15,8 @@ const previewStyles = {
     width: '100%',
     height: 60,
     borderRadius: '8px',
-    background: 'linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 100%)',
-    border: '1px solid #E5E7EB',
+    background: 'var(--ktd-bg, linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 100%))',
+    border: '1px solid var(--ktd-line, #E5E7EB)',
   },
   dark: {
     width: '100%',
@@ -90,8 +90,8 @@ const AppearanceSection = () => {
                   <Box
                     sx={{
                       flex: 1,
-                      background: 'linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 100%)',
-                      borderRight: '1px solid #E5E7EB',
+                      background: 'var(--ktd-bg, linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 100%))',
+                      borderRight: '1px solid var(--ktd-line, #E5E7EB)',
                     }}
                   />
                   <Box
@@ -108,7 +108,7 @@ const AppearanceSection = () => {
                 sx={{
                   fontSize: '14px',
                   fontWeight: 500,
-                  color: '#111827',
+                  color: 'var(--ktd-ink, #111827)',
                   mt: '12px',
                   textAlign: 'center',
                 }}
@@ -128,10 +128,10 @@ const AppearanceSection = () => {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <Box sx={colorSwatchStyle('#4F46E5')} data-testid="swatch-primary" />
               <Box>
-                <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827' }}>
+                <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>
                   Primary
                 </Typography>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                   #4F46E5
                 </Typography>
               </Box>
@@ -139,10 +139,10 @@ const AppearanceSection = () => {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <Box sx={colorSwatchStyle('#7C3AED')} data-testid="swatch-secondary" />
               <Box>
-                <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827' }}>
+                <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>
                   Secondary
                 </Typography>
-                <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>
+                <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                   #7C3AED
                 </Typography>
               </Box>
@@ -175,9 +175,9 @@ const AppearanceSection = () => {
                 fontSize: '14px',
                 borderRadius: '8px',
                 padding: '9px 18px',
-                color: '#6B7280',
-                borderColor: '#E5E7EB',
-                '&:hover': { backgroundColor: '#F9FAFB', borderColor: '#D1D5DB' },
+                color: 'var(--ktd-ink-soft, #6B7280)',
+                borderColor: 'var(--ktd-line, #E5E7EB)',
+                '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderColor: 'var(--ktd-line, #D1D5DB)' },
               }}
               data-testid="reset-colors-btn"
             >
@@ -188,7 +188,7 @@ const AppearanceSection = () => {
           {/* Logo Upload Area */}
           <Box
             sx={{
-              border: '2px dashed #E5E7EB',
+              border: '2px dashed var(--ktd-line, #E5E7EB)',
               borderRadius: '12px',
               padding: '24px',
               textAlign: 'center',
@@ -198,10 +198,10 @@ const AppearanceSection = () => {
             }}
             data-testid="logo-upload-area"
           >
-            <Typography sx={{ fontSize: '14px', color: '#6B7280' }}>
+            <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
               Drag & drop your logo here, or click to browse
             </Typography>
-            <Typography sx={{ fontSize: '12px', color: '#9CA3AF', mt: 1 }}>
+            <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)', mt: 1 }}>
               PNG or JPEG, max 5MB
             </Typography>
           </Box>

@@ -204,7 +204,7 @@ const OfferEditor = memo(({ offer, idx, count, errors, onUpdate, onDelete }) => 
   return (
     <Box
       data-testid={`offer-editor-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -543,7 +543,7 @@ const CouponConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Coupon Offers ({form.offers.length}/{LIMITS.MAX_OFFERS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Define each coupon attendees can claim. Set the vendor, the benefit, the inventory, the per-attendee claim limit, the claim window, the redemption expiry, and how it is redeemed.
       </Typography>
 
@@ -591,18 +591,18 @@ const CouponConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review & Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Review your coupon offers, then save the configuration to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.offers.length} coupon offer{form.offers.length === 1 ? "" : "s"}
         </Typography>
         {form.offers.map((offer, idx) => (
-          <Typography key={offer.id} sx={{ fontSize: 13, color: "#374151" }}>
+          <Typography key={offer.id} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
             {idx + 1}. {offer.title || `Offer ${idx + 1}`}{" "}
-            <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+            <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
               ({offer.vendorName || "vendor"} ·{" "}
               {offer.inventoryMode === "unlimited"
                 ? "Unlimited"

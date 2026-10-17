@@ -121,7 +121,7 @@ export default function EngagementsEmptyState({
                 sx={{
                   fontWeight: 800,
                   lineHeight: 1.15,
-                  color: "#0f172a",
+                  color: "var(--ktd-ink, #0f172a)",
                   fontSize: { xs: "1.5rem", md: "1.875rem" },
                 }}
               >
@@ -129,7 +129,7 @@ export default function EngagementsEmptyState({
                 <br />
                 <span style={{ color: BRAND.orange }}>do</span>, not just attend
               </Typography>
-              <Typography sx={{ mt: 2, maxWidth: 448, lineHeight: 1.6, color: "#64748b", fontSize: 15 }}>
+              <Typography sx={{ mt: 2, maxWidth: 448, lineHeight: 1.6, color: "var(--ktd-ink-soft, #64748b)", fontSize: 15 }}>
                 An engagement is a small interactive activity attached to an event — a
                 raffle, a poll, a trivia round. Once it's added, every attendee sees it
                 live from their Tab.
@@ -139,7 +139,7 @@ export default function EngagementsEmptyState({
             // Compact explainer for pages that already have their own title —
             // still tells the host what an engagement is, without repeating a
             // big hero headline.
-            <Typography sx={{ maxWidth: 560, lineHeight: 1.6, color: "#64748b", fontSize: 15 }}>
+            <Typography sx={{ maxWidth: 560, lineHeight: 1.6, color: "var(--ktd-ink-soft, #64748b)", fontSize: 15 }}>
               An engagement is a small interactive activity you attach to an event — a
               raffle, a poll, a trivia round. Pick a type below to give attendees
               something to do, live from their Tab.
@@ -170,7 +170,7 @@ export default function EngagementsEmptyState({
                     gap: 1.5,
                     borderRadius: 3,
                     p: 2,
-                    backgroundColor: "#ffffff",
+                    backgroundColor: "var(--ktd-panel, #ffffff)",
                     transition: "transform 0.15s ease, box-shadow 0.15s ease",
                     boxShadow: isHovered
                       ? "0 14px 28px -8px rgba(15,23,42,0.16)"
@@ -193,10 +193,10 @@ export default function EngagementsEmptyState({
                     <Icon sx={{ fontSize: 20, color: "#ffffff" }} />
                   </Box>
                   <Box sx={{ minWidth: 0 }}>
-                    <Typography sx={{ fontWeight: 700, color: "#1e293b", fontSize: 14.5 }}>
+                    <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1e293b)", fontSize: 14.5 }}>
                       {cat.title}
                     </Typography>
-                    <Typography sx={{ mt: 0.25, fontSize: 14, lineHeight: 1.35, color: "#64748b" }}>
+                    <Typography sx={{ mt: 0.25, fontSize: 14, lineHeight: 1.35, color: "var(--ktd-ink-soft, #64748b)" }}>
                       {cat.copy}
                     </Typography>
                   </Box>
@@ -219,16 +219,16 @@ export default function EngagementsEmptyState({
             sx={{
               borderRadius: 4,
               p: 3.5,
-              backgroundColor: "#ffffff",
+              backgroundColor: "var(--ktd-panel, #ffffff)",
               boxShadow: "0 24px 48px -12px rgba(15,23,42,0.18)",
             }}
           >
             <Typography
-              sx={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5, color: "#94a3b8" }}
+              sx={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5, color: "var(--ktd-ink-mute, #94a3b8)" }}
             >
               0 engagements
             </Typography>
-            <Typography sx={{ mt: 0.5, fontSize: 20, fontWeight: 800, color: "#0f172a" }}>
+            <Typography sx={{ mt: 0.5, fontSize: 20, fontWeight: 800, color: "var(--ktd-ink, #0f172a)" }}>
               Get your first one live
             </Typography>
 
@@ -241,7 +241,7 @@ export default function EngagementsEmptyState({
                     width: 32,
                     height: 32,
                     borderRadius: "50%",
-                    backgroundColor: "#eef2ff",
+                    backgroundColor: "color-mix(in srgb, #eef2ff var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
                     color: BRAND.cyan,
                     fontSize: 14,
                     fontWeight: 800,
@@ -253,14 +253,14 @@ export default function EngagementsEmptyState({
                   1
                 </Box>
                 <Box sx={{ minWidth: 0, flex: 1, pb: 2.5 }}>
-                  <Typography sx={{ fontWeight: 700, color: "#1e293b" }}>Pick an event</Typography>
-                  <Typography sx={{ mt: 0.25, fontSize: 14, lineHeight: 1.35, color: "#64748b" }}>
+                  <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1e293b)" }}>Pick an event</Typography>
+                  <Typography sx={{ mt: 0.25, fontSize: 14, lineHeight: 1.35, color: "var(--ktd-ink-soft, #64748b)" }}>
                     Engagements attach to an event — start there if you haven't created one.
                   </Typography>
                 </Box>
               </Box>
 
-              <Box sx={{ borderTop: "1px solid #f1f5f9" }} />
+              <Box sx={{ borderTop: "1px solid var(--ktd-line, #f1f5f9)" }} />
 
               {/* Step 2 — Add an engagement */}
               <Box sx={{ display: "flex", gap: 2, pt: 2.5 }}>
@@ -270,7 +270,7 @@ export default function EngagementsEmptyState({
                     width: 32,
                     height: 32,
                     borderRadius: "50%",
-                    backgroundColor: "#eef2ff",
+                    backgroundColor: "color-mix(in srgb, #eef2ff var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
                     color: BRAND.cyan,
                     fontSize: 14,
                     fontWeight: 800,
@@ -282,8 +282,8 @@ export default function EngagementsEmptyState({
                   2
                 </Box>
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Typography sx={{ fontWeight: 700, color: "#1e293b" }}>Add an engagement</Typography>
-                  <Typography sx={{ mt: 0.25, fontSize: 14, lineHeight: 1.35, color: "#64748b" }}>
+                  <Typography sx={{ fontWeight: 700, color: "var(--ktd-ink, #1e293b)" }}>Add an engagement</Typography>
+                  <Typography sx={{ mt: 0.25, fontSize: 14, lineHeight: 1.35, color: "var(--ktd-ink-soft, #64748b)" }}>
                     Browse the catalog and attach one to that event.
                   </Typography>
                   <Box sx={{ mt: 1.5 }}>
@@ -295,8 +295,8 @@ export default function EngagementsEmptyState({
               </Box>
             </Box>
 
-            <Box sx={{ mt: 3, pt: 2.5, borderTop: "1px solid #f1f5f9" }}>
-              <Typography sx={{ fontSize: 14, color: "#64748b" }}>
+            <Box sx={{ mt: 3, pt: 2.5, borderTop: "1px solid var(--ktd-line, #f1f5f9)" }}>
+              <Typography sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #64748b)" }}>
                 Already added a few?{" "}
                 <Typography
                   component="span"

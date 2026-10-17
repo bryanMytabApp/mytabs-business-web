@@ -181,14 +181,14 @@ const PermissionsPanel = () => {
         <Box>
           <Typography
             variant="h5"
-            sx={{ fontWeight: 800, color: "#1D1B20", fontSize: { xs: "1.25rem", md: "1.5rem" } }}
+            sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", fontSize: { xs: "1.25rem", md: "1.5rem" } }}
           >
             <AdminPanelSettingsIcon
               sx={{ verticalAlign: "middle", mr: 1, color: ACCENT, fontSize: 28 }}
             />
             Permissions
           </Typography>
-          <Typography sx={{ color: "#71727A", fontSize: 14, mt: 0.5 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mt: 0.5 }}>
             Manage user access levels for this experience. Only Admin users can modify permissions.
           </Typography>
         </Box>
@@ -228,15 +228,15 @@ const PermissionsPanel = () => {
             p: 5,
             textAlign: "center",
             borderRadius: 3,
-            border: "1.5px dashed #E0E0E0",
-            background: "#FAFAFA",
+            border: "1.5px dashed var(--ktd-line, #E0E0E0)",
+            background: "var(--ktd-bg, #FAFAFA)",
           }}
         >
-          <AdminPanelSettingsIcon sx={{ fontSize: 40, color: "#BDBDBD", mb: 1 }} />
-          <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 14 }}>
+          <AdminPanelSettingsIcon sx={{ fontSize: 40, color: "var(--ktd-ink-mute, #BDBDBD)", mb: 1 }} />
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 14 }}>
             No permissions assigned yet
           </Typography>
-          <Typography sx={{ color: "#9E9E9E", fontSize: 13, mt: 0.5 }}>
+          <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 13, mt: 0.5 }}>
             Add users and assign permission levels to get started.
           </Typography>
         </Paper>
@@ -244,24 +244,24 @@ const PermissionsPanel = () => {
         <TableContainer
           component={Paper}
           elevation={0}
-          sx={{ borderRadius: 3, border: "1px solid #E8E8E8" }}
+          sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)" }}
         >
           <Table size="small">
             <TableHead>
-              <TableRow sx={{ background: "#FAFAFA" }}>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+              <TableRow sx={{ background: "var(--ktd-bg, #FAFAFA)" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   User
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Email
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Permission Level
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Source
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }} align="right">
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }} align="right">
                   Actions
                 </TableCell>
               </TableRow>
@@ -274,12 +274,12 @@ const PermissionsPanel = () => {
                 return (
                   <TableRow
                     key={perm.userId}
-                    sx={{ "&:hover": { background: "#FAFAFA" } }}
+                    sx={{ "&:hover": { background: "var(--ktd-bg, #FAFAFA)" } }}
                   >
                     <TableCell sx={{ fontSize: 13, fontWeight: 500 }}>
                       {perm.displayName || perm.userId?.slice(0, 8) || "—"}
                     </TableCell>
-                    <TableCell sx={{ fontSize: 13, color: "#616161" }}>
+                    <TableCell sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #616161)" }}>
                       {perm.email || "—"}
                     </TableCell>
                     <TableCell>
@@ -330,8 +330,8 @@ const PermissionsPanel = () => {
                           disabled={updatingUserId === perm.userId}
                           title="Revoke permission"
                           sx={{
-                            color: "#E53935",
-                            "&:hover": { background: "#FFEBEE" },
+                            color: "color-mix(in srgb, #E53935 var(--ktd-text-mix, 100%), #fff)",
+                            "&:hover": { background: "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                           }}
                         >
                           <DeleteOutlineIcon fontSize="small" />
@@ -358,7 +358,7 @@ const PermissionsPanel = () => {
           Assign Permission
         </DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: 13, color: "#71727A", mb: 2 }}>
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
             Enter the user's email and select a permission level to assign.
           </Typography>
           <TextField
@@ -397,7 +397,7 @@ const PermissionsPanel = () => {
               setNewUserEmail("");
               setNewUserLevel("View");
             }}
-            sx={{ textTransform: "none", color: "#71727A", fontWeight: 600 }}
+            sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}
           >
             Cancel
           </Button>
@@ -428,7 +428,7 @@ const PermissionsPanel = () => {
           Revoke Permission?
         </DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: 14, color: "#424242" }}>
+          <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #424242)" }}>
             Are you sure you want to revoke access for{" "}
             <strong>{revokeTarget?.displayName || revokeTarget?.email || "this user"}</strong>?
             They will no longer have access to this experience.
@@ -440,7 +440,7 @@ const PermissionsPanel = () => {
               setRevokeDialogOpen(false);
               setRevokeTarget(null);
             }}
-            sx={{ textTransform: "none", color: "#71727A", fontWeight: 600 }}
+            sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}
           >
             Cancel
           </Button>

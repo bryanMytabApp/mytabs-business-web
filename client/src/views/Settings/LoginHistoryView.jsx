@@ -38,8 +38,8 @@ import http from "../../utils/axios/http";
  */
 const PROVIDER_ICONS = {
   google: <GoogleIcon sx={{ color: "#4285F4", fontSize: 20 }} />,
-  apple: <AppleIcon sx={{ color: "#000000", fontSize: 20 }} />,
-  facebook: <FacebookIcon sx={{ color: "#1877F2", fontSize: 20 }} />,
+  apple: <AppleIcon sx={{ color: "var(--ktd-ink, #000000)", fontSize: 20 }} />,
+  facebook: <FacebookIcon sx={{ color: "color-mix(in srgb, #1877F2 var(--ktd-text-mix, 100%), #fff)", fontSize: 20 }} />,
 };
 
 /**

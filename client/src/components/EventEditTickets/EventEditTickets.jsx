@@ -585,7 +585,7 @@ const EventEditTickets = ({
                       style={{
                         width: '20px',
                         height: '20px',
-                        background: 'white',
+                        background: 'var(--ktd-panel, white)',
                         borderRadius: '50%',
                         cursor: 'pointer',
                         boxShadow: '0px 0px 0px 4px #98A2B324',
@@ -609,7 +609,7 @@ const EventEditTickets = ({
                         }
                         style={{
                           fontWeight: 800,
-                          color: ticket.error ? 'red' : ticketSelectedIndex === index ? '#00AAD6' : '#514F4F',
+                          color: ticket.error ? 'red' : ticketSelectedIndex === index ? '#00AAD6' : 'var(--ktd-ink-soft, #514F4F)',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           whiteSpace: 'nowrap',
@@ -665,7 +665,7 @@ const EventEditTickets = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '6px',
-                background: showTypeSelector ? '#FFF8F0' : 'transparent',
+                background: showTypeSelector ? 'color-mix(in srgb, #FFF8F0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'transparent',
               }}
               onClick={() => setShowTypeSelector(!showTypeSelector)}
             >
@@ -692,9 +692,9 @@ const EventEditTickets = ({
                       onClick={() => !isCurrent && switchTicketType(opt.type)}
                       style={{
                         padding: '10px 12px',
-                        border: isCurrent ? '2px solid #00AAD6' : '1px solid #E0E0E0',
+                        border: isCurrent ? '2px solid #00AAD6' : '1px solid var(--ktd-line, #E0E0E0)',
                         borderRadius: '8px',
-                        background: isCurrent ? '#F0F9FF' : '#fff',
+                        background: isCurrent ? 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #fff)',
                         cursor: isCurrent ? 'default' : 'pointer',
                         opacity: isCurrent ? 0.7 : 1,
                         display: 'flex',
@@ -706,11 +706,11 @@ const EventEditTickets = ({
                         {opt.icon}
                       </span>
                       <div>
-                        <div style={{ fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: '#333' }}>
+                        <div style={{ fontFamily: 'Outfit', fontSize: '13px', fontWeight: 600, color: 'var(--ktd-ink, #333)' }}>
                           {opt.label}
                           {isCurrent && <span style={{ fontSize: '11px', color: '#00AAD6', marginLeft: '6px' }}>(current)</span>}
                         </div>
-                        <div style={{ fontFamily: 'Outfit', fontSize: '11px', color: '#666' }}>{opt.desc}</div>
+                        <div style={{ fontFamily: 'Outfit', fontSize: '11px', color: 'var(--ktd-ink-soft, #666)' }}>{opt.desc}</div>
                       </div>
                     </div>
                   );
@@ -1036,7 +1036,7 @@ const EventEditTickets = ({
           {/* Phone Screen */}
           <div style={{
             flex: 1,
-            backgroundColor: '#fff',
+            backgroundColor: 'var(--ktd-panel, #fff)',
             borderRadius: '15px',
             overflow: 'hidden',
             display: 'flex',

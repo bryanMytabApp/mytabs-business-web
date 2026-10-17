@@ -198,10 +198,10 @@ const ExperiencesDashboard = () => {
         }}
       >
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 800, color: "#1D1B20", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", fontSize: { xs: "1.5rem", md: "2rem" } }}>
             Event Engagements
           </Typography>
-          <Typography sx={{ color: "#71727A", fontSize: 14, mt: 0.5 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mt: 0.5 }}>
             Manage interactive engagements for this event.
           </Typography>
         </Box>
@@ -254,7 +254,7 @@ const ExperiencesDashboard = () => {
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />
+                <SearchIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />
               </InputAdornment>
             ),
           }}
@@ -263,7 +263,7 @@ const ExperiencesDashboard = () => {
             "& .MuiOutlinedInput-root": {
               borderRadius: "20px",
               fontSize: 14,
-              background: "#fff",
+              background: "var(--ktd-panel, #fff)",
             },
           }}
         />
@@ -283,9 +283,9 @@ const ExperiencesDashboard = () => {
                   fontSize: 13,
                   px: 1,
                   cursor: "pointer",
-                  background: isActive ? ACCENT : "#F5F5F5",
-                  color: isActive ? "#fff" : "#616161",
-                  "&:hover": { background: isActive ? "#D4820F" : "#E8E8E8" },
+                  background: isActive ? ACCENT : "var(--ktd-bg, #F5F5F5)",
+                  color: isActive ? "#fff" : "var(--ktd-ink-soft, #616161)",
+                  "&:hover": { background: isActive ? "#D4820F" : "var(--ktd-bg, #E8E8E8)" },
                 }}
               />
             );
@@ -294,7 +294,7 @@ const ExperiencesDashboard = () => {
         <Chip
           label={`${filteredInstances.length} engagement${filteredInstances.length !== 1 ? "s" : ""}`}
           size="small"
-          sx={{ fontWeight: 600, fontSize: 12, background: "#E3F2FD", color: "#1565C0", ml: "auto" }}
+          sx={{ fontWeight: 600, fontSize: 12, background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)", ml: "auto" }}
         />
       </Box>
       )}
@@ -319,7 +319,7 @@ const ExperiencesDashboard = () => {
       {/* No results from search/filter */}
       {instances.length > 0 && filteredInstances.length === 0 && (
         <Box sx={{ textAlign: "center", py: 6 }}>
-          <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 15 }}>No engagements match your search.</Typography>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 15 }}>No engagements match your search.</Typography>
           <Button size="small" onClick={() => { setSearchQuery(""); setActiveFilter("All"); }} sx={{ mt: 1, textTransform: "none", fontWeight: 600 }}>
             Clear filters
           </Button>
@@ -334,7 +334,7 @@ const ExperiencesDashboard = () => {
               <Box sx={{ position: "relative" }}>
                   <Box sx={{ mb: 0.5 }}>
                     {eventName && (
-                      <Typography sx={{ fontSize: 11, fontWeight: 600, color: "#9E9E9E", mb: 0.5, px: 0.5 }}>
+                      <Typography sx={{ fontSize: 11, fontWeight: 600, color: "var(--ktd-ink-mute, #9E9E9E)", mb: 0.5, px: 0.5 }}>
                         {eventName}
                       </Typography>
                     )}
@@ -351,8 +351,8 @@ const ExperiencesDashboard = () => {
                             width: 26,
                             height: 26,
                             borderRadius: "50%",
-                            border: selected.includes(instance.experienceId) ? `2px solid ${ACCENT}` : "2px solid #BDBDBD",
-                            background: selected.includes(instance.experienceId) ? ACCENT : "#fff",
+                            border: selected.includes(instance.experienceId) ? `2px solid ${ACCENT}` : "2px solid var(--ktd-line, #BDBDBD)",
+                            background: selected.includes(instance.experienceId) ? ACCENT : "var(--ktd-panel, #fff)",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -361,7 +361,7 @@ const ExperiencesDashboard = () => {
                           }}
                         >
                           {selected.includes(instance.experienceId) && (
-                            <Box sx={{ width: 10, height: 10, borderRadius: "50%", background: "#fff" }} />
+                            <Box sx={{ width: 10, height: 10, borderRadius: "50%", background: "var(--ktd-panel, #fff)" }} />
                           )}
                         </Box>
                       )}

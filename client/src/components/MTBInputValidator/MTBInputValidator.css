@@ -1,5 +1,5 @@
 .input-validator-text-req {
-  color: #909090;
+  color: var(--ktd-ink-mute, #909090);
   font-family: Outfit;
   font-size: 16px;
   font-style: normal;

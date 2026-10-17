@@ -241,7 +241,7 @@ const SourceRow = memo(({ source, idx, availableSources, sourceLabels, errors, o
   return (
     <Box
       data-testid={`source-row-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -484,7 +484,7 @@ const LeaderboardConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Sources ({form.sources.length}/{LIMITS.MAX_SOURCES})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Choose the point-emitting experiences in this event whose scores feed this leaderboard.
         Each source has a weight applied before scores are summed.
       </Typography>
@@ -548,7 +548,7 @@ const LeaderboardConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Scoring & Display
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Set how many ranked entries to show, how ties are broken, and how per-source scores combine.
       </Typography>
 
@@ -608,7 +608,7 @@ const LeaderboardConfig = () => {
         >
           <MenuItem value={AGGREGATION_MODE}>Weighted sum</MenuItem>
         </Select>
-        <Typography variant="caption" sx={{ mt: 0.5, ml: 1.5, color: "#6B7280" }}>
+        <Typography variant="caption" sx={{ mt: 0.5, ml: 1.5, color: "var(--ktd-ink-soft, #6B7280)" }}>
           Scores combine as a weighted sum across configured sources.
         </Typography>
       </FormControl>
@@ -620,11 +620,11 @@ const LeaderboardConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review & Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Review your leaderboard configuration, then save it to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.sources.length === 0
             ? "Manual Mode — direct point awards"
@@ -638,15 +638,15 @@ const LeaderboardConfig = () => {
             source.sourceExperienceId ||
             `Source ${idx + 1}`;
           return (
-            <Typography key={`review-source-${idx}`} sx={{ fontSize: 13, color: "#374151" }}>
+            <Typography key={`review-source-${idx}`} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
               {idx + 1}. {label}{" "}
-              <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+              <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                 (weight {source.weight})
               </Typography>
             </Typography>
           );
         })}
-        <Typography sx={{ fontSize: 13, color: "#374151", mt: 1 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mt: 1 }}>
           Display size: {form.displaySize} · Tie-break: {form.tieBreak} · Aggregation:{" "}
           {AGGREGATION_MODE}
         </Typography>

@@ -64,18 +64,18 @@ const daysUntil = (d) => {
 };
 
 const S = `
-:root{--blue:#0077cc;--blue-light:#3399ee;--blue-pale:#cce4f7;--navy:#0a2540;--teal:#00b4d8;--gold:#f4a723;--green:#1ab76b;--red:#e8445a;--text:#0a2540;--text-muted:#5a738a;--text-light:#8fa8be;--glass-bg:rgba(255,255,255,0.62);--glass-border:rgba(255,255,255,0.85);--glass-shadow:0 8px 32px rgba(0,120,200,0.10),0 1.5px 8px rgba(0,80,160,0.07);--radius:18px;--radius-sm:10px;--transition:0.22s cubic-bezier(.4,0,.2,1)}
-.ev-wrap{min-height:100vh;background:linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%);padding:32px;font-family:'Outfit',sans-serif;color:var(--text);position:relative}
+:root{--blue:#0077cc;--blue-light:#3399ee;--blue-pale:color-mix(in srgb, #cce4f7 var(--ktd-tint, 100%), var(--ktd-panel, #fff));--navy:var(--ktd-ink, #0a2540);--teal:#00b4d8;--gold:#f4a723;--green:#1ab76b;--red:#e8445a;--text:var(--ktd-ink, #0a2540);--text-muted:var(--ktd-ink-soft, #5a738a);--text-light:var(--ktd-ink-mute, #8fa8be);--glass-bg:var(--ktd-glass, rgba(255,255,255,0.62));--glass-border:var(--ktd-line, rgba(255,255,255,0.85));--glass-shadow:0 8px 32px rgba(0,120,200,0.10),0 1.5px 8px rgba(0,80,160,0.07);--radius:18px;--radius-sm:10px;--transition:0.22s cubic-bezier(.4,0,.2,1)}
+.ev-wrap{min-height:100vh;background:var(--ktd-bg, linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%));padding:32px;font-family:'Outfit',sans-serif;color:var(--text);position:relative}
 .ev-wrap::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 20%,rgba(0,180,216,0.13) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(0,119,204,0.10) 0%,transparent 60%);pointer-events:none;z-index:0}
 .ev-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
 .ev-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
-.ev-title{font-size:26px;font-weight:900;color:#0d1b35;letter-spacing:-0.3px;line-height:1.2}
+.ev-title{font-size:26px;font-weight:900;color:var(--ktd-ink, #0d1b35);letter-spacing:-0.3px;line-height:1.2}
 .ev-subtitle{font-size:14px;color:var(--text-muted);margin-top:6px}
 .ev-btn-primary{background:linear-gradient(135deg,#F09925 0%,#f97316 100%);color:#fff;border:none;border-radius:12px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;transition:all var(--transition);display:inline-flex;align-items:center;gap:8px;font-family:'Outfit',sans-serif;box-shadow:0 4px 14px rgba(249,115,22,0.3)}
 .ev-btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(249,115,22,0.38);filter:brightness(1.05)}
-.ev-filter-bar{background:rgba(255,255,255,0.75);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:14px 18px;margin-bottom:24px;display:flex;gap:12px;align-items:center}
-.ev-search{flex:0 0 280px;padding:10px 14px;background:rgba(255,255,255,0.75);backdrop-filter:blur(8px);border:1.5px solid rgba(0,100,180,0.15);border-radius:11px;font-size:14px;color:var(--text);font-family:'Outfit',sans-serif;outline:none;transition:all var(--transition)}
-.ev-search:focus{border-color:var(--blue);background:rgba(255,255,255,0.92);box-shadow:0 0 0 3px rgba(0,119,204,0.12)}
+.ev-filter-bar{background:var(--ktd-panel, rgba(255,255,255,0.75));backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:14px 18px;margin-bottom:24px;display:flex;gap:12px;align-items:center}
+.ev-search{flex:0 0 280px;padding:10px 14px;background:var(--ktd-panel, rgba(255,255,255,0.75));backdrop-filter:blur(8px);border:1.5px solid rgba(0,100,180,0.15);border-radius:11px;font-size:14px;color:var(--text);font-family:'Outfit',sans-serif;outline:none;transition:all var(--transition)}
+.ev-search:focus{border-color:var(--blue);background:var(--ktd-panel, rgba(255,255,255,0.92));box-shadow:0 0 0 3px rgba(0,119,204,0.12)}
 .ev-search::placeholder{color:var(--text-light)}
 .ev-tabs{display:flex;gap:4px;background:rgba(0,80,160,0.06);padding:4px;border-radius:12px;flex:1;max-width:480px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ev-tab{flex-shrink:0;padding:8px 14px;border:none;background:none;border-radius:9px;font-size:13px;font-weight:500;color:var(--text-muted);cursor:pointer;transition:all var(--transition);font-family:'Outfit',sans-serif;white-space:nowrap}
@@ -86,7 +86,7 @@ const S = `
 .chip-red{background:rgba(232,68,90,0.12);color:var(--red)}
 .chip-teal{background:rgba(0,180,216,0.12);color:#0099bb}
 .chip-gold{background:rgba(244,167,35,0.14);color:#c47e00}
-.chip-purple{background:rgba(139,92,246,0.12);color:#7c3aed}
+.chip-purple{background:rgba(139,92,246,0.12);color:color-mix(in srgb, #7c3aed var(--ktd-text-mix, 100%), #fff)}
 .ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
 .ev-card{background:var(--glass-bg);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:var(--radius);padding:22px;cursor:pointer;transition:all var(--transition);display:flex;flex-direction:column}
 .ev-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,100,180,0.14)}
@@ -108,15 +108,15 @@ const S = `
 .ev-card-date{font-size:12px;color:var(--text-muted)}
 .ev-card-link{font-size:11.5px;color:var(--blue);font-weight:600}
 .ev-card-more{font-size:11px;color:var(--text-muted);margin-top:4px}
-.ev-create{background:rgba(255,255,255,0.35);backdrop-filter:blur(12px);border:2px dashed rgba(0,119,204,0.25);border-radius:var(--radius);padding:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:10px;transition:all var(--transition)}
-.ev-create:hover{border-color:var(--blue);background:rgba(255,255,255,0.55)}
+.ev-create{background:var(--ktd-glass, rgba(255,255,255,0.35));backdrop-filter:blur(12px);border:2px dashed rgba(0,119,204,0.25);border-radius:var(--radius);padding:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:10px;transition:all var(--transition)}
+.ev-create:hover{border-color:var(--blue);background:var(--ktd-glass, rgba(255,255,255,0.55))}
 .ev-create-icon{width:48px;height:48px;border-radius:50%;background:rgba(0,119,204,0.1);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--blue)}
 .ev-create-title{font-size:14px;font-weight:600;color:var(--blue)}
 .ev-create-sub{font-size:12px;color:var(--text-muted);text-align:center}
 .ev-card-delete{width:30px;height:30px;border-radius:50%;background:rgba(232,68,90,0.1);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition);flex-shrink:0;margin-left:8px}
 .ev-card-delete:hover{background:rgba(232,68,90,0.25);transform:scale(1.1)}
 .ev-card-delete svg{width:15px;height:15px;color:var(--red)}
-.ev-card-check{position:absolute;bottom:12px;right:12px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,119,204,0.4);background:rgba(255,255,255,0.9);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition);z-index:2}
+.ev-card-check{position:absolute;bottom:12px;right:12px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,119,204,0.4);background:var(--ktd-panel, rgba(255,255,255,0.9));cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition);z-index:2}
 .ev-card-check.checked{background:var(--blue);border-color:var(--blue)}
 .ev-card-check svg{width:14px;height:14px;color:#fff;opacity:0;transition:opacity 0.15s}
 .ev-card-check.checked svg{opacity:1}
@@ -393,7 +393,7 @@ const EventsView = () => {
           <div className="ev-header">
             <div>
               <div className="ev-title">Event <span style={{color:'#f97316'}}>Management</span></div>
-              <div style={{ fontSize: 14, color: '#2a4a6e', fontWeight: 600, marginTop: 4 }}>Create, manage, and track your events and advertisements</div>
+              <div style={{ fontSize: 14, color: 'color-mix(in srgb, #2a4a6e var(--ktd-text-mix, 100%), #fff)', fontWeight: 600, marginTop: 4 }}>Create, manage, and track your events and advertisements</div>
             </div>
             <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               {filtered.length > 0 && (

@@ -1,6 +1,6 @@
 .customer-service-view {
   padding: 20px;
-  background-color: #f8f9fa;
+  background-color: var(--ktd-bg, #f8f9fa);
   min-height: 100vh;
   font-family: 'Poppins', sans-serif;
 }
@@ -15,7 +15,7 @@
 
 .service-header h1 {
   margin: 0;
-  color: #333;
+  color: var(--ktd-ink, #333);
   font-size: 24px;
   font-weight: 600;
 }
@@ -37,7 +37,7 @@
 
 /* Customer Details Section */
 .customer-details-section {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -46,22 +46,22 @@
 
 .customer-details-section h3 {
   margin: 0 0 15px 0;
-  color: #333;
+  color: var(--ktd-ink, #333);
   font-size: 18px;
 }
 
 .customer-details-box {
-  background-color: #f8f9fa;
+  background-color: var(--ktd-bg, #f8f9fa);
   padding: 15px;
   border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--ktd-line, #e0e0e0);
 }
 
 .customer-info-display .info-row {
   display: flex;
   justify-content: space-between;
   margin-bottom: 8px;
-  color: #333;
+  color: var(--ktd-ink, #333);
 }
 
 .customer-info-display .info-row:last-child {
@@ -89,13 +89,13 @@
 
 .form-field label {
   font-weight: 600;
-  color: #333;
+  color: var(--ktd-ink, #333);
   font-size: 14px;
 }
 
 .form-field input {
   padding: 8px 12px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--ktd-line, #e0e0e0);
   border-radius: 6px;
   font-size: 14px;
 }
@@ -131,7 +131,7 @@
 
 /* Current Purchase Section */
 .current-purchase-section {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -140,15 +140,15 @@
 
 .current-purchase-section h3 {
   margin: 0 0 15px 0;
-  color: #333;
+  color: var(--ktd-ink, #333);
   font-size: 18px;
 }
 
 .purchase-details-box {
-  background-color: #f8f9fa;
+  background-color: var(--ktd-bg, #f8f9fa);
   padding: 15px;
   border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--ktd-line, #e0e0e0);
 }
 
 .purchase-header {
@@ -165,12 +165,12 @@
 .event-name {
   font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: var(--ktd-ink, #333);
   margin-bottom: 8px;
 }
 
 .event-details, .ticket-info {
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
   margin-bottom: 5px;
 }
 
@@ -182,17 +182,17 @@
 }
 
 .qr-code-placeholder {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 10px;
   border-radius: 6px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--ktd-line, #ddd);
   font-family: monospace;
   font-size: 10px;
   line-height: 1;
 }
 
 .qr-code {
-  color: #333;
+  color: var(--ktd-ink, #333);
 }
 
 .status-info {
@@ -206,7 +206,7 @@
 
 /* Purchase History */
 .purchase-history-section {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -215,19 +215,19 @@
 
 .purchase-history-section h3 {
   margin: 0 0 15px 0;
-  color: #333;
+  color: var(--ktd-ink, #333);
   font-size: 18px;
 }
 
 .history-list {
-  background-color: #f8f9fa;
+  background-color: var(--ktd-bg, #f8f9fa);
   padding: 15px;
   border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--ktd-line, #e0e0e0);
 }
 
 .history-item {
-  color: #333;
+  color: var(--ktd-ink, #333);
   margin-bottom: 5px;
   font-size: 14px;
 }
@@ -238,7 +238,7 @@
 
 /* Actions Section */
 .actions-section {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -247,7 +247,7 @@
 
 .actions-section h3 {
   margin: 0 0 15px 0;
-  color: #333;
+  color: var(--ktd-ink, #333);
   font-size: 18px;
 }
 
@@ -285,7 +285,7 @@
 
 /* Notes Section */
 .notes-section {
-  background: white;
+  background: var(--ktd-panel, white);
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -293,7 +293,7 @@
 
 .notes-section h3 {
   margin: 0 0 15px 0;
-  color: #333;
+  color: var(--ktd-ink, #333);
   font-size: 18px;
 }
 
@@ -306,7 +306,7 @@
 .notes-textarea {
   flex: 1;
   padding: 10px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--ktd-line, #e0e0e0);
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
@@ -331,18 +331,18 @@
 }
 
 .existing-notes {
-  background-color: #f8f9fa;
+  background-color: var(--ktd-bg, #f8f9fa);
   padding: 15px;
   border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--ktd-line, #e0e0e0);
 }
 
 .note-item {
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
   font-size: 13px;
   margin-bottom: 8px;
   padding: 8px;
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 4px;
   border-left: 3px solid #00AAD6;
 }

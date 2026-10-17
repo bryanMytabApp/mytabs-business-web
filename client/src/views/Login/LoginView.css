@@ -14,9 +14,9 @@
   overflow: hidden;
   min-height: 900px;
   background-size: cover;
-  background: url("../../assets/Rectangle.png") 0px -538px / 100% 160% no-repeat, linear-gradient(0deg,
+  background: var(--ktd-bg, url("../../assets/Rectangle.png") 0px -538px / 100% 160% no-repeat, linear-gradient(0deg,
       rgba(191, 244, 255, 1) 0%,
-      rgba(255, 255, 255, 1) 100%), lightgray
+      rgba(255, 255, 255, 1) 100%), lightgray)
 }
 
 .rectangle {
@@ -46,7 +46,7 @@
   flex-direction: column;
   justify-content: space-between;
   right: 0;
-  background: rgba(250, 248, 246, 0.47);
+  background: var(--ktd-glass, rgba(250, 248, 246, 0.47));
   border-radius: 63px 0px 0px 0px;
   padding: 32px;
   position: fixed;
@@ -63,7 +63,7 @@
   flex-direction: column;
   justify-content: space-between;
   right: 0;
-  background: rgba(250, 248, 246, 0.47);
+  background: var(--ktd-glass, rgba(250, 248, 246, 0.47));
   border-radius: 63px 0px 0px 0px;
   padding: 32px;
   position: absolute;
@@ -79,7 +79,7 @@
   bottom: 0;
   flex-direction: column;
   right: 0;
-  background: rgba(250, 248, 246, 0.47);
+  background: var(--ktd-glass, rgba(250, 248, 246, 0.47));
   border-radius: 63px 0px 0px 0px;
   padding: 32px;
   position: absolute;
@@ -104,7 +104,7 @@
 }
 
 .Login-view .Headers span {
-  color: #403F3F;
+  color: var(--ktd-ink, #403F3F);
   font-size: 24px;
   font-style: normal;
   font-weight: 700;
@@ -135,7 +135,7 @@
 .Login-view .Footer {
   display: flex;
   justify-content: space-between;
-  background: #ffffffff;
+  background: var(--ktd-panel, #ffffffff);
   width: 100%;
   bottom: 0;
   position: fixed;
@@ -192,7 +192,7 @@
 }
 
 .Sign-up-account-test {
-  color: var(--Base-Dark, #2C2C2C);
+  color: var(--Base-Dark, var(--ktd-ink, #2C2C2C));
   font-family: Outfit;
   font-size: 16px;
   font-style: normal;
@@ -207,7 +207,7 @@
 }
 
 .Account-details {
-  color: var(--Base-Dark, #2C2C2C);
+  color: var(--Base-Dark, var(--ktd-ink, #2C2C2C));
   font-family: Outfit;
   font-size: 20.091px;
   font-style: normal;
@@ -215,7 +215,7 @@
 }
 
 .or {
-  color: var(--Base-Dark, #2C2C2C);
+  color: var(--Base-Dark, var(--ktd-ink, #2C2C2C));
   font-family: Outfit;
   font-size: 16px;
   font-style: normal;
@@ -236,12 +236,12 @@
   content: "";
   flex: 1;
   height: 1px;
-  background-color: #D0D0D0;
+  background-color: var(--ktd-raised, #D0D0D0);
 }
 
 .social-login-divider span {
   padding: 0 12px;
-  color: #888;
+  color: var(--ktd-ink-mute, #888);
   font-family: Outfit, sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -259,7 +259,7 @@
 }
 
 .Forgot-password {
-  color: var(--Base-Dark, #2C2C2C);
+  color: var(--Base-Dark, var(--ktd-ink, #2C2C2C));
   font-family: Outfit;
   font-size: 16px;
   font-style: normal;
@@ -270,7 +270,7 @@
 }
 
 .agree-text {
-  color: var(--base-dark, #2c2c2c);
+  color: var(--base-dark, var(--ktd-ink, #2c2c2c));
   font-family: Outfit, sans-serif;
   font-size: 12px;
   line-height: 16px;
@@ -278,7 +278,7 @@
 }
 
 .agree-text-underline {
-  color: var(--base-dark, #2c2c2c);
+  color: var(--base-dark, var(--ktd-ink, #2c2c2c));
   font-family: Outfit, sans-serif;
   font-size: 12px;
   line-height: 16px;
@@ -287,7 +287,7 @@
 }
 
 .already-have-an-account-log-in {
-  color: var(--base-dark, #2c2c2c);
+  color: var(--base-dark, var(--ktd-ink, #2c2c2c));
   text-align: right;
   font-family: "-", sans-serif;
   font-size: 16px;
@@ -295,6 +295,11 @@
   font-weight: 400;
   position: absolute;
   right: 20px;
+}
+
+.Registration-header__theme {
+  margin-left: 16px;
+  vertical-align: middle;
 }
 
 .back-reg {
@@ -307,7 +312,7 @@
 }
 
 .registration-back {
-  color: var(--base-dark, #2c2c2c);
+  color: var(--base-dark, var(--ktd-ink, #2c2c2c));
   text-align: right;
   font-family: Outfit, sans-serif;
   font-size: 22px;
@@ -319,7 +324,7 @@
 }
 
 .already-have-an-account-log-in-span {
-  color: var(--base-dark, #2c2c2c);
+  color: var(--base-dark, var(--ktd-ink, #2c2c2c));
   font-family: Outfit, sans-serif;
   font-size: 16px;
   line-height: 45.92px;
@@ -328,7 +333,7 @@
 }
 
 .already-have-an-account-log-in-span2 {
-  color: var(--base-dark, #2c2c2c);
+  color: var(--base-dark, var(--ktd-ink, #2c2c2c));
   font-family: Outfit, sans-serif;
   font-size: 16px;
   line-height: 45.92px;
@@ -385,10 +390,10 @@
     /* Flush to the very top; extra top padding respects the notch/safe area. */
     padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 14px;
     z-index: 100;
-    background: rgba(251, 246, 236, 0.92);
+    background: var(--ktd-panel, rgba(251, 246, 236, 0.92));
     backdrop-filter: saturate(180%) blur(14px);
     -webkit-backdrop-filter: saturate(180%) blur(14px);
-    border-bottom: 1px solid rgba(18, 38, 47, 0.1);
+    border-bottom: 1px solid var(--ktd-line, rgba(18, 38, 47, 0.1));
   }
 
   .Mobile-auth-header__logo {
@@ -413,9 +418,9 @@
     font-size: 0.92rem;
     font-weight: 700;
     line-height: 1;
-    color: #12262f;
+    color: var(--ktd-ink, #12262f);
     background: transparent;
-    border: 1.5px solid rgba(18, 38, 47, 0.1);
+    border: 1.5px solid var(--ktd-line, rgba(18, 38, 47, 0.1));
     border-radius: 999px;
     padding: 10px 18px;
     min-height: 44px;
@@ -423,6 +428,17 @@
     white-space: nowrap;
     touch-action: manipulation;
     transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .Login-header__theme,
+  .Registration-header__theme {
+    display: none;
+  }
+
+  .Mobile-auth-header__theme {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
   }
 
   .Mobile-auth-header__back:hover {
@@ -453,13 +469,13 @@
        offsets and only covers the top of the page, leaving the flat gradient
        stop-color (light blue) as a solid block at the bottom. Replace it with
        a full-bleed, fixed gradient that always covers the whole viewport. */
-    background: linear-gradient(
+    background: var(--ktd-bg, linear-gradient(
       160deg,
       rgba(255, 247, 226, 1) 0%,
       rgba(255, 255, 255, 1) 35%,
       rgba(207, 245, 255, 1) 70%,
       rgba(182, 240, 254, 1) 100%
-    ) no-repeat;
+    ) no-repeat);
     background-attachment: fixed;
     background-size: cover;
   }
@@ -501,7 +517,7 @@
     min-height: auto;
     height: auto;
     box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.98);
+    background: var(--ktd-panel, rgba(255, 255, 255, 0.98));
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
     backdrop-filter: blur(10px);
     margin: 10px 0;
@@ -713,7 +729,7 @@
     margin-top: 20px !important;
     padding: 15px 0 !important;
     text-align: center !important;
-    border-top: 1px solid #eee !important;
+    border-top: 1px solid var(--ktd-line, #eee) !important;
     font-size: 16px !important;
     line-height: 24px !important;
   }
@@ -722,7 +738,7 @@
     display: inline-block !important;
     padding: 8px 12px !important;
     margin-left: 8px !important;
-    background-color: #f8f9fa !important;
+    background-color: var(--ktd-bg, #f8f9fa) !important;
     border-radius: 8px !important;
     min-height: 44px !important;
     line-height: 28px !important;

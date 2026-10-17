@@ -8,7 +8,7 @@
 }
 
 .card {
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   max-width: 600px;
@@ -37,13 +37,13 @@
 
 .message {
   font-size: 18px;
-  color: #7f8c8d;
+  color: var(--ktd-ink-mute, #7f8c8d);
   line-height: 1.6;
   margin-bottom: 30px;
 }
 
 .infoBox {
-  background: #f8f9fa;
+  background: var(--ktd-bg, #f8f9fa);
   border-radius: 12px;
   padding: 25px;
   margin-bottom: 30px;
@@ -52,14 +52,14 @@
 
 .infoBox h3 {
   font-size: 20px;
-  color: #2c3e50;
+  color: var(--ktd-ink, #2c3e50);
   margin: 0 0 15px 0;
   font-weight: 600;
 }
 
 .infoBox p {
   font-size: 16px;
-  color: #555;
+  color: var(--ktd-ink-soft, #555);
   line-height: 1.6;
   margin: 0;
 }
@@ -89,7 +89,7 @@
 
 .secondaryButton {
   padding: 18px 30px;
-  background: white;
+  background: var(--ktd-panel, white);
   color: #667eea;
   border: 2px solid #667eea;
   border-radius: 12px;
@@ -100,7 +100,7 @@
 }
 
 .secondaryButton:hover {
-  background: #f8f9fa;
+  background: var(--ktd-bg, #f8f9fa);
   transform: translateY(-2px);
 }
 

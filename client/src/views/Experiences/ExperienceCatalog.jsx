@@ -223,11 +223,11 @@ const ExperienceCatalog = () => {
         <IconButton
           size="small"
           onClick={() => navigate(`/admin/my-events/${eventId}/experiences`)}
-          sx={{ color: "#616161" }}
+          sx={{ color: "var(--ktd-ink-soft, #616161)" }}
         >
           <ArrowBackIcon fontSize="small" />
         </IconButton>
-        <Typography variant="h4" sx={{ fontWeight: 800, color: "#1D1B20", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+        <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", fontSize: { xs: "1.5rem", md: "2rem" } }}>
           Engagement Catalog
         </Typography>
         <Box sx={{ flex: 1 }} />
@@ -235,7 +235,7 @@ const ExperienceCatalog = () => {
           <RefreshIcon fontSize="small" />
         </IconButton>
       </Box>
-      <Typography sx={{ color: "#71727A", fontSize: 14, mb: 3, ml: 5 }}>
+      <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mb: 3, ml: 5 }}>
         Select an experience type to add to your event.
       </Typography>
 
@@ -249,7 +249,7 @@ const ExperienceCatalog = () => {
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />
+                <SearchIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />
               </InputAdornment>
             ),
           }}
@@ -259,8 +259,8 @@ const ExperienceCatalog = () => {
             "& .MuiOutlinedInput-root": {
               borderRadius: 2,
               fontSize: 13,
-              "& fieldset": { borderColor: "#E0E0E0" },
-              "&:hover fieldset": { borderColor: "#BDBDBD" },
+              "& fieldset": { borderColor: "var(--ktd-line, #E0E0E0)" },
+              "&:hover fieldset": { borderColor: "var(--ktd-line, #BDBDBD)" },
               "&.Mui-focused fieldset": { borderColor: ACCENT },
             },
           }}
@@ -308,9 +308,9 @@ const ExperienceCatalog = () => {
             sx={{
               fontWeight: 600,
               fontSize: 12,
-              background: !selectedCategory ? ACCENT : "#F5F5F5",
-              color: !selectedCategory ? "#fff" : "#616161",
-              "&:hover": { background: !selectedCategory ? "#D4820F" : "#EEEEEE" },
+              background: !selectedCategory ? ACCENT : "var(--ktd-bg, #F5F5F5)",
+              color: !selectedCategory ? "#fff" : "var(--ktd-ink-soft, #616161)",
+              "&:hover": { background: !selectedCategory ? "#D4820F" : "var(--ktd-bg, #EEEEEE)" },
             }}
           />
           {categories.map((cat) => (
@@ -321,9 +321,9 @@ const ExperienceCatalog = () => {
               sx={{
                 fontWeight: 600,
                 fontSize: 12,
-                background: selectedCategory === cat ? ACCENT : "#F5F5F5",
-                color: selectedCategory === cat ? "#fff" : "#616161",
-                "&:hover": { background: selectedCategory === cat ? "#D4820F" : "#EEEEEE" },
+                background: selectedCategory === cat ? ACCENT : "var(--ktd-bg, #F5F5F5)",
+                color: selectedCategory === cat ? "#fff" : "var(--ktd-ink-soft, #616161)",
+                "&:hover": { background: selectedCategory === cat ? "#D4820F" : "var(--ktd-bg, #EEEEEE)" },
               }}
             />
           ))}
@@ -359,7 +359,7 @@ const ExperienceCatalog = () => {
                   opacity: isAvailable ? 1 : 0.9,
                   transition: "transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease",
                   position: "relative",
-                  borderColor: "#eef1f3",
+                  borderColor: "var(--ktd-line, #eef1f3)",
                   boxShadow: "0 10px 24px -16px rgba(13,27,42,0.18)",
                   "&:hover": {
                     transform: "translateY(-3px)",
@@ -380,8 +380,8 @@ const ExperienceCatalog = () => {
                         right: 20,
                         fontSize: "10.5px",
                         fontWeight: 800,
-                        color: "#6b7684",
-                        background: "#f2f4f6",
+                        color: "var(--ktd-ink-soft, #6b7684)",
+                        background: "var(--ktd-bg, #f2f4f6)",
                         px: "9px",
                         py: "3px",
                         borderRadius: "999px",
@@ -417,8 +417,8 @@ const ExperienceCatalog = () => {
                           width: 22,
                           height: 22,
                           borderRadius: "50%",
-                          background: "#fff",
-                          color: "#8a94a0",
+                          background: "var(--ktd-panel, #fff)",
+                          color: "var(--ktd-ink-mute, #8a94a0)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -431,12 +431,12 @@ const ExperienceCatalog = () => {
                   </Box>
 
                   {/* Name */}
-                  <Typography sx={{ fontWeight: 900, fontSize: 17, color: "#0D1B2A", mb: "6px" }}>
+                  <Typography sx={{ fontWeight: 900, fontSize: 17, color: "var(--ktd-ink, #0D1B2A)", mb: "6px" }}>
                     {type.name}
                   </Typography>
 
                   {/* Description */}
-                  <Typography sx={{ fontSize: 13, lineHeight: 1.45, color: "#6b7684", mb: 2, minHeight: 38 }}>
+                  <Typography sx={{ fontSize: 13, lineHeight: 1.45, color: "var(--ktd-ink-soft, #6b7684)", mb: 2, minHeight: 38 }}>
                     {type.description || "Interactive engagement for your event."}
                   </Typography>
 
@@ -448,7 +448,7 @@ const ExperienceCatalog = () => {
                       alignItems: "center",
                       gap: 1,
                       pt: "12px",
-                      borderTop: "1px solid #f0f2f4",
+                      borderTop: "1px solid var(--ktd-line, #f0f2f4)",
                     }}
                   >
                     {type.category ? (
@@ -460,7 +460,7 @@ const ExperienceCatalog = () => {
                           py: "4px",
                           borderRadius: "999px",
                           color: catColor,
-                          background: `color-mix(in srgb, ${catColor} 12%, white)`,
+                          background: `color-mix(in srgb, ${catColor} 12%, var(--ktd-panel, white))`,
                           whiteSpace: "nowrap",
                         }}
                       >
@@ -480,7 +480,7 @@ const ExperienceCatalog = () => {
                           color: catColor,
                           minWidth: 0,
                           px: 1,
-                          "&:hover": { background: `color-mix(in srgb, ${catColor} 8%, white)` },
+                          "&:hover": { background: `color-mix(in srgb, ${catColor} 8%, var(--ktd-panel, white))` },
                         }}
                       >
                         {isCreatingThis ? <CircularProgress size={14} sx={{ color: catColor }} /> : "Add"}
@@ -520,8 +520,8 @@ const ExperienceCatalog = () => {
 
       {/* Empty catalog state */}
       {filteredTypes.length === 0 && !error && (
-        <Box sx={{ textAlign: "center", py: 8, border: "1.5px dashed #E0E0E0", borderRadius: 3, background: "#FAFAFA" }}>
-          <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 14 }}>
+        <Box sx={{ textAlign: "center", py: 8, border: "1.5px dashed var(--ktd-line, #E0E0E0)", borderRadius: 3, background: "var(--ktd-bg, #FAFAFA)" }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 14 }}>
             No experience types available for this filter.
           </Typography>
           {(selectedCategory || searchQuery) && (

@@ -37,25 +37,25 @@ const tableStyles = {
   headerCell: {
     fontWeight: 600,
     fontSize: '12px',
-    color: '#6B7280',
+    color: 'var(--ktd-ink-soft, #6B7280)',
     textTransform: 'uppercase',
-    borderBottom: '1px solid #E5E7EB',
+    borderBottom: '1px solid var(--ktd-line, #E5E7EB)',
     padding: '10px 12px',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: 'var(--ktd-bg, #F9FAFB)',
   },
   bodyCell: {
     fontSize: '14px',
-    color: '#111827',
-    borderBottom: '1px solid #F3F4F6',
+    color: 'var(--ktd-ink, #111827)',
+    borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
     padding: '10px 12px',
   },
 };
 
 const roleChipStyles = {
-  owner: { backgroundColor: '#EEF2FF', color: '#4F46E5' },
-  admin: { backgroundColor: '#FEF3C7', color: '#D97706' },
-  member: { backgroundColor: '#ECFDF5', color: '#059669' },
-  verifier: { backgroundColor: '#FDE8E8', color: '#E53E3E' },
+  owner: { backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' },
+  admin: { backgroundColor: 'color-mix(in srgb, #FEF3C7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: '#D97706' },
+  member: { backgroundColor: 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: '#059669' },
+  verifier: { backgroundColor: 'color-mix(in srgb, #FDE8E8 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', color: '#E53E3E' },
 };
 
 const inputStyle = {
@@ -63,7 +63,7 @@ const inputStyle = {
   padding: '9px 12px',
   fontSize: '14px',
   borderRadius: '8px',
-  border: '1px solid #E5E7EB',
+  border: '1px solid var(--ktd-line, #E5E7EB)',
   outline: 'none',
   fontFamily: 'inherit',
 };
@@ -261,10 +261,10 @@ const TeamSection = () => {
       <Box data-testid="section-team">
         <SettingsCard title="Team">
           <Box sx={{ textAlign: 'center', py: 4 }}>
-            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#111827', mb: 1 }}>
+            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
               No organization found
             </Typography>
-            <Typography sx={{ fontSize: '14px', color: '#6B7280', mb: 3 }}>
+            <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 3 }}>
               You need an organization to manage team members. Create one to get started.
             </Typography>
             <Button
@@ -301,7 +301,7 @@ const TeamSection = () => {
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
             size="small"
-            sx={{ minWidth: 120, fontSize: '14px', borderRadius: '8px', '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' } }}
+            sx={{ minWidth: 120, fontSize: '14px', borderRadius: '8px', '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--ktd-line, #E5E7EB)' } }}
           >
             <MenuItem value="all">All Roles</MenuItem>
             <MenuItem value="owner">Owner</MenuItem>
@@ -344,7 +344,7 @@ const TeamSection = () => {
                         {member.firstName ? `${member.firstName} ${member.lastName || ''}`.trim() : (member.email || member.userId)}
                       </Typography>
                       {member.firstName && member.email && (
-                        <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>{member.email}</Typography>
+                        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>{member.email}</Typography>
                       )}
                     </TableCell>
                     <TableCell sx={tableStyles.bodyCell}>
@@ -361,7 +361,7 @@ const TeamSection = () => {
                           ))}
                         </TextField>
                       ) : (
-                        <Typography sx={{ fontSize: '13px', color: '#374151' }}>{getBusinessName(member.businessId)}</Typography>
+                        <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink, #374151)' }}>{getBusinessName(member.businessId)}</Typography>
                       )}
                     </TableCell>
                     <TableCell sx={tableStyles.bodyCell}>
@@ -398,7 +398,7 @@ const TeamSection = () => {
                           </Button>
                           <Button
                             size="small" onClick={() => setEditingId(null)}
-                            sx={{ textTransform: 'none', fontSize: '12px', padding: '3px 10px', borderRadius: '6px', color: '#6B7280', '&:hover': { backgroundColor: '#F3F4F6' } }}
+                            sx={{ textTransform: 'none', fontSize: '12px', padding: '3px 10px', borderRadius: '6px', color: 'var(--ktd-ink-soft, #6B7280)', '&:hover': { backgroundColor: 'var(--ktd-bg, #F3F4F6)' } }}
                           >
                             Cancel
                           </Button>
@@ -408,20 +408,20 @@ const TeamSection = () => {
                           <Button
                             size="small"
                             onClick={() => { setEditingId(member.userId); setEditForm({ role: member.role || 'member', businessId: member.businessId || orgId }); }}
-                            sx={{ textTransform: 'none', fontSize: '13px', color: '#4F46E5', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: '#EEF2FF' } }}
+                            sx={{ textTransform: 'none', fontSize: '13px', color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' } }}
                           >
                             Edit
                           </Button>
                           <Button
                             size="small"
                             onClick={() => setRemoveConfirm({ open: true, member })}
-                            sx={{ textTransform: 'none', fontSize: '13px', color: '#EF4444', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: '#FEF2F2' } }}
+                            sx={{ textTransform: 'none', fontSize: '13px', color: '#EF4444', fontWeight: 500, padding: '4px 10px', '&:hover': { backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' } }}
                           >
                             Remove
                           </Button>
                         </Box>
                       ) : (
-                        <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>—</Typography>
+                        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>—</Typography>
                       )}
                     </TableCell>
                   </TableRow>
@@ -430,7 +430,7 @@ const TeamSection = () => {
               {filteredMembers.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={4} sx={{ ...tableStyles.bodyCell, textAlign: 'center', py: 3 }}>
-                    <Typography sx={{ fontSize: '14px', color: '#6B7280' }}>
+                    <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                       {searchQuery || roleFilter !== 'all' ? 'No members match your filters' : 'No team members yet'}
                     </Typography>
                   </TableCell>
@@ -448,12 +448,12 @@ const TeamSection = () => {
           <IconButton size="small" onClick={() => setInviteOpen(false)}><CloseIcon fontSize="small" /></IconButton>
         </DialogTitle>
         <DialogContent sx={{ padding: '16px 24px' }}>
-          <Typography sx={{ fontSize: '13px', color: '#6B7280', mb: 2 }}>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 2 }}>
             Add a team member to your business.
           </Typography>
           {inviteError && (
-            <Box sx={{ backgroundColor: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '8px', padding: '10px 14px', mb: 2 }}>
-              <Typography sx={{ fontSize: '13px', color: '#DC2626' }}>{inviteError}</Typography>
+            <Box sx={{ backgroundColor: 'color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', border: '1px solid color-mix(in srgb, #FECACA var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))', borderRadius: '8px', padding: '10px 14px', mb: 2 }}>
+              <Typography sx={{ fontSize: '13px', color: 'color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)' }}>{inviteError}</Typography>
             </Box>
           )}
 
@@ -469,7 +469,7 @@ const TeamSection = () => {
                   textTransform: 'none', fontSize: '13px', borderRadius: '8px', padding: '6px 16px',
                   ...(inviteMode === mode
                     ? { backgroundColor: '#4F46E5', '&:hover': { backgroundColor: '#4338CA' } }
-                    : { color: '#6B7280', borderColor: '#E5E7EB', '&:hover': { backgroundColor: '#F9FAFB' } }),
+                    : { color: 'var(--ktd-ink-soft, #6B7280)', borderColor: 'var(--ktd-line, #E5E7EB)', '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)' } }),
                 }}
                 disableElevation
               >
@@ -557,7 +557,7 @@ const TeamSection = () => {
           </TextField>
         </DialogContent>
         <DialogActions sx={{ padding: '12px 24px 20px', gap: '12px' }}>
-          <Button variant="outlined" onClick={() => setInviteOpen(false)} sx={{ textTransform: 'none', borderRadius: '8px', color: '#6B7280', borderColor: '#E5E7EB' }}>
+          <Button variant="outlined" onClick={() => setInviteOpen(false)} sx={{ textTransform: 'none', borderRadius: '8px', color: 'var(--ktd-ink-soft, #6B7280)', borderColor: 'var(--ktd-line, #E5E7EB)' }}>
             Cancel
           </Button>
           <Button
@@ -573,19 +573,19 @@ const TeamSection = () => {
 
       {/* Remove Member Confirmation Dialog */}
       <Dialog open={removeConfirm.open} onClose={() => setRemoveConfirm({ open: false, member: null })} PaperProps={{ sx: { borderRadius: '12px', padding: '8px', maxWidth: '400px', width: '100%' } }}>
-        <DialogTitle sx={{ fontSize: '18px', fontWeight: 600, color: '#D32F2F', padding: '16px 24px 8px' }}>
+        <DialogTitle sx={{ fontSize: '18px', fontWeight: 600, color: 'color-mix(in srgb, #D32F2F var(--ktd-text-mix, 100%), #fff)', padding: '16px 24px 8px' }}>
           Remove Member
         </DialogTitle>
         <DialogContent sx={{ padding: '16px 24px' }}>
-          <Typography sx={{ fontSize: '14px', color: '#555', mb: 1 }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #555)', mb: 1 }}>
             Are you sure you want to remove <strong>{removeConfirm.member?.email || removeConfirm.member?.firstName || 'this member'}</strong> from the business?
           </Typography>
-          <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             They will be unlinked from the business but their account will remain active. They can be re-added later.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ padding: '12px 24px 20px', gap: '12px' }}>
-          <Button variant="outlined" onClick={() => setRemoveConfirm({ open: false, member: null })} disabled={removing} sx={{ textTransform: 'none', borderRadius: '8px', color: '#6B7280', borderColor: '#E5E7EB' }}>
+          <Button variant="outlined" onClick={() => setRemoveConfirm({ open: false, member: null })} disabled={removing} sx={{ textTransform: 'none', borderRadius: '8px', color: 'var(--ktd-ink-soft, #6B7280)', borderColor: 'var(--ktd-line, #E5E7EB)' }}>
             Cancel
           </Button>
           <Button

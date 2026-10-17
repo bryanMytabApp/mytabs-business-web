@@ -74,12 +74,12 @@ const UrbanHTXRouteGuard = ({ children, featureName = "This feature" }) => {
         <LockOutlinedIcon sx={{ fontSize: 64, color: "#F09925", mb: 2 }} />
         <Typography
           variant="h5"
-          sx={{ fontWeight: 700, color: "#1D1B20", mb: 1 }}
+          sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 1 }}
         >
           Access Restricted
         </Typography>
         <Typography
-          sx={{ color: "#71727A", mb: 3, maxWidth: 480, lineHeight: 1.6 }}
+          sx={{ color: "var(--ktd-ink-soft, #71727A)", mb: 3, maxWidth: 480, lineHeight: 1.6 }}
         >
           {featureName} is only available to UrbanHTX organization accounts.
           Contact your administrator for access.

@@ -27,9 +27,10 @@
 // _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 18.1, 18.2, 19.6, 19.7, 19.8_
 
 import React, { useCallback, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import MegaMenu from "./MegaMenu";
+import ThemeToggle from "../../../theme/ThemeToggle";
 import useReducedMotion from "../hooks/useReducedMotion";
 import tabsLogo from "../../../assets/menu/HomeviewTab.svg";
 import { PRODUCT_SLUGS, productContent } from "../products/productContent";
@@ -99,6 +100,7 @@ export default function NavigationBar() {
   // and this state is ignored (CSS-gated).
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const navigate = useNavigate();
 
   const openProducts = useCallback(() => setOpenMenu("products"), []);
   const openSolutions = useCallback(() => setOpenMenu("solutions"), []);
@@ -128,8 +130,10 @@ export default function NavigationBar() {
         typeof document !== "undefined" ? document.getElementById(sectionId) : null;
 
       if (!target) {
-        // No such section on this page: no-op, retain scroll position (Req 1.7).
+        // Section lives on the homepage (clicked from another marketing page):
+        // go there; Homepage scrolls to the hash.
         event.preventDefault();
+        navigate(`/#${sectionId}`);
         return;
       }
 
@@ -139,7 +143,7 @@ export default function NavigationBar() {
         block: "start",
       });
     },
-    [closeMenus, prefersReducedMotion]
+    [closeMenus, prefersReducedMotion, navigate]
   );
 
   return (
@@ -219,6 +223,8 @@ export default function NavigationBar() {
         </div>
 
         <div className="marketing-nav__actions">
+          <ThemeToggle className="marketing-nav__theme" />
+
           {/* Existing authenticated app login route (Req 19.8). */}
           <Link to="/login" className="marketing-nav__login" onClick={closeMobile}>
             Log in

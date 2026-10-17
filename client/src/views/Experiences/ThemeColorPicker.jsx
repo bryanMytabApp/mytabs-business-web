@@ -36,13 +36,13 @@ export default function ThemeColorPicker({
   const color = value || "#00A9D6";
   return (
     <Box
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 3, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 3, background: "var(--ktd-panel, #fff)" }}
       data-testid="theme-color-picker"
     >
-      <Typography sx={{ fontSize: 13, fontWeight: 700, mb: 0.5, color: "#111827" }}>
+      <Typography sx={{ fontSize: 13, fontWeight: 700, mb: 0.5, color: "var(--ktd-ink, #111827)" }}>
         {label}
       </Typography>
-      <Typography sx={{ fontSize: 12, color: "#6B7280", mb: 1.5 }}>{helper}</Typography>
+      <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mb: 1.5 }}>{helper}</Typography>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
         {THEME_PRESETS.map((c) => {
@@ -87,7 +87,7 @@ export default function ThemeColorPicker({
           aria-label="Custom theme color"
           data-testid="theme-color-custom"
         />
-        <Typography sx={{ fontSize: 12, color: "#6B7280", ml: 0.5 }}>{color}</Typography>
+        <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", ml: 0.5 }}>{color}</Typography>
       </Box>
     </Box>
   );

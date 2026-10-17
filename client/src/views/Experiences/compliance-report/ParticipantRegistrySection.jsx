@@ -123,7 +123,7 @@ const ParticipantRegistrySection = ({ data, winners, drawings }) => {
       </Typography>
 
       {count === 0 ? (
-        <Typography sx={{ fontSize: "14px", color: "#666", fontStyle: "italic" }}>
+        <Typography sx={{ fontSize: "14px", color: "var(--ktd-ink-soft, #666)", fontStyle: "italic" }}>
           No entries recorded
         </Typography>
       ) : (

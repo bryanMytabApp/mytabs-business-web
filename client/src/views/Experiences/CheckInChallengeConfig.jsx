@@ -53,23 +53,23 @@ const STEPS = ["Check-In Points", "Milestone Rewards", "Settings & Review"];
  * its own brand color while adopting the raffle look.
  */
 const CIC_STYLES = `
-.cic-wrap{min-height:100vh;background:linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%);padding:24px;font-family:'Nunito',sans-serif;color:#2d3748;overflow-x:hidden}
-.cic-wrap .MuiOutlinedInput-root{background:#fff}
-.cic-wrap .MuiInputLabel-shrink{background:#fff;padding:0 6px}
+.cic-wrap{min-height:100vh;background:var(--ktd-bg, linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%));padding:24px;font-family:'Nunito',sans-serif;color:var(--ktd-ink, #2d3748);overflow-x:hidden}
+.cic-wrap .MuiOutlinedInput-root{background:var(--ktd-panel, #fff)}
+.cic-wrap .MuiInputLabel-shrink{background:var(--ktd-panel, #fff);padding:0 6px}
 .cic-pg-h{font-size:22px;font-weight:700;color:${ACCENT};margin-bottom:5px;font-family:'Outfit','Nunito',sans-serif}
-.cic-pg-s{font-size:13px;color:#6B7280;margin-bottom:24px;line-height:1.5}
-.cic-steps{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.75);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:14px 18px;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.cic-pg-s{font-size:13px;color:var(--ktd-ink-soft, #6B7280);margin-bottom:24px;line-height:1.5}
+.cic-steps{display:inline-flex;align-items:center;gap:4px;background:var(--ktd-panel, rgba(255,255,255,0.75));backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(200,220,240,0.6);box-shadow:0 4px 20px rgba(0,100,180,0.06);border-radius:14px;padding:14px 18px;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .cic-steps::-webkit-scrollbar{display:none}
-.cic-step-btn{padding:8px 14px;border:none;border-radius:9px;font-size:12px;font-weight:500;color:#5a738a;cursor:default;transition:all 0.22s;font-family:'Nunito',sans-serif;background:none;white-space:nowrap}
+.cic-step-btn{padding:8px 14px;border:none;border-radius:9px;font-size:12px;font-weight:500;color:var(--ktd-ink-soft, #5a738a);cursor:default;transition:all 0.22s;font-family:'Nunito',sans-serif;background:none;white-space:nowrap}
 .cic-step-btn.cur{background:${ACCENT};color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(34,197,94,0.25)}
 .cic-step-btn.done{color:#1ab76b;font-weight:600}
-.cic-card{background:#FFFFFF;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
-.cic-foot{position:sticky;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-top:1px solid #E5E7EB;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -2px 12px rgba(0,0,0,.04);border-radius:0 0 16px 16px;margin-top:20px}
+.cic-card{background:var(--ktd-panel, #FFFFFF);border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+.cic-foot{position:sticky;bottom:0;background:var(--ktd-panel, rgba(255,255,255,.92));backdrop-filter:blur(16px);border-top:1px solid var(--ktd-line, #E5E7EB);padding:13px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -2px 12px rgba(0,0,0,.04);border-radius:0 0 16px 16px;margin-top:20px}
 .cic-bn{background:${ACCENT};color:#fff;border:none;border-radius:12px;padding:12px 34px;font-size:14.5px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(34,197,94,.33);transition:all .2s cubic-bezier(.4,0,.2,1)}
 .cic-bn:hover{background:#16A34A;transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,197,94,.40)}
 .cic-bn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.cic-bb{background:rgba(255,255,255,.80);color:#2d3748;border:1.5px solid rgba(0,0,0,.09);border-radius:10px;padding:8px 17px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s cubic-bezier(.4,0,.2,1)}
-.cic-bb:hover{background:#fff}
+.cic-bb{background:var(--ktd-panel, rgba(255,255,255,.80));color:var(--ktd-ink, #2d3748);border:1.5px solid var(--ktd-line, rgba(0,0,0,.09));border-radius:10px;padding:8px 17px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s cubic-bezier(.4,0,.2,1)}
+.cic-bb:hover{background:var(--ktd-panel, #fff)}
 .cic-bb:disabled{opacity:.45;cursor:not-allowed}
 `;
 
@@ -259,7 +259,7 @@ const QrAssociationControl = memo(({ point, idx, error, onAssociate }) => {
   const code = point.checkInCode ?? "";
   return (
     <Box>
-      <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#374151", mb: 0.5 }}>
+      <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
         QR Check-In Code
       </Typography>
       <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
@@ -268,10 +268,10 @@ const QrAssociationControl = memo(({ point, idx, error, onAssociate }) => {
             icon={<CheckCircleOutlineIcon />}
             label={code}
             data-testid={`checkin-code-${idx}`}
-            sx={{ background: "#E8F5E9", color: "#2E7D32", fontWeight: 700, fontFamily: "monospace" }}
+            sx={{ background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)", fontWeight: 700, fontFamily: "monospace" }}
           />
         ) : (
-          <Typography sx={{ fontSize: 12, color: "#9CA3AF" }} data-testid={`checkin-code-empty-${idx}`}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)" }} data-testid={`checkin-code-empty-${idx}`}>
             No code associated
           </Typography>
         )}
@@ -324,7 +324,7 @@ const PointEditor = memo(({ point, idx, count, errors, onUpdate, onDelete, onAss
   return (
     <Box
       data-testid={`point-editor-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -438,7 +438,7 @@ const MilestoneEditor = memo(({ milestone, idx, points, errors, onUpdate, onDele
   return (
     <Box
       data-testid={`milestone-editor-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -767,7 +767,7 @@ const CheckInChallengeConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Check-In Points ({form.checkInPoints.length}/{LIMITS.MAX_POINTS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Define each location or session attendees can check in at. Associate a QR code, set a point value, and optionally restrict check-ins to a time window.
       </Typography>
 
@@ -807,7 +807,7 @@ const CheckInChallengeConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Milestone Rewards ({form.milestoneRewards.length}/{LIMITS.MAX_MILESTONES})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Reward attendees for reaching a check-in threshold or completing a required set of points. Milestones are optional.
       </Typography>
 
@@ -818,7 +818,7 @@ const CheckInChallengeConfig = () => {
       )}
 
       {form.milestoneRewards.length === 0 && (
-        <Typography sx={{ fontSize: 13, color: "#9CA3AF", mb: 2 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-mute, #9CA3AF)", mb: 2 }}>
           No milestone rewards configured.
         </Typography>
       )}
@@ -852,12 +852,12 @@ const CheckInChallengeConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Settings & Review
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Configure the leaderboard, review the challenge, then save the configuration to this experience.
       </Typography>
 
       {/* Leaderboard setting (Requirement 11.4). */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
         <FormControlLabel
           control={
             <Switch
@@ -870,7 +870,7 @@ const CheckInChallengeConfig = () => {
           label={
             <Box>
               <Typography sx={{ fontSize: 14, fontWeight: 700 }}>Leaderboard</Typography>
-              <Typography sx={{ fontSize: 12, color: "#6B7280" }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                 Rank attendees by the points they earn.
               </Typography>
             </Box>
@@ -878,15 +878,15 @@ const CheckInChallengeConfig = () => {
         />
       </Box>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.checkInPoints.length} check-in point{form.checkInPoints.length === 1 ? "" : "s"} ·{" "}
           {form.milestoneRewards.length} milestone{form.milestoneRewards.length === 1 ? "" : "s"}
         </Typography>
         {form.checkInPoints.map((pt, idx) => (
-          <Typography key={pt.id} sx={{ fontSize: 13, color: "#374151" }}>
+          <Typography key={pt.id} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
             {idx + 1}. {pt.label || `Point ${idx + 1}`}{" "}
-            <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+            <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
               ({pt.pointValue} pts{pt.timeWindow ? " · windowed" : ""})
             </Typography>
           </Typography>

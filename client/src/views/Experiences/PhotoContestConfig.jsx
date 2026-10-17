@@ -196,7 +196,7 @@ const WindowFields = memo(({ prefix, title, startLabel, endLabel, window, errors
   return (
     <Box
       data-testid={`window-editor-${prefix}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13, mb: 1.5 }}>
         {title}
@@ -386,7 +386,7 @@ const PhotoContestConfig = () => {
         <Typography variant="h6" sx={{ mb: 0.5 }}>
           Windows & Moderation
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
           Set when attendees may submit photos and when the community may vote, and choose how
           submissions are moderated before appearing publicly.
         </Typography>
@@ -421,7 +421,7 @@ const PhotoContestConfig = () => {
         />
 
         <Box
-          sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+          sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
         >
           <FormControl
             component="fieldset"
@@ -484,7 +484,7 @@ const PhotoContestConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Limits & Media
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Cap how many photos each attendee may submit and how many votes each may cast, constrain the
         accepted image types and size, and set how many winners the contest awards.
       </Typography>
@@ -614,28 +614,28 @@ const PhotoContestConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review & Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Review your photo contest configuration, then save it to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Submission window:{" "}
           {form.submissionWindow.start?.format?.("MMM D, YYYY h:mm A") || "—"} →{" "}
           {form.submissionWindow.end?.format?.("MMM D, YYYY h:mm A") || "—"}
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Voting window: {form.votingWindow.start?.format?.("MMM D, YYYY h:mm A") || "—"} →{" "}
           {form.votingWindow.end?.format?.("MMM D, YYYY h:mm A") || "—"}
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Moderation: {form.moderationMode}
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Limits: {form.submissionsPerAttendeeLimit} submission(s) ·{" "}
           {form.votesPerAttendeeLimit} vote(s) per attendee · {form.winnerCount} winner(s)
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151" }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
           Media: {allowedFileTypes.join(", ") || "—"} · up to{" "}
           {Number(maxFileSize || 0).toLocaleString()} bytes
         </Typography>

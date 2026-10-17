@@ -291,10 +291,10 @@ const AllExperiencesDashboard = () => {
       {/* Header */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 800, color: "#1D1B20", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", fontSize: { xs: "1.5rem", md: "2rem" } }}>
             Tab <span style={{ color: "#f97316" }}>Engagements</span>
           </Typography>
-          <Typography sx={{ color: "#71727A", fontSize: 14, mt: 0.5 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mt: 0.5 }}>
             All interactive engagements across your events.
           </Typography>
         </Box>
@@ -369,7 +369,7 @@ const AllExperiencesDashboard = () => {
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />
+                <SearchIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />
               </InputAdornment>
             ),
           }}
@@ -378,7 +378,7 @@ const AllExperiencesDashboard = () => {
             "& .MuiOutlinedInput-root": {
               borderRadius: "20px",
               fontSize: 14,
-              background: "#fff",
+              background: "var(--ktd-panel, #fff)",
             },
           }}
         />
@@ -398,9 +398,9 @@ const AllExperiencesDashboard = () => {
                   fontSize: 13,
                   px: 1,
                   cursor: "pointer",
-                  background: isActive ? ACCENT : "#F5F5F5",
-                  color: isActive ? "#fff" : "#616161",
-                  "&:hover": { background: isActive ? "#D4820F" : "#E8E8E8" },
+                  background: isActive ? ACCENT : "var(--ktd-bg, #F5F5F5)",
+                  color: isActive ? "#fff" : "var(--ktd-ink-soft, #616161)",
+                  "&:hover": { background: isActive ? "#D4820F" : "var(--ktd-bg, #E8E8E8)" },
                 }}
               />
             );
@@ -409,7 +409,7 @@ const AllExperiencesDashboard = () => {
         <Chip
           label={`${filteredInstances.length} engagement${filteredInstances.length !== 1 ? "s" : ""}`}
           size="small"
-          sx={{ fontWeight: 600, fontSize: 12, background: "#E3F2FD", color: "#1565C0", ml: "auto" }}
+          sx={{ fontWeight: 600, fontSize: 12, background: "color-mix(in srgb, #E3F2FD var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)", ml: "auto" }}
         />
       </Box>
       )}
@@ -432,7 +432,7 @@ const AllExperiencesDashboard = () => {
       {/* No results from search/filter */}
       {allInstances.length > 0 && filteredInstances.length === 0 && (
         <Box sx={{ textAlign: "center", py: 6 }}>
-          <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 15 }}>No engagements match your search.</Typography>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 15 }}>No engagements match your search.</Typography>
           <Button size="small" onClick={() => { setSearchQuery(""); setActiveFilter("All"); }} sx={{ mt: 1, textTransform: "none", fontWeight: 600 }}>
             Clear filters
           </Button>
@@ -448,7 +448,7 @@ const AllExperiencesDashboard = () => {
             return (
               <Grid item xs={12} sm={6} md={4} key={selectKey}>
                 <Box sx={{ mb: 0.5 }}>
-                  <Typography sx={{ fontSize: 11, fontWeight: 600, color: "#9E9E9E", mb: 0.5, px: 0.5 }}>
+                  <Typography sx={{ fontSize: 11, fontWeight: 600, color: "var(--ktd-ink-mute, #9E9E9E)", mb: 0.5, px: 0.5 }}>
                     {instance.eventName}
                   </Typography>
                   <Box sx={{ position: "relative", borderRadius: "22px", overflow: "visible", outline: selectMode && isSelected ? `3px solid ${ACCENT}` : "none", outlineOffset: "2px", transition: "outline-color 0.15s ease" }}>
@@ -464,8 +464,8 @@ const AllExperiencesDashboard = () => {
                           width: 26,
                           height: 26,
                           borderRadius: "50%",
-                          border: isSelected ? `2px solid ${ACCENT}` : "2px solid #BDBDBD",
-                          background: isSelected ? ACCENT : "#fff",
+                          border: isSelected ? `2px solid ${ACCENT}` : "2px solid var(--ktd-line, #BDBDBD)",
+                          background: isSelected ? ACCENT : "var(--ktd-panel, #fff)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -474,7 +474,7 @@ const AllExperiencesDashboard = () => {
                         }}
                       >
                         {isSelected && (
-                          <Box sx={{ width: 10, height: 10, borderRadius: "50%", background: "#fff" }} />
+                          <Box sx={{ width: 10, height: 10, borderRadius: "50%", background: "var(--ktd-panel, #fff)" }} />
                         )}
                       </Box>
                     )}
@@ -500,7 +500,7 @@ const AllExperiencesDashboard = () => {
           transform: "translate(-50%, -50%)",
           width: 420,
           maxHeight: "70vh",
-          bgcolor: "#fff",
+          bgcolor: "var(--ktd-panel, #fff)",
           borderRadius: 3,
           boxShadow: "0 20px 60px rgba(0,0,0,0.2)",
           display: "flex",
@@ -508,10 +508,10 @@ const AllExperiencesDashboard = () => {
           overflow: "hidden",
         }}>
           <Box sx={{ p: 3, pb: 2 }}>
-            <Typography sx={{ fontWeight: 800, fontSize: 18, color: "#1D1B20", mb: 0.5 }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 18, color: "var(--ktd-ink, #1D1B20)", mb: 0.5 }}>
               Select an Event
             </Typography>
-            <Typography sx={{ fontSize: 13, color: "#71727A", mb: 2 }}>
+            <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 2 }}>
               Choose which event to add an engagement to.
             </Typography>
             <TextField
@@ -523,7 +523,7 @@ const AllExperiencesDashboard = () => {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />
+                    <SearchIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />
                   </InputAdornment>
                 ),
               }}
@@ -556,7 +556,7 @@ const AllExperiencesDashboard = () => {
                     sx={{
                       borderRadius: 2,
                       mb: 0.5,
-                      "&:hover": { background: "#FFF3E0" },
+                      "&:hover": { background: "color-mix(in srgb, #FFF3E0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                     }}
                   >
                     <ListItemAvatar>
@@ -592,7 +592,7 @@ const AllExperiencesDashboard = () => {
               const q = eventSearchQuery.toLowerCase();
               return (ev.name || ev.title || "").toLowerCase().includes(q);
             }).length === 0 && (
-              <Typography sx={{ textAlign: "center", color: "#9E9E9E", py: 3, fontSize: 13 }}>
+              <Typography sx={{ textAlign: "center", color: "var(--ktd-ink-mute, #9E9E9E)", py: 3, fontSize: 13 }}>
                 No events found.
               </Typography>
             )}

@@ -18,8 +18,8 @@
   height: 32px;
   border-radius: 50%;
   background: transparent;
-  color: #64748B;
-  border: 1px solid #CBD5E1;
+  color: var(--ktd-ink-soft, #64748B);
+  border: 1px solid color-mix(in srgb, #CBD5E1 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff));
   cursor: pointer;
   padding: 0;
   display: inline-flex;
@@ -28,7 +28,7 @@
   transition: color .12s ease, border-color .12s ease, background-color .12s ease;
 }
 .th-help-btn:hover {
-  color: #2563EB;
+  color: color-mix(in srgb, #2563EB var(--ktd-text-mix, 100%), #fff);
   border-color: #2563EB;
   background: rgba(37, 99, 235, .06);
 }
@@ -48,7 +48,7 @@
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: #1F2937;
+  color: var(--ktd-ink, #1F2937);
   cursor: pointer;
   font: inherit;
   font-size: 13px;
@@ -56,8 +56,8 @@
   max-width: 220px;
   transition: background-color .12s ease, border-color .12s ease;
 }
-.th-profile-btn:hover { background: #F3F4F6; }
-.th-profile-btn-open { background: #F3F4F6; border-color: #E5E7EB; }
+.th-profile-btn:hover { background: var(--ktd-bg, #F3F4F6); }
+.th-profile-btn-open { background: var(--ktd-bg, #F3F4F6); border-color: var(--ktd-line, #E5E7EB); }
 .th-profile-btn:focus-visible {
   outline: 2px solid #93C5FD;
   outline-offset: 2px;
@@ -70,7 +70,7 @@
   max-width: 140px;
 }
 
-.th-caret { color: #6B7280; flex-shrink: 0; }
+.th-caret { color: var(--ktd-ink-soft, #6B7280); flex-shrink: 0; }
 
 .th-avatar {
   width: 26px; height: 26px;
@@ -97,8 +97,8 @@
   top: 60px;
   right: 8px;
   min-width: 280px;
-  background: #fff;
-  border: 1px solid #E5E7EB;
+  background: var(--ktd-panel, #fff);
+  border: 1px solid var(--ktd-line, #E5E7EB);
   border-radius: 10px;
   box-shadow: 0 12px 32px rgba(15, 23, 42, .12);
   padding: 10px;
@@ -120,14 +120,14 @@
 .th-profile-name-lg {
   font-size: 14px;
   font-weight: 700;
-  color: #111827;
+  color: var(--ktd-ink, #111827);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .th-profile-email {
   font-size: 12px;
-  color: #6B7280;
+  color: var(--ktd-ink-soft, #6B7280);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -144,7 +144,7 @@
   font-size: 12px;
 }
 .th-profile-meta dt {
-  color: #6B7280;
+  color: var(--ktd-ink-soft, #6B7280);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -153,7 +153,7 @@
 }
 .th-profile-meta dd {
   margin: 0;
-  color: #111827;
+  color: var(--ktd-ink, #111827);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -162,7 +162,7 @@
 
 .th-profile-divider {
   height: 1px;
-  background: #E5E7EB;
+  background: var(--ktd-raised, #E5E7EB);
   margin: 6px 0;
 }
 
@@ -172,16 +172,16 @@
   text-align: left;
   background: transparent;
   border: none;
-  color: #111827;
+  color: var(--ktd-ink, #111827);
   font: inherit;
   font-size: 13px;
   padding: 8px 10px;
   border-radius: 6px;
   cursor: pointer;
 }
-.th-profile-link:hover { background: #F3F4F6; }
-.th-profile-link-danger { color: #DC2626; }
-.th-profile-link-danger:hover { background: #FEF2F2; }
+.th-profile-link:hover { background: var(--ktd-bg, #F3F4F6); }
+.th-profile-link-danger { color: color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff); }
+.th-profile-link-danger:hover { background: color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff)); }
 
 @media (max-width: 540px) {
   .th-profile-name { display: none; }
@@ -190,7 +190,7 @@
 
 /* Support button active state */
 .th-help-btn-active {
-  color: #2563EB;
+  color: color-mix(in srgb, #2563EB var(--ktd-text-mix, 100%), #fff);
   border-color: #2563EB;
   background: rgba(37, 99, 235, .06);
 }
@@ -201,8 +201,8 @@
   top: 60px;
   right: 8px;
   min-width: 240px;
-  background: #fff;
-  border: 1px solid #E5E7EB;
+  background: var(--ktd-panel, #fff);
+  border: 1px solid var(--ktd-line, #E5E7EB);
   border-radius: 10px;
   box-shadow: 0 12px 32px rgba(15, 23, 42, .12);
   padding: 0;
@@ -218,20 +218,20 @@
   padding: 14px 16px 10px;
   font-size: 15px;
   font-weight: 700;
-  color: #111827;
+  color: var(--ktd-ink, #111827);
 }
 
 .th-support-ext {
-  color: #6B7280;
+  color: var(--ktd-ink-soft, #6B7280);
   display: inline-flex;
   align-items: center;
   transition: color .12s;
 }
-.th-support-ext:hover { color: #2563EB; }
+.th-support-ext:hover { color: color-mix(in srgb, #2563EB var(--ktd-text-mix, 100%), #fff); }
 
 .th-support-divider {
   height: 1px;
-  background: #E5E7EB;
+  background: var(--ktd-raised, #E5E7EB);
   margin: 0;
 }
 
@@ -241,7 +241,7 @@
   text-align: left;
   background: transparent;
   border: none;
-  color: #111827;
+  color: var(--ktd-ink, #111827);
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -249,10 +249,10 @@
   cursor: pointer;
   transition: background-color .1s;
 }
-.th-support-link:hover { background: #F3F4F6; }
+.th-support-link:hover { background: var(--ktd-bg, #F3F4F6); }
 
 .th-support-link-feedback {
-  color: #2563EB;
+  color: color-mix(in srgb, #2563EB var(--ktd-text-mix, 100%), #fff);
   font-weight: 600;
 }
-.th-support-link-feedback:hover { background: #EFF6FF; }
+.th-support-link-feedback:hover { background: color-mix(in srgb, #EFF6FF var(--ktd-tint, 100%), var(--ktd-panel, #fff)); }

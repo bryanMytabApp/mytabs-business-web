@@ -157,7 +157,7 @@ const SSOConfigPanel = ({ orgId }) => {
       {/* Header */}
       <div style={styles.header}>
         <h2 style={styles.title}>
-          <SecurityIcon style={{ color: "#4F46E5", marginRight: 8 }} fontSize="small" />
+          <SecurityIcon style={{ color: "color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)", marginRight: 8 }} fontSize="small" />
           SSO Configuration
         </h2>
         <p style={styles.subtitle}>
@@ -172,7 +172,7 @@ const SSOConfigPanel = ({ orgId }) => {
           <div style={styles.toggleDesc}>Members with verified domains can sign in via your identity provider</div>
         </div>
         <button
-          style={{ ...styles.toggle, backgroundColor: ssoEnabled ? "#4F46E5" : "#D1D5DB" }}
+          style={{ ...styles.toggle, backgroundColor: ssoEnabled ? "#4F46E5" : "var(--ktd-raised, #D1D5DB)" }}
           onClick={() => setSsoEnabled(!ssoEnabled)}
           aria-label="Toggle SSO"
         >
@@ -187,7 +187,7 @@ const SSOConfigPanel = ({ orgId }) => {
           <div style={styles.toggleDesc}>Only users with a verified organization email domain can access the business portal and mobile app under this organization</div>
         </div>
         <button
-          style={{ ...styles.toggle, backgroundColor: domainRestricted ? "#4F46E5" : "#D1D5DB" }}
+          style={{ ...styles.toggle, backgroundColor: domainRestricted ? "#4F46E5" : "var(--ktd-raised, #D1D5DB)" }}
           onClick={() => setDomainRestricted(!domainRestricted)}
           aria-label="Toggle domain restriction"
         >
@@ -200,14 +200,14 @@ const SSOConfigPanel = ({ orgId }) => {
         <label style={styles.label}>SSO Protocol</label>
         <div style={styles.typeRow}>
           <button
-            style={{ ...styles.typeCard, borderColor: ssoType === "saml" ? "#4F46E5" : "#E5E7EB", backgroundColor: ssoType === "saml" ? "#EEF2FF" : "#FFF" }}
+            style={{ ...styles.typeCard, borderColor: ssoType === "saml" ? "#4F46E5" : "var(--ktd-line, #E5E7EB)", backgroundColor: ssoType === "saml" ? "color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #FFF)" }}
             onClick={() => setSsoType("saml")}
           >
             <div style={styles.typeTitle}>SAML 2.0</div>
             <div style={styles.typeDesc}>Enterprise identity providers (Okta, Azure AD, OneLogin)</div>
           </button>
           <button
-            style={{ ...styles.typeCard, borderColor: ssoType === "oidc" ? "#4F46E5" : "#E5E7EB", backgroundColor: ssoType === "oidc" ? "#EEF2FF" : "#FFF" }}
+            style={{ ...styles.typeCard, borderColor: ssoType === "oidc" ? "#4F46E5" : "var(--ktd-line, #E5E7EB)", backgroundColor: ssoType === "oidc" ? "color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #FFF)" }}
             onClick={() => setSsoType("oidc")}
           >
             <div style={styles.typeTitle}>OpenID Connect</div>
@@ -232,12 +232,12 @@ const SSOConfigPanel = ({ orgId }) => {
                 key={d.domain}
                 style={{
                   ...styles.domainChip,
-                  borderColor: selectedDomains.includes(d.domain) ? "#4F46E5" : "#E5E7EB",
-                  backgroundColor: selectedDomains.includes(d.domain) ? "#EEF2FF" : "#FFF",
+                  borderColor: selectedDomains.includes(d.domain) ? "#4F46E5" : "var(--ktd-line, #E5E7EB)",
+                  backgroundColor: selectedDomains.includes(d.domain) ? "color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #FFF)",
                 }}
                 onClick={() => handleToggleDomain(d.domain)}
               >
-                <CheckCircleIcon style={{ fontSize: 16, color: selectedDomains.includes(d.domain) ? "#4F46E5" : "#D1D5DB", marginRight: 6 }} />
+                <CheckCircleIcon style={{ fontSize: 16, color: selectedDomains.includes(d.domain) ? "color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)" : "#D1D5DB", marginRight: 6 }} />
                 {d.domain}
               </button>
             ))}
@@ -315,7 +315,7 @@ const SSOConfigPanel = ({ orgId }) => {
 
       {/* Test Result */}
       {testResult && (
-        <div style={{ ...styles.testResult, borderColor: testResult.success ? "#4CAF50" : "#EF4444", backgroundColor: testResult.success ? "#F0FFF4" : "#FEF2F2" }}>
+        <div style={{ ...styles.testResult, borderColor: testResult.success ? "#4CAF50" : "#EF4444", backgroundColor: testResult.success ? "color-mix(in srgb, #F0FFF4 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}>
           {testResult.success ? "✓" : "✗"} {testResult.message}
         </div>
       )}
@@ -361,41 +361,41 @@ const SSOConfigPanel = ({ orgId }) => {
 };
 
 const styles = {
-  section: { marginTop: 0, padding: 24, background: "#FFF", borderRadius: 16, border: "1px solid #E8E8E8", fontFamily: "Outfit, sans-serif" },
+  section: { marginTop: 0, padding: 24, background: "var(--ktd-panel, #FFF)", borderRadius: 16, border: "1px solid var(--ktd-line, #E8E8E8)", fontFamily: "Outfit, sans-serif" },
   header: { marginBottom: 24 },
-  title: { fontSize: 18, fontWeight: 700, color: "#1A1A1A", display: "flex", alignItems: "center", margin: 0, fontFamily: "Outfit, sans-serif" },
-  subtitle: { fontSize: 13, color: "#71727A", marginTop: 6, marginBottom: 0, fontFamily: "Outfit, sans-serif" },
-  toggleRow: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 0", borderBottom: "1px solid #F3F4F6", marginBottom: 20 },
-  toggleLabel: { fontSize: 14, fontWeight: 600, color: "#111827", fontFamily: "Outfit, sans-serif" },
-  toggleDesc: { fontSize: 12, color: "#6B7280", marginTop: 2, fontFamily: "Outfit, sans-serif" },
+  title: { fontSize: 18, fontWeight: 700, color: "var(--ktd-ink, #1A1A1A)", display: "flex", alignItems: "center", margin: 0, fontFamily: "Outfit, sans-serif" },
+  subtitle: { fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", marginTop: 6, marginBottom: 0, fontFamily: "Outfit, sans-serif" },
+  toggleRow: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 0", borderBottom: "1px solid var(--ktd-line, #F3F4F6)", marginBottom: 20 },
+  toggleLabel: { fontSize: 14, fontWeight: 600, color: "var(--ktd-ink, #111827)", fontFamily: "Outfit, sans-serif" },
+  toggleDesc: { fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", marginTop: 2, fontFamily: "Outfit, sans-serif" },
   toggle: { width: 48, height: 26, borderRadius: 13, border: "none", cursor: "pointer", position: "relative", transition: "background-color 0.2s", flexShrink: 0 },
-  toggleKnob: { width: 22, height: 22, borderRadius: 11, backgroundColor: "#FFF", position: "absolute", top: 2, transition: "transform 0.2s", boxShadow: "0 1px 3px rgba(0,0,0,0.3)" },
+  toggleKnob: { width: 22, height: 22, borderRadius: 11, backgroundColor: "var(--ktd-panel, #FFF)", position: "absolute", top: 2, transition: "transform 0.2s", boxShadow: "0 1px 3px rgba(0,0,0,0.3)" },
   formGroup: { marginBottom: 20 },
-  label: { display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6, fontFamily: "Outfit, sans-serif" },
-  helpText: { fontSize: 12, color: "#9CA3AF", marginTop: 4, marginBottom: 0, fontFamily: "Outfit, sans-serif" },
+  label: { display: "block", fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)", marginBottom: 6, fontFamily: "Outfit, sans-serif" },
+  helpText: { fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", marginTop: 4, marginBottom: 0, fontFamily: "Outfit, sans-serif" },
   typeRow: { display: "flex", gap: 12 },
   typeCard: { flex: 1, padding: "14px 16px", borderRadius: 10, border: "2px solid", cursor: "pointer", textAlign: "left", background: "none", fontFamily: "Outfit, sans-serif" },
-  typeTitle: { fontSize: 14, fontWeight: 600, color: "#111827", marginBottom: 4 },
-  typeDesc: { fontSize: 12, color: "#6B7280" },
+  typeTitle: { fontSize: 14, fontWeight: 600, color: "var(--ktd-ink, #111827)", marginBottom: 4 },
+  typeDesc: { fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" },
   domainChips: { display: "flex", flexWrap: "wrap", gap: 8 },
-  domainChip: { display: "flex", alignItems: "center", padding: "8px 14px", borderRadius: 8, border: "1.5px solid", cursor: "pointer", fontSize: 14, fontWeight: 500, color: "#374151", background: "none", fontFamily: "Outfit, sans-serif" },
-  noDomains: { display: "flex", alignItems: "center", padding: "12px 16px", backgroundColor: "#FFFBEB", borderRadius: 8, fontSize: 13, color: "#92400E", fontFamily: "Outfit, sans-serif" },
-  providerSection: { padding: "16px 0", borderTop: "1px solid #F3F4F6" },
-  providerTitle: { fontSize: 15, fontWeight: 600, color: "#111827", marginBottom: 16, fontFamily: "Outfit, sans-serif" },
-  input: { width: "100%", padding: "10px 12px", fontSize: 14, border: "1px solid #E5E7EB", borderRadius: 8, outline: "none", fontFamily: "Outfit, sans-serif", boxSizing: "border-box" },
+  domainChip: { display: "flex", alignItems: "center", padding: "8px 14px", borderRadius: 8, border: "1.5px solid", cursor: "pointer", fontSize: 14, fontWeight: 500, color: "var(--ktd-ink, #374151)", background: "none", fontFamily: "Outfit, sans-serif" },
+  noDomains: { display: "flex", alignItems: "center", padding: "12px 16px", backgroundColor: "color-mix(in srgb, #FFFBEB var(--ktd-tint, 100%), var(--ktd-panel, #fff))", borderRadius: 8, fontSize: 13, color: "color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)", fontFamily: "Outfit, sans-serif" },
+  providerSection: { padding: "16px 0", borderTop: "1px solid var(--ktd-line, #F3F4F6)" },
+  providerTitle: { fontSize: 15, fontWeight: 600, color: "var(--ktd-ink, #111827)", marginBottom: 16, fontFamily: "Outfit, sans-serif" },
+  input: { width: "100%", padding: "10px 12px", fontSize: 14, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 8, outline: "none", fontFamily: "Outfit, sans-serif", boxSizing: "border-box" },
   secretRow: { display: "flex", gap: 8, alignItems: "center" },
-  secretToggle: { padding: "8px", border: "1px solid #E5E7EB", borderRadius: 8, background: "#FFF", cursor: "pointer", color: "#6B7280" },
-  infoBox: { marginTop: 16, padding: 14, backgroundColor: "#F0F9FF", borderRadius: 8, border: "1px solid #BAE6FD", fontSize: 13, color: "#0C4A6E", fontFamily: "Outfit, sans-serif" },
+  secretToggle: { padding: "8px", border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 8, background: "var(--ktd-panel, #FFF)", cursor: "pointer", color: "var(--ktd-ink-soft, #6B7280)" },
+  infoBox: { marginTop: 16, padding: 14, backgroundColor: "color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))", borderRadius: 8, border: "1px solid color-mix(in srgb, #BAE6FD var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))", fontSize: 13, color: "color-mix(in srgb, #0C4A6E var(--ktd-text-mix, 100%), #fff)", fontFamily: "Outfit, sans-serif" },
   testResult: { padding: "12px 16px", borderRadius: 8, border: "1px solid", marginBottom: 16, fontSize: 14, fontWeight: 500, fontFamily: "Outfit, sans-serif" },
   actions: { display: "flex", gap: 12, marginTop: 20 },
-  testButton: { padding: "10px 20px", fontSize: 14, fontWeight: 600, color: "#4F46E5", background: "#EEF2FF", border: "1px solid #C7D2FE", borderRadius: 8, cursor: "pointer", fontFamily: "Outfit, sans-serif" },
+  testButton: { padding: "10px 20px", fontSize: 14, fontWeight: 600, color: "color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)", background: "color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))", border: "1px solid color-mix(in srgb, #C7D2FE var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))", borderRadius: 8, cursor: "pointer", fontFamily: "Outfit, sans-serif" },
   saveButton: { padding: "10px 20px", fontSize: 14, fontWeight: 600, color: "#FFF", background: "#4F46E5", border: "none", borderRadius: 8, cursor: "pointer", fontFamily: "Outfit, sans-serif" },
-  membersSection: { marginTop: 24, paddingTop: 20, borderTop: "1px solid #F3F4F6" },
-  membersTitle: { fontSize: 15, fontWeight: 600, color: "#111827", marginBottom: 12, fontFamily: "Outfit, sans-serif" },
+  membersSection: { marginTop: 24, paddingTop: 20, borderTop: "1px solid var(--ktd-line, #F3F4F6)" },
+  membersTitle: { fontSize: 15, fontWeight: 600, color: "var(--ktd-ink, #111827)", marginBottom: 12, fontFamily: "Outfit, sans-serif" },
   membersTable: { width: "100%", borderCollapse: "collapse", fontSize: 13 },
-  th: { textAlign: "left", padding: "8px", fontWeight: 600, color: "#6B7280", borderBottom: "1px solid #E5E7EB", fontSize: 11, textTransform: "uppercase" },
-  td: { padding: "8px", color: "#111827", borderBottom: "1px solid #F3F4F6" },
-  loadingState: { textAlign: "center", color: "#999", padding: 20, fontSize: 14 },
+  th: { textAlign: "left", padding: "8px", fontWeight: 600, color: "var(--ktd-ink-soft, #6B7280)", borderBottom: "1px solid var(--ktd-line, #E5E7EB)", fontSize: 11, textTransform: "uppercase" },
+  td: { padding: "8px", color: "var(--ktd-ink, #111827)", borderBottom: "1px solid var(--ktd-line, #F3F4F6)" },
+  loadingState: { textAlign: "center", color: "var(--ktd-ink-mute, #999)", padding: 20, fontSize: 14 },
 };
 
 export default SSOConfigPanel;

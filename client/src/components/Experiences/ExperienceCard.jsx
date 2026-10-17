@@ -20,6 +20,7 @@ import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import CasinoOutlinedIcon from "@mui/icons-material/CasinoOutlined";
 import LifecycleActions from "./LifecycleActions";
 import config from "../../config.json";
+import useTheme from "../../theme/useTheme";
 
 // Base URL of the engagement web app used for the in-card preview iframe.
 // Sourced from config.json so it can be pointed at a local dev server
@@ -27,15 +28,15 @@ import config from "../../config.json";
 const ENGAGEMENT_WEB_URL = (config.engagementWebUrl || "https://engage.keeptabs.app").replace(/\/+$/, "");
 
 const ACCENT = "#00A9D6";
-const NAVY = "#0D1B20";
+const NAVY = "var(--ktd-ink, #0D1B20)";
 
 const STATE_STYLES = {
-  Draft: { bg: "#f2f4f6", color: "#8a94a0", dotColor: "#8a94a0" },
-  Scheduled: { bg: "#e3f2fd", color: "#1565C0", dotColor: "#1565C0" },
-  Live: { bg: "#e6f7ec", color: "#1f9d55", dotColor: "#1f9d55" },
-  Paused: { bg: "#fff3e0", color: "#E65100", dotColor: "#E65100" },
-  Closed: { bg: "#ffebee", color: "#C62828", dotColor: "#C62828" },
-  Analytics: { bg: "#ede7f6", color: "#4527A0", dotColor: "#4527A0" },
+  Draft: { bg: "var(--ktd-bg, #f2f4f6)", color: "var(--ktd-ink-mute, #8a94a0)", dotColor: "#8a94a0" },
+  Scheduled: { bg: "color-mix(in srgb, #e3f2fd var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)", dotColor: "#1565C0" },
+  Live: { bg: "color-mix(in srgb, #e6f7ec var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "#1f9d55", dotColor: "#1f9d55" },
+  Paused: { bg: "color-mix(in srgb, #fff3e0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "#E65100", dotColor: "#E65100" },
+  Closed: { bg: "color-mix(in srgb, #ffebee var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)", dotColor: "#C62828" },
+  Analytics: { bg: "color-mix(in srgb, #ede7f6 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: "color-mix(in srgb, #4527A0 var(--ktd-text-mix, 100%), #fff)", dotColor: "#4527A0" },
 };
 
 /**
@@ -90,6 +91,7 @@ const shimmerKeyframes = `
 const ExperienceCard = ({ instance, onAction, onClick }) => {
   const { experienceId, name, experienceType, state, entryCount, eventId, engagementCode, drawState } = instance;
   const stateStyle = STATE_STYLES[state] || STATE_STYLES.Draft;
+  const { theme } = useTheme();
   const [showPreview, setShowPreview] = useState(false);
   const [showConfigure, setShowConfigure] = useState(false);
   const [previewPos, setPreviewPos] = useState({ x: 0, y: 0 });
@@ -120,7 +122,8 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
   };
 
   const previewUrl = `${ENGAGEMENT_WEB_URL}/e/${experienceId}/enter?test=true&eventId=${eventId || ''}&type=${encodeURIComponent(experienceType || '')}&userToken=${encodeURIComponent(localStorage.getItem('idToken') || '')}`;
-  const configureUrl = `/admin/my-events/${eventId}/experiences/${experienceId}/config?embedded=true`;
+  // The iframe keeps the portal's light / dark theme.
+  const configureUrl = `/admin/my-events/${eventId}/experiences/${experienceId}/config?embedded=true&theme=${theme}`;
 
   return (
     <>
@@ -134,7 +137,7 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
           flexDirection: "column",
           cursor: onClick ? "pointer" : "default",
           transition: "border-color 0.2s, box-shadow 0.2s, transform 0.15s",
-          border: "1px solid #eef1f3",
+          border: "1px solid var(--ktd-line, #eef1f3)",
           boxShadow: "0 12px 32px -16px rgba(13,27,42,0.12)",
           position: "relative",
           overflow: "hidden",
@@ -266,8 +269,8 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
 
           {/* Stat row */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 2 }}>
-            <PeopleOutlineIcon sx={{ color: "#b7bfc7", fontSize: 18 }} />
-            <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#6b7684", fontFamily: "'Nunito', sans-serif" }}>
+            <PeopleOutlineIcon sx={{ color: "var(--ktd-ink-mute, #b7bfc7)", fontSize: 18 }} />
+            <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink-soft, #6b7684)", fontFamily: "'Nunito', sans-serif" }}>
               Entries:
             </Typography>
             <Typography sx={{ fontSize: 15, fontWeight: 900, color: NAVY, fontFamily: "'Nunito', sans-serif" }}>
@@ -277,13 +280,13 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
 
           {/* Engagement Code */}
           {engagementCode && (
-            <Typography sx={{ fontSize: 11, fontWeight: 600, color: "#9CA3AF", mt: 1, fontFamily: "'Courier New', monospace", letterSpacing: 0.5 }}>
+            <Typography sx={{ fontSize: 11, fontWeight: 600, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 1, fontFamily: "'Courier New', monospace", letterSpacing: 0.5 }}>
               {engagementCode}
             </Typography>
           )}
 
           {/* Divider */}
-          <Box sx={{ height: "1px", background: "#eef1f3", my: 2.25 }} />
+          <Box sx={{ height: "1px", background: "var(--ktd-bg, #eef1f3)", my: 2.25 }} />
 
           {/* Action buttons */}
           <Box onClick={(e) => e.stopPropagation()}>
@@ -336,7 +339,7 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
           {/* Iframe container */}
           <Box sx={{
             width: "100%", height: "100%", borderRadius: "22px", overflow: "hidden",
-            background: "#fff",
+            background: "var(--ktd-panel, #fff)",
           }}>
             <iframe
               src={previewUrl}
@@ -357,9 +360,9 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
             sx={{
               position: "absolute", top: -12, right: -12,
               width: 32, height: 32, borderRadius: "50%",
-              background: "#fff", border: "2px solid #E5E7EB",
+              background: "var(--ktd-panel, #fff)", border: "2px solid var(--ktd-line, #E5E7EB)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "#666",
+              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "var(--ktd-ink-soft, #666)",
               boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
             }}
           >
@@ -394,7 +397,7 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
           {/* Iframe container */}
           <Box sx={{
             width: "100%", height: "100%", borderRadius: "22px", overflow: "hidden",
-            background: "#fff",
+            background: "var(--ktd-panel, #fff)",
           }}>
             <iframe
               src={configureUrl}
@@ -410,9 +413,9 @@ const ExperienceCard = ({ instance, onAction, onClick }) => {
             sx={{
               position: "absolute", top: -12, right: -12,
               width: 32, height: 32, borderRadius: "50%",
-              background: "#fff", border: "2px solid #E5E7EB",
+              background: "var(--ktd-panel, #fff)", border: "2px solid var(--ktd-line, #E5E7EB)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "#666",
+              cursor: "pointer", fontSize: 16, fontWeight: 700, color: "var(--ktd-ink-soft, #666)",
               boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
             }}
           >

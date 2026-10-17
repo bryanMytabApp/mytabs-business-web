@@ -95,6 +95,47 @@ resources:
             ReferrerPolicy:
               ReferrerPolicy: strict-origin-when-cross-origin
               Override: true
+    # /tickets/* only: embeddable by mytabs.app (ticket checkout popup).
+    # Same headers as SecurityHeadersPolicy minus X-Frame-Options, plus an
+    # enforced CSP frame-ancestors allowlist. Every other path keeps DENY.
+    # Live config is applied by scripts/cloudfront/tickets-framing/apply.sh.
+    TicketsEmbedHeadersPolicy:
+      Type: AWS::CloudFront::ResponseHeadersPolicy
+      Properties:
+        ResponseHeadersPolicyConfig:
+          Name: ${self:custom.sitename}-tickets-embed-headers
+          Comment: keeptabs.app /tickets/* - framable by mytabs.app only
+          SecurityHeadersConfig:
+            StrictTransportSecurity:
+              AccessControlMaxAgeSec: 63072000
+              IncludeSubdomains: true
+              Preload: true
+              Override: true
+            ContentTypeOptions:
+              Override: true
+            ReferrerPolicy:
+              ReferrerPolicy: strict-origin-when-cross-origin
+              Override: true
+            ContentSecurityPolicy:
+              ContentSecurityPolicy: frame-ancestors https://mytabs.app https://www.mytabs.app
+              Override: true
+    # Serves the SPA shell for /tickets/* directly. The 403/404 custom error
+    # responses fetch /index.html through the DEFAULT behavior and would carry
+    # its X-Frame-Options: DENY, so /tickets/* must not rely on them.
+    TicketsSpaRewriteFunction:
+      Type: AWS::CloudFront::Function
+      Properties:
+        Name: keeptabs-tickets-spa-rewrite
+        AutoPublish: true
+        FunctionConfig:
+          Comment: keeptabs.app /tickets/* -> /index.html
+          Runtime: cloudfront-js-2.0
+        FunctionCode: |
+          function handler(event) {
+            var request = event.request;
+            request.uri = '/index.html';
+            return request;
+          }
     cloudfront:
       Type: AWS::CloudFront::Distribution
       DependsOn: StaticSite
@@ -116,6 +157,19 @@ resources:
             ViewerProtocolPolicy: redirect-to-https
             ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
             CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad #CachingDisabled
+          CacheBehaviors:
+            - PathPattern: /tickets/*
+              AllowedMethods:
+                - GET
+                - HEAD
+              TargetOriginId: !Ref StaticSite
+              ViewerProtocolPolicy: redirect-to-https
+              Compress: true
+              CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 #CachingOptimized
+              ResponseHeadersPolicyId: !Ref TicketsEmbedHeadersPolicy
+              FunctionAssociations:
+                - EventType: viewer-request
+                  FunctionARN: !GetAtt TicketsSpaRewriteFunction.FunctionMetadata.FunctionARN
           PriceClass: PriceClass_100
           HttpVersion: http2
           IPV6Enabled: true

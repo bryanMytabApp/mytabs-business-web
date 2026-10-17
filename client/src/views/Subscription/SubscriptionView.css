@@ -114,7 +114,7 @@
   justify-content: space-around;
   line-height: 72px;
   gap: 10px;
-  background: linear-gradient(0deg, rgba(253, 253, 253, 0.3), rgba(253, 253, 253, 0.9));
+  background: var(--ktd-bg, linear-gradient(0deg, rgba(253, 253, 253, 0.3), rgba(253, 253, 253, 0.9)));
   border-bottom-left-radius: 25px;
   border-bottom-right-radius: 25px;
 }
@@ -128,11 +128,11 @@
 }
 
 .subscription-item-header {
-  background-color: #CFF4FC;
+  background-color: color-mix(in srgb, #CFF4FC var(--ktd-tint, 100%), var(--ktd-panel, #fff));
   border-top-left-radius: 25px;
   border-top-right-radius: 25px;
   height: 48px;
-  color: #2E7F9C;
+  color: color-mix(in srgb, #2E7F9C var(--ktd-text-mix, 100%), #fff);
   font-family: Outfit;
   font-weight: 700;
   display: flex;

@@ -120,12 +120,12 @@ const RSVPSubmissionsView = ({ eventId, businessId }) => {
       </div>
 
       {submissions.length === 0 ? (
-        <p style={{ color: '#999' }}>No RSVP submissions yet</p>
+        <p style={{ color: 'var(--ktd-ink-mute, #999)' }}>No RSVP submissions yet</p>
       ) : (
         <TableContainer component={Paper}>
           <Table>
             <TableHead>
-              <TableRow style={{ backgroundColor: '#f5f5f5' }}>
+              <TableRow style={{ backgroundColor: 'var(--ktd-bg, #f5f5f5)' }}>
                 <TableCell>Name</TableCell>
                 <TableCell>Email</TableCell>
                 <TableCell>Submitted At</TableCell>

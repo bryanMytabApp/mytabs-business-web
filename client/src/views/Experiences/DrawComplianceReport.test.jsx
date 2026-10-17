@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 // ─── Mocks ─────────────────────────────────────────────────────────────────────
@@ -127,9 +127,26 @@ jest.mock("./compliance-report/useReportData", () => ({
 }));
 
 jest.mock("./compliance-report/reportExporter", () => ({
+  // Plain function: CRA resets jest.fn() implementations before each test.
+  computeIntegrityHash: () => Promise.resolve("test-integrity-hash"),
   generateReportJSON: jest.fn().mockResolvedValue("{}"),
   downloadJSON: jest.fn(),
   generateFilename: jest.fn().mockReturnValue("test-draw-report-2026-08-10.json"),
+}));
+
+// The report sits behind a password re-check (Cognito USER_PASSWORD_AUTH).
+// mockAuthSucceeds controls whether the fake Cognito sign-in succeeds.
+let mockAuthSucceeds = true;
+jest.mock("amazon-cognito-identity-js", () => ({
+  CognitoUserPool: function CognitoUserPool() {},
+  AuthenticationDetails: function AuthenticationDetails() {},
+  CognitoUser: function CognitoUser() {
+    this.setAuthenticationFlowType = () => {};
+    this.authenticateUser = (_details, callbacks) => {
+      if (mockAuthSucceeds) callbacks.onSuccess();
+      else callbacks.onFailure(new Error("Incorrect username or password."));
+    };
+  },
 }));
 
 // Import after mocks
@@ -156,19 +173,44 @@ function renderWithRouter(ui, { route = "/admin/my-events/event-456/experiences/
   );
 }
 
+// Enter a password on the re-auth gate and submit it.
+function passAuthGate() {
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: "secret" } });
+  fireEvent.click(screen.getByRole("button", { name: "Verify & Continue" }));
+}
+
 // ─── Tests ─────────────────────────────────────────────────────────────────────
 
 describe("DrawComplianceReport", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockHookReturn = { ...defaultHookReturn };
+    mockAuthSucceeds = true;
   });
 
-  it("renders without crashing with mocked data", () => {
+  it("asks for the password before showing the report", () => {
     renderWithRouter(<DrawComplianceReport />);
 
+    expect(screen.getByText("Re-authenticate to View Report")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Verify & Continue" })).toBeDisabled();
+    expect(screen.queryByText("Event & Organizer Information")).not.toBeInTheDocument();
+  });
+
+  it("shows the sign-in error and keeps the report hidden when the password is wrong", async () => {
+    mockAuthSucceeds = false;
+    renderWithRouter(<DrawComplianceReport />);
+    passAuthGate();
+
+    expect(await screen.findByText("Incorrect username or password.")).toBeInTheDocument();
+    expect(screen.queryByText("Event & Organizer Information")).not.toBeInTheDocument();
+  });
+
+  it("renders without crashing with mocked data", async () => {
+    renderWithRouter(<DrawComplianceReport />);
+    passAuthGate();
+
     // Verify section headings are present
-    expect(screen.getByText("Event & Organizer Information")).toBeInTheDocument();
+    expect(await screen.findByText("Event & Organizer Information")).toBeInTheDocument();
     expect(screen.getByText("Raffle Configuration")).toBeInTheDocument();
     expect(screen.getByText("Participant Registry")).toBeInTheDocument();
     expect(screen.getByText("Winner Details")).toBeInTheDocument();
@@ -177,7 +219,7 @@ describe("DrawComplianceReport", () => {
     expect(screen.getByText("Legal Attestation")).toBeInTheDocument();
   });
 
-  it('renders empty state "No completed draw report available" without crashing', () => {
+  it('renders empty state "No completed draw report available" without crashing', async () => {
     mockHookReturn = {
       ...defaultHookReturn,
       hasCompletedDraw: false,
@@ -185,8 +227,9 @@ describe("DrawComplianceReport", () => {
     };
 
     renderWithRouter(<DrawComplianceReport />);
+    passAuthGate();
 
-    expect(screen.getByText("No completed draw report available")).toBeInTheDocument();
+    expect(await screen.findByText("No completed draw report available")).toBeInTheDocument();
     // Section headings should not appear
     expect(screen.queryByText("Event & Organizer Information")).not.toBeInTheDocument();
     expect(screen.queryByText("Raffle Configuration")).not.toBeInTheDocument();

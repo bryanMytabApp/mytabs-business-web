@@ -784,7 +784,7 @@ const PricingConsole = ({
             <section className="pricing-panel" data-testid="pc-panel-1">
               <h3>Step 1 · Select business</h3>
               {candidates.length === 0 ? (
-                <div data-testid="pricing-no-business" style={{ color: '#666', fontSize: 14 }}>
+                <div data-testid="pricing-no-business" style={{ color: 'var(--ktd-ink-soft, #666)', fontSize: 14 }}>
                   No business selected. Select one or more businesses in the grid (or open the pricing view from a
                   business row) to manage its pricing here.
                 </div>
@@ -909,7 +909,7 @@ const PricingConsole = ({
               <Divider sx={{ my: 1.5 }} />
               <h4 style={{ margin: '0 0 6px' }}>
                 Included products{' '}
-                <span style={{ fontWeight: 400, color: '#666', fontSize: 13 }}>(via {mixLevel} plan)</span>
+                <span style={{ fontWeight: 400, color: 'var(--ktd-ink-soft, #666)', fontSize: 13 }}>(via {mixLevel} plan)</span>
               </h4>
               <div className="pricing-product-scroll">
                 <ul className="pricing-product-list" data-testid="business-product-list">
@@ -1079,7 +1079,7 @@ const PricingConsole = ({
                 <span className="pricing-status-meta">
                   <strong>Plan:</strong> {selectedLevel || mixLevel}
                   {levelChanged && (
-                    <em style={{ color: '#6d4c00' }}> (level change not applied — see note below)</em>
+                    <em style={{ color: 'color-mix(in srgb, #6d4c00 var(--ktd-text-mix, 100%), #fff)' }}> (level change not applied — see note below)</em>
                   )}
                 </span>
                 <span className="pricing-status-meta">
@@ -1171,7 +1171,7 @@ const PricingConsole = ({
                 </div>
               </>
             ) : (
-              <div style={{ color: '#8a9ab0', fontSize: 13 }} data-testid="side-empty">
+              <div style={{ color: 'var(--ktd-ink-mute, #8a9ab0)', fontSize: 13 }} data-testid="side-empty">
                 Pick a business to start.
               </div>
             )}
@@ -1186,7 +1186,7 @@ const PricingConsole = ({
               </Button>
             </div>
             {loading ? (
-              <div data-testid="pricing-status-loading" style={{ fontSize: 12, color: '#8a9ab0' }}>Loading…</div>
+              <div data-testid="pricing-status-loading" style={{ fontSize: 12, color: 'var(--ktd-ink-mute, #8a9ab0)' }}>Loading…</div>
             ) : activeVersion ? (
               <div className="pricing-status-grid" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <span className="pricing-status-meta" style={{ fontSize: 12 }}>
@@ -1223,7 +1223,7 @@ const PricingConsole = ({
                 </div>
               </div>
             ) : (
-              <div data-testid="pricing-status-empty" style={{ fontSize: 12, color: '#8a9ab0' }}>No active pricing version available.</div>
+              <div data-testid="pricing-status-empty" style={{ fontSize: 12, color: 'var(--ktd-ink-mute, #8a9ab0)' }}>No active pricing version available.</div>
             )}
           </div>
         </aside>

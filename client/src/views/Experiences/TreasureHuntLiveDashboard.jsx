@@ -160,15 +160,15 @@ const TreasureHuntLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 900, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3, flexWrap: "wrap" }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Treasure Hunt
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#E8F5E9",
-            color: isClosed ? "#DC2626" : "#2E7D32",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -181,8 +181,8 @@ const TreasureHuntLiveDashboard = () => {
             size="small"
             data-testid="time-remaining"
             sx={{
-              background: "#EFF6FF",
-              color: "#1D4ED8",
+              background: "color-mix(in srgb, #EFF6FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+              color: "color-mix(in srgb, #1D4ED8 var(--ktd-text-mix, 100%), #fff)",
               fontWeight: 700,
               fontSize: 12,
               height: 24,
@@ -199,17 +199,17 @@ const TreasureHuntLiveDashboard = () => {
       )}
 
       {/* Per-checkpoint claim counts (Requirement 11.1, 11.3, 11.7). */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="checkpoints">
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="checkpoints">
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
             <PlaceOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
               Checkpoints
             </Typography>
           </Box>
 
           {checkpoints.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14, py: 2 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, py: 2 }}>
               No checkpoints configured yet.
             </Typography>
           ) : (
@@ -220,17 +220,17 @@ const TreasureHuntLiveDashboard = () => {
               return (
                 <Box key={cp.checkpointId} sx={{ mb: 1.75 }} data-testid={`checkpoint-row-${cp.checkpointId}`}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                    <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#374151" }}>
+                    <Typography sx={{ fontSize: 14, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
                       {cp.hint || `Checkpoint ${idx + 1}`}
                     </Typography>
                     <Typography
-                      sx={{ fontSize: 14, color: isZero ? "#9CA3AF" : "#6B7280", fontWeight: 700 }}
+                      sx={{ fontSize: 14, color: isZero ? "var(--ktd-ink-mute, #9CA3AF)" : "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}
                       data-testid={`checkpoint-count-${cp.checkpointId}`}
                     >
                       {count}
                     </Typography>
                   </Box>
-                  <Box sx={{ height: 10, borderRadius: 5, background: "#F3F4F6", overflow: "hidden" }}>
+                  <Box sx={{ height: 10, borderRadius: 5, background: "var(--ktd-bg, #F3F4F6)", overflow: "hidden" }}>
                     <Box
                       data-testid={`checkpoint-bar-${cp.checkpointId}`}
                       sx={{
@@ -244,7 +244,7 @@ const TreasureHuntLiveDashboard = () => {
                   </Box>
                   {isZero && (
                     <Typography
-                      sx={{ fontSize: 12, color: "#9CA3AF", mt: 0.5 }}
+                      sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 0.5 }}
                       data-testid={`checkpoint-zero-${cp.checkpointId}`}
                     >
                       Not found yet
@@ -258,16 +258,16 @@ const TreasureHuntLiveDashboard = () => {
       </Card>
 
       {/* Leaderboard / attendee standings (Requirement 11.4). */}
-      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8" }} data-testid="leaderboard">
+      <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)" }} data-testid="leaderboard">
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
             <EmojiEventsOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
               Leaderboard
             </Typography>
           </Box>
           {entries.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14, py: 1 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, py: 1 }}>
               No checkpoints found yet.
             </Typography>
           ) : (
@@ -282,19 +282,19 @@ const TreasureHuntLiveDashboard = () => {
                     alignItems: "center",
                     justifyContent: "space-between",
                     py: 1,
-                    borderBottom: "1px solid #F3F4F6",
+                    borderBottom: "1px solid var(--ktd-line, #F3F4F6)",
                   }}
                 >
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                     <Typography sx={{ fontWeight: 800, color: ACCENT, minWidth: 28 }}>
                       #{entry.rank}
                     </Typography>
-                    <Typography sx={{ fontSize: 14, color: "#374151" }}>
+                    <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #374151)" }}>
                       {entry.attendeeId}
                     </Typography>
                   </Box>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                    <Typography sx={{ fontSize: 13, color: "#6B7280" }}>
+                    <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}>
                       {entry.claimedCount} found
                     </Typography>
                     <Chip
@@ -305,11 +305,11 @@ const TreasureHuntLiveDashboard = () => {
                         height: 20,
                         fontSize: 11,
                         fontWeight: 700,
-                        background: entry.completionState === "complete" ? "#E8F5E9" : "#F3F4F6",
-                        color: entry.completionState === "complete" ? "#2E7D32" : "#6B7280",
+                        background: entry.completionState === "complete" ? "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #F3F4F6)",
+                        color: entry.completionState === "complete" ? "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" : "var(--ktd-ink-soft, #6B7280)",
                       }}
                     />
-                    <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20" }}>
+                    <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
                       {entry.score} pts
                     </Typography>
                   </Box>

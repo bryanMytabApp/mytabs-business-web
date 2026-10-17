@@ -154,7 +154,7 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
       return (
         <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 4 }}>
           <CircularProgress size={28} />
-          <Typography sx={{ ml: 2, color: '#6B7280', fontSize: '14px' }}>Loading saved lists...</Typography>
+          <Typography sx={{ ml: 2, color: 'var(--ktd-ink-soft, #6B7280)', fontSize: '14px' }}>Loading saved lists...</Typography>
         </Box>
       );
     }
@@ -193,10 +193,10 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
     if (lists.length === 0) {
       return (
         <Box sx={{ py: 4, textAlign: 'center' }}>
-          <Typography sx={{ fontSize: '15px', color: '#6B7280', mb: 1 }}>
+          <Typography sx={{ fontSize: '15px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 1 }}>
             No saved lists available.
           </Typography>
-          <Typography sx={{ fontSize: '13px', color: '#9CA3AF' }}>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
             Create a saved list from the Member Lists tab on your business page.
           </Typography>
         </Box>
@@ -210,7 +210,7 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
             <ListItem disablePadding>
               <ListItemButton
                 onClick={() => handleSelectList(list)}
-                sx={{ py: 1.5, px: 2, borderRadius: '8px', '&:hover': { backgroundColor: '#F3F4F6' } }}
+                sx={{ py: 1.5, px: 2, borderRadius: '8px', '&:hover': { backgroundColor: 'var(--ktd-bg, #F3F4F6)' } }}
               >
                 <ListItemText
                   primary={list.listName}
@@ -229,10 +229,10 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
 
   const renderConfirmStep = () => (
     <Box sx={{ py: 2 }}>
-      <Typography sx={{ fontSize: '14px', color: '#374151', mb: 1 }}>
+      <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)', mb: 1 }}>
         Apply <strong>{selectedList?.listName}</strong> to this event?
       </Typography>
-      <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+      <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
         This will add {selectedList?.memberCount || 0} member{(selectedList?.memberCount || 0) !== 1 ? 's' : ''} to the event.
         Members already on the event will be skipped. Each new member will receive an access code via email.
       </Typography>
@@ -242,10 +242,10 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
   const renderApplyingStep = () => (
     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 4 }}>
       <CircularProgress size={40} />
-      <Typography sx={{ mt: 2, fontSize: '14px', color: '#6B7280' }}>
+      <Typography sx={{ mt: 2, fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
         Applying &quot;{selectedList?.listName}&quot;...
       </Typography>
-      <Typography sx={{ mt: 1, fontSize: '12px', color: '#9CA3AF' }}>
+      <Typography sx={{ mt: 1, fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
         Generating access codes and sending emails.
       </Typography>
     </Box>
@@ -257,15 +257,15 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
         List applied successfully!
       </Alert>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, px: 1 }}>
-        <Typography sx={{ fontSize: '14px', color: '#374151' }}>
+        <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)' }}>
           <strong>{result?.added || 0}</strong> member{(result?.added || 0) !== 1 ? 's' : ''} added
         </Typography>
         {(result?.skipped || 0) > 0 && (
-          <Typography sx={{ fontSize: '14px', color: '#6B7280' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             <strong>{result.skipped}</strong> duplicate{result.skipped !== 1 ? 's' : ''} skipped
           </Typography>
         )}
-        <Typography sx={{ fontSize: '12px', color: '#9CA3AF', mt: 1 }}>
+        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)', mt: 1 }}>
           Total in saved list: {result?.total || 0}
         </Typography>
       </Box>
@@ -278,18 +278,18 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
         Some members could not be added.
       </Alert>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, px: 1 }}>
-        <Typography sx={{ fontSize: '14px', color: '#374151' }}>
+        <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)' }}>
           <strong>{result?.added || 0}</strong> member{(result?.added || 0) !== 1 ? 's' : ''} added successfully
         </Typography>
         {(result?.skipped || 0) > 0 && (
-          <Typography sx={{ fontSize: '14px', color: '#6B7280' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             <strong>{result.skipped}</strong> duplicate{result.skipped !== 1 ? 's' : ''} skipped
           </Typography>
         )}
         <Typography sx={{ fontSize: '14px', color: '#EF4444' }}>
           <strong>{result?.failed || 0}</strong> member{(result?.failed || 0) !== 1 ? 's' : ''} failed
         </Typography>
-        <Typography sx={{ fontSize: '12px', color: '#9CA3AF', mt: 1 }}>
+        <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)', mt: 1 }}>
           Total in saved list: {result?.total || 0}
         </Typography>
       </Box>
@@ -308,14 +308,14 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
     switch (step) {
       case STEPS.SELECT:
         return (
-          <Button onClick={handleClose} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={handleClose} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Cancel
           </Button>
         );
       case STEPS.CONFIRM:
         return (
           <>
-            <Button onClick={handleBackToSelect} sx={{ textTransform: 'none', color: '#6B7280' }}>
+            <Button onClick={handleBackToSelect} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>
               Back
             </Button>
             <Button
@@ -344,7 +344,7 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
       case STEPS.PARTIAL_FAILURE:
         return (
           <>
-            <Button onClick={handleDone} sx={{ textTransform: 'none', color: '#6B7280' }}>
+            <Button onClick={handleDone} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>
               Dismiss
             </Button>
             <Button
@@ -359,7 +359,7 @@ const ApplySavedListModal = ({ open, onClose, businessId, eventId, onApplySucces
         );
       case STEPS.ERROR:
         return (
-          <Button onClick={handleClose} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={handleClose} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Dismiss
           </Button>
         );

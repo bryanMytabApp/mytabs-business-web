@@ -10,7 +10,7 @@ const styles = {
   label: {
     fontSize: '13px',
     fontWeight: 500,
-    color: '#111827',
+    color: 'var(--ktd-ink, #111827)',
   },
   required: {
     color: '#EF4444',
@@ -22,7 +22,7 @@ const styles = {
   },
   description: {
     fontSize: '12px',
-    color: '#9CA3AF',
+    color: 'var(--ktd-ink-mute, #9CA3AF)',
   },
 };
 

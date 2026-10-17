@@ -380,7 +380,7 @@ export default function DeleteAccountView() {
           size="small"
           onClick={() => handleSocialReAuth("apple")}
           disabled={loading}
-          sx={{ color: "#000", borderColor: "#000" }}
+          sx={{ color: "var(--ktd-ink, #000)", borderColor: "#000" }}
         >
           Apple
         </Button>
@@ -389,7 +389,7 @@ export default function DeleteAccountView() {
           size="small"
           onClick={() => handleSocialReAuth("facebook")}
           disabled={loading}
-          sx={{ color: "#1877F2", borderColor: "#1877F2" }}
+          sx={{ color: "color-mix(in srgb, #1877F2 var(--ktd-text-mix, 100%), #fff)", borderColor: "#1877F2" }}
         >
           Facebook
         </Button>

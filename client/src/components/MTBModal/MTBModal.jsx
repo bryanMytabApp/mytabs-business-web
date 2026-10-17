@@ -115,7 +115,7 @@ const MTBModal = ({
                   />
                   <span
                     style={{
-                      color: subCategories.includes(subcategory) ? "#00AAD6" : "#000000",
+                      color: subCategories.includes(subcategory) ? "#00AAD6" : "var(--ktd-ink, #000000)",
                     }}>
                     {subcategory}
                   </span>

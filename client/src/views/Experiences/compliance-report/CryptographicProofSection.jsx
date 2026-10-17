@@ -148,10 +148,10 @@ const CryptographicProofSection = ({ data }) => {
 
       {/* Plain-language algorithm explanation */}
       <Box sx={{ marginTop: "16px", marginBottom: "16px" }}>
-        <Typography sx={{ fontSize: "14px", color: "#000", lineHeight: 1.6 }}>
+        <Typography sx={{ fontSize: "14px", color: "var(--ktd-ink, #000)", lineHeight: 1.6 }}>
           This draw uses two layers of NIST-derived randomness for provable fairness:
         </Typography>
-        <Typography component="ol" sx={{ fontSize: "14px", color: "#000", lineHeight: 1.8, pl: 2, mt: 1 }}>
+        <Typography component="ol" sx={{ fontSize: "14px", color: "var(--ktd-ink, #000)", lineHeight: 1.8, pl: 2, mt: 1 }}>
           <li>
             <strong>NIST-Randomized Shuffle:</strong> The entry list is shuffled using a deterministic
             cryptographic algorithm seeded by SHA-256(drawSeed + ":shuffle"). This randomizes the
@@ -163,7 +163,7 @@ const CryptographicProofSection = ({ data }) => {
             Every participant has an exactly equal probability of being selected.
           </li>
         </Typography>
-        <Typography sx={{ fontSize: "14px", color: "#000", lineHeight: 1.6, mt: 1 }}>
+        <Typography sx={{ fontSize: "14px", color: "var(--ktd-ink, #000)", lineHeight: 1.6, mt: 1 }}>
           Both steps are deterministic — anyone with the NIST Beacon output, entry list, and
           protocol parameters can independently reproduce the exact shuffled order and winner selection.
         </Typography>

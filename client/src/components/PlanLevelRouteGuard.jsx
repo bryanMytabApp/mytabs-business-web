@@ -72,10 +72,10 @@ const PlanLevelRouteGuard = ({ children, minLevel = 2, featureName = "This featu
         }}
       >
         <LockOutlinedIcon sx={{ fontSize: 64, color: "#F09925", mb: 2 }} />
-        <Typography variant="h5" sx={{ fontWeight: 700, color: "#1D1B20", mb: 1 }}>
+        <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 1 }}>
           Upgrade required
         </Typography>
-        <Typography sx={{ color: "#71727A", mb: 3, maxWidth: 480, lineHeight: 1.6 }}>
+        <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", mb: 3, maxWidth: 480, lineHeight: 1.6 }}>
           {featureName} is included with the Growth plan and above. Upgrade your plan to unlock it.
         </Typography>
         <Button

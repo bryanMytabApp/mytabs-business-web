@@ -148,10 +148,10 @@ const TicketPreview = ({
     return (
       <div style={{ 
         padding: '20px', 
-        background: '#ffebee', 
+        background: 'color-mix(in srgb, #ffebee var(--ktd-tint, 100%), var(--ktd-panel, #fff))', 
         border: '2px solid #f44336', 
         borderRadius: '8px',
-        color: '#d32f2f',
+        color: 'color-mix(in srgb, #d32f2f var(--ktd-text-mix, 100%), #fff)',
         fontWeight: 'bold'
       }}>
         ❌ NO TICKET DATA PROVIDED
@@ -164,7 +164,7 @@ const TicketPreview = ({
     return (
       <div style={{ 
         padding: '20px', 
-        background: '#fff3e0', 
+        background: 'color-mix(in srgb, #fff3e0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', 
         border: '2px solid #ff9800', 
         borderRadius: '8px',
         color: '#f57c00',
@@ -327,7 +327,7 @@ const TicketPreview = ({
                         <span>Tax ({addressOption === 0 ? 'Business Location' : 'Event Location'}):</span>
                         <span className={styles.feeValue}>
                           {taxCalculating ? (
-                            <span style={{ color: '#666', fontStyle: 'italic' }}>Calculating...</span>
+                            <span style={{ color: 'var(--ktd-ink-soft, #666)', fontStyle: 'italic' }}>Calculating...</span>
                           ) : taxAmount >= 0 ? (
                             `$${taxAmount.toFixed(2)}`
                           ) : (
@@ -344,7 +344,7 @@ const TicketPreview = ({
                       </div>
                       
                       {/* Subtotal (Ticket + Tax) */}
-                      <div className={styles.feeRow} style={{ borderTop: '1px solid #eee', paddingTop: '8px', marginTop: '8px' }}>
+                      <div className={styles.feeRow} style={{ borderTop: '1px solid var(--ktd-line, #eee)', paddingTop: '8px', marginTop: '8px' }}>
                         <span>Subtotal:</span>
                         <span className={styles.feeValue}>${(parseFloat(ticket.price || 0) + taxAmount).toFixed(2)}</span>
                       </div>

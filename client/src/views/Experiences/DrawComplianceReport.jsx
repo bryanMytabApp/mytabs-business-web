@@ -237,10 +237,10 @@ const DrawComplianceReport = () => {
   if (!authenticated) {
     return (
       <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "60vh" }}>
-        <Box sx={{ maxWidth: 400, width: "100%", p: 4, borderRadius: 3, border: "1px solid #E8E8E8", textAlign: "center" }}>
+        <Box sx={{ maxWidth: 400, width: "100%", p: 4, borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", textAlign: "center" }}>
           <LockOutlinedIcon sx={{ fontSize: 48, color: "#F09925", mb: 2 }} />
           <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>Re-authenticate to View Report</Typography>
-          <Typography sx={{ fontSize: 13, color: "#71727A", mb: 3 }}>
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 3 }}>
             For security, please re-enter your password to access the Draw Compliance Report.
           </Typography>
           <form onSubmit={handleReAuth}>

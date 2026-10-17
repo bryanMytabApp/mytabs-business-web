@@ -62,11 +62,11 @@ const buildDescription = (event) => {
   const actionType = event.actionType || event.eventType || event.type;
   const description = event.description || event.message;
 
-  // If we have a direct description from the API, use it first
-  if (description && description !== 'Event occurred') return description;
-
-  // Use human-readable label if available
-  let text = ACTION_LABELS[actionType] || description || actionType || "Event occurred";
+  // Prefer a real description from the API, then the human-readable label.
+  const hasDescription = description && description !== 'Event occurred';
+  let text = hasDescription
+    ? description
+    : ACTION_LABELS[actionType] || description || actionType || "Event occurred";
 
   if (
     (actionType === "STATE_TRANSITION" || event.previousState) &&
@@ -93,13 +93,13 @@ const TimelineEntry = ({ event }) => {
         {formatTimestamp(timestamp)}
       </Typography>
       <Box sx={timelineDescriptionSx}>
-        <Typography component="span" sx={{ fontSize: "14px", color: "#000" }}>
+        <Typography component="span" sx={{ fontSize: "14px", color: "var(--ktd-ink, #000)" }}>
           {desc}
         </Typography>
         {actor && (
           <Typography
             component="span"
-            sx={{ fontSize: "13px", color: "#555", marginLeft: "8px" }}
+            sx={{ fontSize: "13px", color: "var(--ktd-ink-soft, #555)", marginLeft: "8px" }}
           >
             — {actor}
           </Typography>
@@ -140,7 +140,7 @@ const AuditTrailSection = ({ data }) => {
       </Typography>
 
       {isEmpty ? (
-        <Typography sx={{ fontSize: "14px", color: "#666", fontStyle: "italic" }}>
+        <Typography sx={{ fontSize: "14px", color: "var(--ktd-ink-soft, #666)", fontStyle: "italic" }}>
           No activity recorded
         </Typography>
       ) : (

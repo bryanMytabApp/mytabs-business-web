@@ -1,5 +1,5 @@
 .drag-and-drop {
-  color: var(--gray-700, #676565);
+  color: var(--gray-700, var(--ktd-ink-soft, #676565));
   text-align: center;
   font-family: var(--small-desktop-font-family, "Inter-Light", sans-serif);
   font-size: var(--small-desktop-font-size, 14px);
@@ -27,7 +27,7 @@
 .drag-and-drop-container {
   border-radius: 8px;
   border-style: dashed;
-  border-color: var(--gray-300, #bebdbd);
+  border-color: var(--gray-300, var(--ktd-line, #bebdbd));
   border-width: 1px;
   padding: 9px 16px 9px 16px;
   display: flex;
@@ -64,7 +64,7 @@
 }
 
 .drag-and-drop-text {
-  color: var(--gray-500, #929191);
+  color: var(--gray-500, var(--ktd-ink-mute, #929191));
   text-align: center;
   font-family: var(--mini-desktop-font-family, "Inter-Regular", sans-serif);
   font-size: var(--mini-desktop-font-size, 12px);

@@ -1,5 +1,5 @@
 .view {
-  background: url("../../assets/Rectangle.png") repeat center center fixed;
+  background: var(--ktd-bg, url("../../assets/Rectangle.png") repeat center center fixed);
   background-size: cover;
   width: 100%;
   height: 100%;
@@ -24,7 +24,7 @@ h1 {
   /* box-sizing: border-box; */
   width: 97%;
   height: 97%;
-  background: rgba(253, 253, 253, 0.3);
+  background: var(--ktd-glass, rgba(253, 253, 253, 0.3));
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -47,7 +47,7 @@ h1 {
   width: 170px;
   height: 170px;
   border-radius: 17px;
-  background-color: white;
+  background-color: var(--ktd-panel, white);
   /* margin-right: 10px; */
 }
 .baseButton {
@@ -85,11 +85,11 @@ h1 {
   width: 100%;
 }
 .inputContainer span {
-  color: #8F8F8F;
+  color: var(--ktd-ink-mute, #8F8F8F);
 }
 .inputContainer {
   display: flex;
-  background: #FCFCFC;
+  background: var(--ktd-panel, #FCFCFC);
   padding: 10px 10px;
   border-radius: 10px;
   box-shadow: 0px 4.679279327392578px 9.358558654785156px 0px #32324702;
@@ -130,7 +130,7 @@ textarea:focus {
 }
 
 .secondary-color {
-  color: #514F4F;
+  color: var(--ktd-ink-soft, #514F4F);
 }
 
 .tickets-viewer-container {
@@ -146,7 +146,7 @@ textarea:focus {
   font-weight: 400;
   line-height: 18px;
   font-size: 16px;
-  color: #514F4F;
+  color: var(--ktd-ink-soft, #514F4F);
 }
 
 .individual-ticket-container {
@@ -181,7 +181,7 @@ textarea:focus {
   font-family: Outfit;
   font-size: 14px;
   font-weight: 600;
-  color: #333;
+  color: var(--ktd-ink, #333);
   margin-bottom: 8px;
 }
 
@@ -212,7 +212,7 @@ textarea:focus {
 .drag-handle {
   cursor: grab;
   margin-right: 8px;
-  color: #999;
+  color: var(--ktd-ink-mute, #999);
   display: flex;
   align-items: center;
 }

@@ -92,7 +92,7 @@ const SaveListFromEventDialog = ({ open, onClose, businessId, members }) => {
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle sx={{ fontWeight: 600 }}>Save as List</DialogTitle>
       <DialogContent>
-        <Typography sx={{ fontSize: '14px', color: '#6B7280', mb: 2, mt: 1 }}>
+        <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 2, mt: 1 }}>
           Save the current {members?.length || 0} member{(members?.length || 0) !== 1 ? 's' : ''} as a reusable list.
         </Typography>
         <TextField
@@ -113,7 +113,7 @@ const SaveListFromEventDialog = ({ open, onClose, businessId, members }) => {
         <Button
           onClick={handleClose}
           disabled={saving}
-          sx={{ textTransform: 'none', color: '#6B7280' }}
+          sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}
         >
           Cancel
         </Button>

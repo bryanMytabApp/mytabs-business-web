@@ -12,6 +12,7 @@ import { PrintAssetGenerator } from '../../components/QR/PrintAssetGenerator';
 import { getBusinessPicture } from '../../utils/common';
 import PricingConsole from './PricingConsole';
 import PricingSystem from './PricingSystem';
+import FeaturedEventsView from './FeaturedEventsView';
 import AssignPlanDialog from './AssignPlanDialog';
 import { versionForDate } from '../../config/pricingVersions';
 import { subscriptionActiveState, deriveSubscriberColumns } from '../../utils/subscriptionStatus';
@@ -35,7 +36,7 @@ const AdminPortal = () => {
   // 'businesses' | 'organizations' | 'pricing' | 'pricing-system'.
   // Initialize from the URL hash so a direct link like /admin-portal#pricing
   // opens the right tab (mirrors how the Settings page reads #profile etc.).
-  const VALID_TABS = ['businesses', 'organizations', 'pricing', 'pricing-system'];
+  const VALID_TABS = ['businesses', 'organizations', 'featured', 'pricing', 'pricing-system'];
   const tabFromHash = () => {
     // Accept both the bare tab (`#pricing`) and a wizard sub-step hash the
     // Pricing console pushes (`#pricing/plan`) — the top-level tab is the part
@@ -384,10 +385,10 @@ const AdminPortal = () => {
       const realName = typeof params.value === 'string' ? params.value.trim() : '';
       if (realName) return realName;
       const idShort = String(params.row?._id || params.row?.userId || params.row?.id || '').slice(0, 8);
-      return <span style={{ color: '#999', fontStyle: 'italic' }}>(unnamed business){idShort ? ` — ${idShort}` : ''}</span>;
+      return <span style={{ color: 'var(--ktd-ink-mute, #999)', fontStyle: 'italic' }}>(unnamed business){idShort ? ` — ${idShort}` : ''}</span>;
     }},
     { field: 'location', headerName: 'Location', flex: 1, minWidth: 120, valueGetter: (params) => `${params.row.city || ''}${params.row.city && params.row.state ? ', ' : ''}${params.row.state || ''}` },
-    { field: 'businessCode', headerName: 'Code', flex: 1, minWidth: 160, renderCell: (params) => params.value ? <Chip label={params.value} size="small" variant="outlined" sx={{ fontFamily: 'monospace', fontSize: '11px' }} /> : <span style={{color: '#999'}}>—</span> },
+    { field: 'businessCode', headerName: 'Code', flex: 1, minWidth: 160, renderCell: (params) => params.value ? <Chip label={params.value} size="small" variant="outlined" sx={{ fontFamily: 'monospace', fontSize: '11px' }} /> : <span style={{color: 'var(--ktd-ink-mute, #999)'}}>—</span> },
     { field: 'status', headerName: 'Status', width: 110, renderCell: (params) => {
       const isActive = params.value === 'Active';
       return <Chip label={params.value || 'Active'} size="small" color={isActive ? 'success' : 'default'} variant="outlined" />;
@@ -417,17 +418,17 @@ const AdminPortal = () => {
     { field: 'pinnedVersion', headerName: 'Pricing Version', width: 130, renderCell: (params) => (
       params.value
         ? <Chip label={params.value} size="small" variant="outlined" sx={{ fontSize: '11px' }} />
-        : <span style={{ color: '#999' }}>—</span>
+        : <span style={{ color: 'var(--ktd-ink-mute, #999)' }}>—</span>
     )},
     { field: 'exempt', headerName: 'Exempt', width: 90, renderCell: (params) => (
       params.value
         ? <Chip label="Exempt" size="small" color="warning" variant="outlined" />
-        : <span style={{ color: '#999' }}>—</span>
+        : <span style={{ color: 'var(--ktd-ink-mute, #999)' }}>—</span>
     )},
     { field: 'addons', headerName: 'Add-ons', width: 140, renderCell: (params) => (
       (params.value && params.value.length)
         ? <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>{params.value.map((a) => <Chip key={a} label={a} size="small" variant="outlined" sx={{ fontSize: '10px' }} />)}</Box>
-        : <span style={{ color: '#999' }}>—</span>
+        : <span style={{ color: 'var(--ktd-ink-mute, #999)' }}>—</span>
     )},
     { field: 'actions', headerName: 'Actions', width: 400, sortable: false, filterable: false, renderCell: (params) => {
       const isActive = params.row.status === 'Active';
@@ -602,6 +603,12 @@ const AdminPortal = () => {
               Organizations ({organizations.length})
             </button>
             <button
+              className={activeTab === 'featured' ? 'active' : ''}
+              onClick={() => setActiveTab('featured')}
+            >
+              Featured events
+            </button>
+            <button
               className={activeTab === 'pricing' ? 'active' : ''}
               onClick={() => setActiveTab('pricing')}
             >
@@ -627,7 +634,7 @@ const AdminPortal = () => {
         </div>
 
         {activeTab === 'businesses' && (
-          <div style={{marginTop: '10px', fontSize: '13px', color: '#666'}}>
+          <div style={{marginTop: '10px', fontSize: '13px', color: 'var(--ktd-ink-soft, #666)'}}>
             Use the grid toolbar above to filter, search, and select businesses for batch QR printing.
           </div>
         )}
@@ -667,10 +674,10 @@ const AdminPortal = () => {
             }}
             pageSizeOptions={[10, 25, 50, 100]}
             sx={{
-              '& .MuiDataGrid-row:hover': { backgroundColor: '#f5f5f5' },
-              '& .MuiDataGrid-columnHeaders': { backgroundColor: '#fafafa' },
+              '& .MuiDataGrid-row:hover': { backgroundColor: 'var(--ktd-bg, #f5f5f5)' },
+              '& .MuiDataGrid-columnHeaders': { backgroundColor: 'var(--ktd-bg, #fafafa)' },
               borderRadius: '8px',
-              border: '1px solid #e0e0e0',
+              border: '1px solid var(--ktd-line, #e0e0e0)',
             }}
           />
         </Box>
@@ -704,7 +711,7 @@ const AdminPortal = () => {
               { field: 'name', headerName: 'Organization Name', flex: 1.5, minWidth: 200, renderCell: (params) => (
                 <Box>
                   <span style={{ fontWeight: 600 }}>{params.value || 'Unnamed'}</span>
-                  {params.row.description && <div style={{ fontSize: 11, color: '#666' }}>{params.row.description}</div>}
+                  {params.row.description && <div style={{ fontSize: 11, color: 'var(--ktd-ink-soft, #666)' }}>{params.row.description}</div>}
                 </Box>
               )},
               { field: 'role', headerName: 'Role', width: 100, renderCell: (params) => <Chip label={params.value || 'member'} size="small" color={params.value === 'owner' ? 'primary' : 'default'} variant="outlined" /> },
@@ -727,10 +734,10 @@ const AdminPortal = () => {
             initialState={{ pagination: { paginationModel: { pageSize: 25 } } }}
             pageSizeOptions={[10, 25, 50]}
             sx={{
-              '& .MuiDataGrid-row:hover': { backgroundColor: '#f5f5f5' },
-              '& .MuiDataGrid-columnHeaders': { backgroundColor: '#fafafa' },
+              '& .MuiDataGrid-row:hover': { backgroundColor: 'var(--ktd-bg, #f5f5f5)' },
+              '& .MuiDataGrid-columnHeaders': { backgroundColor: 'var(--ktd-bg, #fafafa)' },
               borderRadius: '8px',
-              border: '1px solid #e0e0e0',
+              border: '1px solid var(--ktd-line, #e0e0e0)',
             }}
           />
         </Box>
@@ -802,7 +809,7 @@ const AdminPortal = () => {
                       )}
                       {req.status !== 'pending' && (
                         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                          <span style={{color: '#999', fontSize: 12}}>{req.status}</span>
+                          <span style={{color: 'var(--ktd-ink-mute, #999)', fontSize: 12}}>{req.status}</span>
                           <button
                             onClick={async () => {
                               try {
@@ -843,6 +850,12 @@ const AdminPortal = () => {
       </div>
       )}
 
+      {activeTab === 'featured' && (
+      <div className="business-list" style={{ padding: 16 }}>
+        <FeaturedEventsView />
+      </div>
+      )}
+
       {activeTab === 'pricing-system' && (
       <div className="business-list" style={{ padding: 16 }}>
         <PricingSystem />
@@ -852,18 +865,18 @@ const AdminPortal = () => {
       {/* Delete Organization Confirmation Dialog */}
       {deleteOrgConfirm.open && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }} onClick={() => setDeleteOrgConfirm({ open: false, org: null })}>
-          <div style={{ background: '#fff', borderRadius: '16px', padding: '32px', width: '420px', maxWidth: '90vw', boxShadow: '0 20px 60px rgba(0,0,0,0.15)' }} onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '20px', fontWeight: 700, marginBottom: '8px', color: '#D32F2F' }}>Delete Organization</h2>
-            <p style={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: '#555', marginBottom: '8px' }}>
+          <div style={{ background: 'var(--ktd-panel, #fff)', borderRadius: '16px', padding: '32px', width: '420px', maxWidth: '90vw', boxShadow: '0 20px 60px rgba(0,0,0,0.15)' }} onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '20px', fontWeight: 700, marginBottom: '8px', color: 'color-mix(in srgb, #D32F2F var(--ktd-text-mix, 100%), #fff)' }}>Delete Organization</h2>
+            <p style={{ fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: 'var(--ktd-ink-soft, #555)', marginBottom: '8px' }}>
               Are you sure you want to delete <strong>{deleteOrgConfirm.org?.name || 'this organization'}</strong>?
             </p>
-            <p style={{ fontFamily: 'Outfit, sans-serif', fontSize: '13px', color: '#71727A', marginBottom: '24px' }}>
+            <p style={{ fontFamily: 'Outfit, sans-serif', fontSize: '13px', color: 'var(--ktd-ink-soft, #71727A)', marginBottom: '24px' }}>
               This will unlink all businesses, remove all members, and delete the organization. This action cannot be undone.
             </p>
             <div style={{ display: 'flex', gap: '12px' }}>
               <button
                 onClick={() => setDeleteOrgConfirm({ open: false, org: null })}
-                style={{ flex: 1, padding: '12px', borderRadius: '50px', border: '1px solid #E0E0E0', background: '#fff', fontFamily: 'Outfit, sans-serif', fontSize: '15px', cursor: 'pointer' }}
+                style={{ flex: 1, padding: '12px', borderRadius: '50px', border: '1px solid var(--ktd-line, #E0E0E0)', background: 'var(--ktd-panel, #fff)', fontFamily: 'Outfit, sans-serif', fontSize: '15px', cursor: 'pointer' }}
               >
                 Cancel
               </button>

@@ -417,7 +417,7 @@ const PhotoContestLiveDashboard = () => {
       {/* Header (Requirement 11.1). */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
         <PhotoCameraOutlinedIcon sx={{ color: ACCENT, fontSize: 26 }} />
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Photo Contest
         </Typography>
         <Chip
@@ -425,8 +425,8 @@ const PhotoContestLiveDashboard = () => {
           size="small"
           data-testid="state-chip"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#FCE7F3",
-            color: isClosed ? "#DC2626" : "#BE185D",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #FCE7F3 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #BE185D var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -438,8 +438,8 @@ const PhotoContestLiveDashboard = () => {
             size="small"
             data-testid="phase-chip"
             sx={{
-              background: "#F3F4F6",
-              color: "#374151",
+              background: "var(--ktd-bg, #F3F4F6)",
+              color: "var(--ktd-ink, #374151)",
               fontWeight: 700,
               fontSize: 11,
               height: 22,
@@ -447,7 +447,7 @@ const PhotoContestLiveDashboard = () => {
           />
         )}
         {isClosed && (
-          <Typography sx={{ fontSize: 13, color: "#6B7280" }} data-testid="closed-indicator">
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }} data-testid="closed-indicator">
             This experience is closed. Final metrics below.
           </Typography>
         )}
@@ -471,7 +471,7 @@ const PhotoContestLiveDashboard = () => {
             borderRadius: 2,
             color: ACCENT,
             borderColor: ACCENT,
-            "&:hover": { borderColor: "#DB2777", backgroundColor: "#FCE7F3" },
+            "&:hover": { borderColor: "#DB2777", backgroundColor: "color-mix(in srgb, #FCE7F3 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
           }}
         >
           Edit Windows
@@ -501,37 +501,37 @@ const PhotoContestLiveDashboard = () => {
       <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
         <Box
           data-testid="total-submissions"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#FCE7F3", minWidth: 150 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #FCE7F3 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 150 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Submissions</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Submissions</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {totalSubmissions.toLocaleString()}
           </Typography>
         </Box>
         <Box
           data-testid="total-valid-votes"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 150 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 150 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Valid Votes</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Valid Votes</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {totalValidVotes.toLocaleString()}
           </Typography>
         </Box>
         <Box
           data-testid="unique-submitters"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 150 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 150 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Submitters</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Submitters</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {uniqueSubmitters.toLocaleString()}
           </Typography>
         </Box>
         <Box
           data-testid="unique-voters"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 150 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 150 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Voters</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Voters</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {uniqueVoters.toLocaleString()}
           </Typography>
         </Box>
@@ -539,21 +539,21 @@ const PhotoContestLiveDashboard = () => {
 
       {/* Per-status counts (Requirement 11.4). */}
       <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
-        <Box data-testid="status-pending" sx={{ px: 2, py: 1, borderRadius: 2, background: "#FEF3C7", minWidth: 120 }}>
-          <Typography sx={{ fontSize: 12, color: "#92400E", fontWeight: 700 }}>Pending</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+        <Box data-testid="status-pending" sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #FEF3C7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 120 }}>
+          <Typography sx={{ fontSize: 12, color: "color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)", fontWeight: 700 }}>Pending</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {counts.pending.toLocaleString()}
           </Typography>
         </Box>
-        <Box data-testid="status-approved" sx={{ px: 2, py: 1, borderRadius: 2, background: "#D1FAE5", minWidth: 120 }}>
-          <Typography sx={{ fontSize: 12, color: "#065F46", fontWeight: 700 }}>Approved</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+        <Box data-testid="status-approved" sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #D1FAE5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 120 }}>
+          <Typography sx={{ fontSize: 12, color: "color-mix(in srgb, #065F46 var(--ktd-text-mix, 100%), #fff)", fontWeight: 700 }}>Approved</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {counts.approved.toLocaleString()}
           </Typography>
         </Box>
-        <Box data-testid="status-rejected" sx={{ px: 2, py: 1, borderRadius: 2, background: "#FEE2E2", minWidth: 120 }}>
-          <Typography sx={{ fontSize: 12, color: "#991B1B", fontWeight: 700 }}>Rejected</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+        <Box data-testid="status-rejected" sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 120 }}>
+          <Typography sx={{ fontSize: 12, color: "color-mix(in srgb, #991B1B var(--ktd-text-mix, 100%), #fff)", fontWeight: 700 }}>Rejected</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {counts.rejected.toLocaleString()}
           </Typography>
         </Box>
@@ -568,9 +568,9 @@ const PhotoContestLiveDashboard = () => {
 
       {/* Empty state (Requirement 11.7). */}
       {!hasSubmissions && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="empty-state">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="empty-state">
           <CardContent sx={{ p: 3, textAlign: "center" }}>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }}>
               No photo submissions yet.
             </Typography>
           </CardContent>
@@ -582,16 +582,16 @@ const PhotoContestLiveDashboard = () => {
           payload carries a pending moderationQueue projection. */}
       <Card
         elevation={0}
-        sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+        sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
         data-testid="moderation-queue"
       >
         <CardContent sx={{ p: 3 }}>
-          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 2 }}>
+          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
             Moderation Queue
           </Typography>
 
           {moderationQueue.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }} data-testid="moderation-empty">
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }} data-testid="moderation-empty">
               No submissions awaiting review.
             </Typography>
           ) : (
@@ -608,7 +608,7 @@ const PhotoContestLiveDashboard = () => {
                       alignItems: "center",
                       p: 1.5,
                       borderRadius: 2,
-                      border: "1px solid #F0F0F0",
+                      border: "1px solid var(--ktd-line, #F0F0F0)",
                       flexWrap: "wrap",
                     }}
                   >
@@ -618,7 +618,7 @@ const PhotoContestLiveDashboard = () => {
                         width: 96,
                         height: 96,
                         borderRadius: 2,
-                        background: "#F3F4F6",
+                        background: "var(--ktd-bg, #F3F4F6)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -637,18 +637,18 @@ const PhotoContestLiveDashboard = () => {
                         />
                       ) : (
                         <BrokenImageOutlinedIcon
-                          sx={{ color: "#9CA3AF" }}
+                          sx={{ color: "var(--ktd-ink-mute, #9CA3AF)" }}
                           data-testid={`moderation-photo-${item.submissionId}`}
                         />
                       )}
                     </Box>
                     <Box sx={{ flex: 1, minWidth: 160 }}>
-                      <Typography sx={{ fontSize: 14, color: "#1D1B20", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #1D1B20)", fontWeight: 600 }}>
                         {item.caption || "(no caption)"}
                       </Typography>
                       {item.submittedAt && (
                         <Typography
-                          sx={{ fontSize: 12, color: "#9CA3AF" }}
+                          sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)" }}
                           data-testid={`moderation-time-${item.submissionId}`}
                         >
                           {new Date(item.submittedAt).toLocaleString()}
@@ -682,9 +682,9 @@ const PhotoContestLiveDashboard = () => {
                           textTransform: "none",
                           fontWeight: 700,
                           borderRadius: 2,
-                          color: "#DC2626",
+                          color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)",
                           borderColor: "#FCA5A5",
-                          "&:hover": { borderColor: "#DC2626", backgroundColor: "#FEF2F2" },
+                          "&:hover": { borderColor: "#DC2626", backgroundColor: "color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                         }}
                       >
                         Reject
@@ -704,16 +704,16 @@ const PhotoContestLiveDashboard = () => {
           still act on a photo after approving it. */}
       <Card
         elevation={0}
-        sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+        sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
         data-testid="approved-submissions"
       >
         <CardContent sx={{ p: 3 }}>
-          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 2 }}>
+          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
             Approved Submissions
           </Typography>
 
           {!hasApprovedSubmissions ? (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }} data-testid="approved-empty">
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }} data-testid="approved-empty">
               No approved submissions yet.
             </Typography>
           ) : (
@@ -730,7 +730,7 @@ const PhotoContestLiveDashboard = () => {
                       alignItems: "center",
                       p: 1.5,
                       borderRadius: 2,
-                      border: "1px solid #F0F0F0",
+                      border: "1px solid var(--ktd-line, #F0F0F0)",
                       flexWrap: "wrap",
                     }}
                   >
@@ -740,7 +740,7 @@ const PhotoContestLiveDashboard = () => {
                         width: 96,
                         height: 96,
                         borderRadius: 2,
-                        background: "#F3F4F6",
+                        background: "var(--ktd-bg, #F3F4F6)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -759,17 +759,17 @@ const PhotoContestLiveDashboard = () => {
                         />
                       ) : (
                         <BrokenImageOutlinedIcon
-                          sx={{ color: "#9CA3AF" }}
+                          sx={{ color: "var(--ktd-ink-mute, #9CA3AF)" }}
                           data-testid={`approved-photo-${item.submissionId}`}
                         />
                       )}
                     </Box>
                     <Box sx={{ flex: 1, minWidth: 160 }}>
-                      <Typography sx={{ fontSize: 14, color: "#1D1B20", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #1D1B20)", fontWeight: 600 }}>
                         {item.caption || "(no caption)"}
                       </Typography>
                       <Typography
-                        sx={{ fontSize: 12, color: "#9CA3AF" }}
+                        sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)" }}
                         data-testid={`approved-votes-${item.submissionId}`}
                       >
                         {num(item.voteCount).toLocaleString()} votes
@@ -786,9 +786,9 @@ const PhotoContestLiveDashboard = () => {
                           textTransform: "none",
                           fontWeight: 700,
                           borderRadius: 2,
-                          color: "#92400E",
-                          borderColor: "#FCD34D",
-                          "&:hover": { borderColor: "#92400E", backgroundColor: "#FFFBEB" },
+                          color: "color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)",
+                          borderColor: "color-mix(in srgb, #FCD34D var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
+                          "&:hover": { borderColor: "#92400E", backgroundColor: "color-mix(in srgb, #FFFBEB var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                         }}
                       >
                         Unapprove
@@ -803,9 +803,9 @@ const PhotoContestLiveDashboard = () => {
                           textTransform: "none",
                           fontWeight: 700,
                           borderRadius: 2,
-                          color: "#DC2626",
+                          color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)",
                           borderColor: "#FCA5A5",
-                          "&:hover": { borderColor: "#DC2626", backgroundColor: "#FEF2F2" },
+                          "&:hover": { borderColor: "#DC2626", backgroundColor: "color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                         }}
                       >
                         Reject
@@ -824,11 +824,11 @@ const PhotoContestLiveDashboard = () => {
       {showResults && (
         <Card
           elevation={0}
-          sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+          sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
           data-testid="ranking"
         >
           <CardContent sx={{ p: 3 }}>
-            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 2 }}>
+            <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
               Results
             </Typography>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
@@ -845,21 +845,21 @@ const PhotoContestLiveDashboard = () => {
                       gap: 2,
                       p: 1.5,
                       borderRadius: 2,
-                      border: winner ? "1px solid #FBCFE8" : "1px solid #F0F0F0",
-                      background: winner ? "#FDF2F8" : "#FFFFFF",
+                      border: winner ? "1px solid color-mix(in srgb, #FBCFE8 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))" : "1px solid var(--ktd-line, #F0F0F0)",
+                      background: winner ? "var(--ktd-bg, #FDF2F8)" : "var(--ktd-panel, #FFFFFF)",
                       flexWrap: "wrap",
                     }}
                   >
-                    <Typography sx={{ fontSize: 16, fontWeight: 800, color: "#6B7280", minWidth: 32 }}>
+                    <Typography sx={{ fontSize: 16, fontWeight: 800, color: "var(--ktd-ink-soft, #6B7280)", minWidth: 32 }}>
                       #{rank}
                     </Typography>
                     <Box sx={{ flex: 1, minWidth: 140 }}>
-                      <Typography sx={{ fontSize: 14, color: "#1D1B20", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #1D1B20)", fontWeight: 600 }}>
                         {entry.caption || "(no caption)"}
                       </Typography>
                     </Box>
                     <Typography
-                      sx={{ fontSize: 14, fontWeight: 800, color: "#1D1B20" }}
+                      sx={{ fontSize: 14, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                       data-testid={`ranking-votes-${entry.submissionId || idx}`}
                     >
                       {num(entry.voteCount).toLocaleString()} votes
@@ -871,8 +871,8 @@ const PhotoContestLiveDashboard = () => {
                         size="small"
                         data-testid={`winner-${entry.submissionId || idx}`}
                         sx={{
-                          background: "#FCE7F3",
-                          color: "#BE185D",
+                          background: "color-mix(in srgb, #FCE7F3 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+                          color: "color-mix(in srgb, #BE185D var(--ktd-text-mix, 100%), #fff)",
                           fontWeight: 700,
                           fontSize: 11,
                           height: 24,

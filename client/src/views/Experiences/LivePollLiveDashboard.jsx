@@ -62,11 +62,11 @@ const PollResultsCard = React.memo(({ aggregate, onOpen, onClose, busy }) => {
     <Card
       elevation={0}
       data-testid={`poll-card-${aggregate.pollId}`}
-      sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+      sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
     >
       <CardContent sx={{ p: 3 }}>
         <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 1.5, mb: 2 }}>
-          <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#1D1B20", flex: 1 }}>
+          <Typography sx={{ fontWeight: 700, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", flex: 1 }}>
             {aggregate.question || aggregate.pollId}
           </Typography>
           <Box sx={{ display: "flex", gap: 0.75, alignItems: "center", flexShrink: 0 }}>
@@ -76,7 +76,7 @@ const PollResultsCard = React.memo(({ aggregate, onOpen, onClose, busy }) => {
                 label="SCHEDULED"
                 size="small"
                 data-testid={`poll-scheduled-${aggregate.pollId}`}
-                sx={{ background: "#EFF6FF", color: ACCENT, fontWeight: 700, fontSize: 10, height: 22 }}
+                sx={{ background: "color-mix(in srgb, #EFF6FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))", color: ACCENT, fontWeight: 700, fontSize: 10, height: 22 }}
               />
             )}
             <Chip
@@ -91,7 +91,7 @@ const PollResultsCard = React.memo(({ aggregate, onOpen, onClose, busy }) => {
         {aggregate.scheduled && (
           <Typography
             data-testid={`poll-schedule-${aggregate.pollId}`}
-            sx={{ fontSize: 12, color: "#6B7280", mb: 1.5, display: "flex", alignItems: "center", gap: 0.5 }}
+            sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mb: 1.5, display: "flex", alignItems: "center", gap: 0.5 }}
           >
             <ScheduleOutlinedIcon sx={{ fontSize: 14 }} />
             {`Opens ${fmtSchedule(aggregate.scheduledOpenAt)} · Closes ${fmtSchedule(aggregate.scheduledCloseAt)}`}
@@ -115,7 +115,7 @@ const PollResultsCard = React.memo(({ aggregate, onOpen, onClose, busy }) => {
             startIcon={<StopOutlinedIcon />}
             disabled={!canClose || busy}
             onClick={onClose}
-            sx={{ textTransform: "none", fontWeight: 600, borderColor: "#DC2626", color: "#DC2626" }}
+            sx={{ textTransform: "none", fontWeight: 600, borderColor: "#DC2626", color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" }}
           >
             Close Poll
           </Button>
@@ -129,14 +129,14 @@ const PollResultsCard = React.memo(({ aggregate, onOpen, onClose, busy }) => {
             return (
               <Box key={opt.id} sx={{ mb: 1.25 }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>
+                  <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
                     {opt.label}
                   </Typography>
-                  <Typography sx={{ fontSize: 13, color: "#6B7280" }} data-testid={`opt-stat-${aggregate.pollId}-${opt.id}`}>
+                  <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }} data-testid={`opt-stat-${aggregate.pollId}-${opt.id}`}>
                     {count} · {pct}%
                   </Typography>
                 </Box>
-                <Box sx={{ height: 8, borderRadius: 4, background: "#F3F4F6", overflow: "hidden" }}>
+                <Box sx={{ height: 8, borderRadius: 4, background: "var(--ktd-bg, #F3F4F6)", overflow: "hidden" }}>
                   <Box
                     data-testid={`opt-bar-${aggregate.pollId}-${opt.id}`}
                     sx={{
@@ -152,7 +152,7 @@ const PollResultsCard = React.memo(({ aggregate, onOpen, onClose, busy }) => {
             );
           })}
 
-          <Typography sx={{ fontSize: 12, color: "#9CA3AF", mt: 1 }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 1 }}>
             {zeroVotes ? "No votes yet" : `${totalVotes} total vote${totalVotes === 1 ? "" : "s"}`}
           </Typography>
         </Box>
@@ -312,15 +312,15 @@ const LivePollLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 900, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2, flexWrap: "wrap" }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Live Polls
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#E8F5E9",
-            color: isClosed ? "#DC2626" : "#2E7D32",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -333,7 +333,7 @@ const LivePollLiveDashboard = () => {
           variant="outlined"
           startIcon={<SettingsOutlinedIcon />}
           onClick={openViewConfig}
-          sx={{ textTransform: "none", fontWeight: 600, borderColor: "#D1D5DB", color: "#374151" }}
+          sx={{ textTransform: "none", fontWeight: 600, borderColor: "var(--ktd-line, #D1D5DB)", color: "var(--ktd-ink, #374151)" }}
         >
           View Config
         </Button>
@@ -343,7 +343,7 @@ const LivePollLiveDashboard = () => {
           startIcon={<DownloadOutlinedIcon />}
           onClick={handleExport}
           disabled={exporting || results.length === 0}
-          sx={{ textTransform: "none", fontWeight: 600, borderColor: "#D1D5DB", color: "#374151" }}
+          sx={{ textTransform: "none", fontWeight: 600, borderColor: "var(--ktd-line, #D1D5DB)", color: "var(--ktd-ink, #374151)" }}
         >
           {exporting ? "Exporting…" : "Export"}
         </Button>
@@ -355,26 +355,26 @@ const LivePollLiveDashboard = () => {
       {/* Summary metrics */}
       <Box sx={{ display: "flex", gap: 3, mb: 3, flexWrap: "wrap" }}>
         <Box>
-          <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 700, letterSpacing: 0.5 }}>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 700, letterSpacing: 0.5 }}>
             TOTAL VOTES
           </Typography>
-          <Typography data-testid="poll-total-votes" sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography data-testid="poll-total-votes" sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {totalVotes}
           </Typography>
         </Box>
         <Box>
-          <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 700, letterSpacing: 0.5 }}>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 700, letterSpacing: 0.5 }}>
             UNIQUE VOTERS
           </Typography>
-          <Typography data-testid="poll-unique-voters" sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography data-testid="poll-unique-voters" sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {uniqueVoters}
           </Typography>
         </Box>
         <Box>
-          <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 700, letterSpacing: 0.5 }}>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 700, letterSpacing: 0.5 }}>
             POLLS
           </Typography>
-          <Typography data-testid="poll-count" sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography data-testid="poll-count" sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {results.length}
           </Typography>
         </Box>
@@ -387,7 +387,7 @@ const LivePollLiveDashboard = () => {
       )}
 
       {results.length === 0 ? (
-        <Typography sx={{ color: "#9CA3AF", fontSize: 14, textAlign: "center", py: 6 }}>
+        <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, textAlign: "center", py: 6 }}>
           No polls configured yet.
         </Typography>
       ) : (
@@ -410,10 +410,10 @@ const LivePollLiveDashboard = () => {
       >
         <Box
           data-testid="poll-config-modal"
-          sx={{ background: "#fff", borderRadius: 3, p: 3, maxWidth: 560, width: "92%", boxShadow: 24, maxHeight: "85vh", overflow: "auto" }}
+          sx={{ background: "var(--ktd-panel, #fff)", borderRadius: 3, p: 3, maxWidth: 560, width: "92%", boxShadow: 24, maxHeight: "85vh", overflow: "auto" }}
         >
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2 }}>
-            <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+            <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
               Live Polls Configuration
             </Typography>
             <IconButton size="small" aria-label="Close configuration" onClick={() => setShowViewConfig(false)}>
@@ -433,11 +433,11 @@ const LivePollLiveDashboard = () => {
               <ConfigRow label="State" value={viewConfigData.state || "—"} />
               <Divider />
               {(viewConfigData.config?.polls || []).map((p, idx) => (
-                <Box key={p.id || idx} sx={{ background: "#F8F9FA", borderRadius: 2, p: 1.5 }}>
+                <Box key={p.id || idx} sx={{ background: "var(--ktd-bg, #F8F9FA)", borderRadius: 2, p: 1.5 }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>
                     {p.question || `Poll ${idx + 1}`}
                   </Typography>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280" }}>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                     {p.selectionMode === "multiple"
                       ? `Multiple choice · up to ${p.maxSelections} selections`
                       : "Single choice"}
@@ -447,7 +447,7 @@ const LivePollLiveDashboard = () => {
                       : "Manual open/close"}
                   </Typography>
                   {(p.options || []).map((o, oi) => (
-                    <Typography key={o.id || oi} sx={{ fontSize: 13, color: "#374151", mt: 0.25 }}>
+                    <Typography key={o.id || oi} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mt: 0.25 }}>
                       • {o.label || `Option ${oi + 1}`}
                     </Typography>
                   ))}
@@ -464,8 +464,8 @@ const LivePollLiveDashboard = () => {
 /** Small label/value row used inside the View Config modal. */
 const ConfigRow = ({ label, value }) => (
   <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-    <Typography sx={{ fontSize: 13, color: "#6B7280", fontWeight: 600 }}>{label}</Typography>
-    <Typography sx={{ fontSize: 13, color: "#1D1B20", textAlign: "right" }}>{value}</Typography>
+    <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 600 }}>{label}</Typography>
+    <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #1D1B20)", textAlign: "right" }}>{value}</Typography>
   </Box>
 );
 

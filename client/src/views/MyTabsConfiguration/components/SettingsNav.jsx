@@ -42,15 +42,15 @@ const navStyles = {
     borderRadius: '8px',
     padding: '10px 16px',
     marginBottom: '2px',
-    backgroundColor: isActive ? '#EEF2FF' : 'transparent',
-    color: isActive ? '#4F46E5' : '#374151',
+    backgroundColor: isActive ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'transparent',
+    color: isActive ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink, #374151)',
     '&:hover': {
-      backgroundColor: isActive ? '#EEF2FF' : '#F3F4F6',
+      backgroundColor: isActive ? 'color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-bg, #F3F4F6)',
     },
   }),
   navIcon: (isActive) => ({
     minWidth: '32px',
-    color: isActive ? '#4F46E5' : '#6B7280',
+    color: isActive ? 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' : 'var(--ktd-ink-soft, #6B7280)',
   }),
   navText: (isActive) => ({
     '& .MuiTypography-root': {

@@ -114,7 +114,7 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
         Add a business account
       </DialogTitle>
       <DialogContent>
-        <p style={{ fontFamily: "Outfit", fontSize: 14, color: "#71727A", margin: "0 0 16px 0" }}>
+        <p style={{ fontFamily: "Outfit", fontSize: 14, color: "var(--ktd-ink-soft, #71727A)", margin: "0 0 16px 0" }}>
           You can add a business account to your organization either by creating an account or by
           inviting one or more existing business accounts to join.
         </p>
@@ -135,13 +135,13 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
                   Create a business account
                 </span>
                 <br />
-                <span style={{ fontFamily: "Outfit", fontSize: 12, color: "#71727A" }}>
+                <span style={{ fontFamily: "Outfit", fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Create a business account that is added to your organization.
                 </span>
               </div>
             }
             sx={{
-              border: mode === "create" ? "2px solid #F09925" : "1px solid #d5d5d5",
+              border: mode === "create" ? "2px solid #F09925" : "1px solid var(--ktd-line, #d5d5d5)",
               borderRadius: "8px",
               padding: "12px 16px",
               margin: 0,
@@ -158,13 +158,13 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
                   Invite an existing business account
                 </span>
                 <br />
-                <span style={{ fontFamily: "Outfit", fontSize: 12, color: "#71727A" }}>
+                <span style={{ fontFamily: "Outfit", fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Send a request to the owner of the account. If they accept, the account joins the organization.
                 </span>
               </div>
             }
             sx={{
-              border: mode === "invite" ? "2px solid #F09925" : "1px solid #d5d5d5",
+              border: mode === "invite" ? "2px solid #F09925" : "1px solid var(--ktd-line, #d5d5d5)",
               borderRadius: "8px",
               padding: "12px 16px",
               margin: 0,
@@ -196,7 +196,7 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
                   fontSize: 14,
                 }}
               >
-                <span style={{ flex: 1, padding: "8px 12px", background: "#f5f5f5", borderRadius: 6 }}>
+                <span style={{ flex: 1, padding: "8px 12px", background: "var(--ktd-bg, #f5f5f5)", borderRadius: 6 }}>
                   {acct}
                 </span>
                 <button
@@ -204,7 +204,7 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
                   style={{
                     background: "none",
                     border: "none",
-                    color: "#D32F2F",
+                    color: "color-mix(in srgb, #D32F2F var(--ktd-text-mix, 100%), #fff)",
                     cursor: "pointer",
                     fontFamily: "Outfit",
                     fontSize: 13,
@@ -230,7 +230,7 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
                 border: "1px solid #1565C0",
                 borderRadius: 16,
                 padding: "6px 14px",
-                color: "#1565C0",
+                color: "color-mix(in srgb, #1565C0 var(--ktd-text-mix, 100%), #fff)",
                 fontFamily: "Outfit",
                 fontSize: 13,
                 fontWeight: 500,
@@ -244,7 +244,7 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
             <p style={{ fontFamily: "Outfit", fontSize: 13, fontWeight: 600, margin: "12px 0 6px 0" }}>
               Message to include in the invitation email message – <em>optional</em>
             </p>
-            <p style={{ fontFamily: "Outfit", fontSize: 12, color: "#71727A", margin: "0 0 6px 0" }}>
+            <p style={{ fontFamily: "Outfit", fontSize: 12, color: "var(--ktd-ink-soft, #71727A)", margin: "0 0 6px 0" }}>
               This text is included in the email message sent to the owners of the invited business accounts.
             </p>
             <TextField
@@ -287,7 +287,7 @@ const LinkBusinessModal = ({ open, onClose, orgId, onSuccess }) => {
         )}
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
-        <Button onClick={handleClose} sx={{ ...outfitSx, color: "#71727A" }}>
+        <Button onClick={handleClose} sx={{ ...outfitSx, color: "var(--ktd-ink-soft, #71727A)" }}>
           Cancel
         </Button>
         <Button

@@ -71,7 +71,7 @@ const OrganizationList = () => {
             <div className={styles.emptyState}>
               <LockOutlinedIcon
                 className={styles.emptyIcon}
-                sx={{ fontSize: 64, color: "#9E9E9E" }}
+                sx={{ fontSize: 64, color: "var(--ktd-ink-mute, #9E9E9E)" }}
               />
               <p className={styles.emptyTitle}>Access Required</p>
               <p className={styles.emptySubtitle}>

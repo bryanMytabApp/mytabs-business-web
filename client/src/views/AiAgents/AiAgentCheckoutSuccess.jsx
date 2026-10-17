@@ -96,7 +96,7 @@ const AiAgentCheckoutSuccess = () => {
             width: 72,
             height: 72,
             borderRadius: "50%",
-            background: "#E8F5E9",
+            background: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -112,7 +112,7 @@ const AiAgentCheckoutSuccess = () => {
           variant="h4"
           sx={{
             fontWeight: 800,
-            color: "#1D1B20",
+            color: "var(--ktd-ink, #1D1B20)",
             mb: 1,
             fontSize: { xs: "1.5rem", md: "2rem" },
           }}
@@ -137,7 +137,7 @@ const AiAgentCheckoutSuccess = () => {
         {/* Next steps */}
         <Box
           sx={{
-            background: "#F8F9FA",
+            background: "var(--ktd-bg, #F8F9FA)",
             borderRadius: 2,
             p: 3,
             mb: 3,
@@ -145,26 +145,26 @@ const AiAgentCheckoutSuccess = () => {
           }}
         >
           <Typography
-            sx={{ fontWeight: 700, color: "#1D1B20", mb: 1.5, fontSize: 15 }}
+            sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 1.5, fontSize: 15 }}
           >
             Next Steps
           </Typography>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
               <RocketLaunchIcon sx={{ color: "#F09925", fontSize: 20 }} />
-              <Typography sx={{ fontSize: 14, color: "#555" }}>
+              <Typography sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #555)" }}>
                 Create your first AI Sourcing Agent
               </Typography>
             </Box>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
               <AutoAwesomeIcon sx={{ color: "#F09925", fontSize: 20 }} />
-              <Typography sx={{ fontSize: 14, color: "#555" }}>
+              <Typography sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #555)" }}>
                 Configure cities, categories, and trusted sources
               </Typography>
             </Box>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
               <CheckCircleIcon sx={{ color: "#F09925", fontSize: 20 }} />
-              <Typography sx={{ fontSize: 14, color: "#555" }}>
+              <Typography sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #555)" }}>
                 Agents will start discovering events automatically
               </Typography>
             </Box>
@@ -192,7 +192,7 @@ const AiAgentCheckoutSuccess = () => {
         {/* Session reference */}
         {sessionId && (
           <Typography
-            sx={{ mt: 2, fontSize: 11, color: "#AEAEAE" }}
+            sx={{ mt: 2, fontSize: 11, color: "var(--ktd-ink-mute, #AEAEAE)" }}
           >
             Session: {sessionId}
           </Typography>

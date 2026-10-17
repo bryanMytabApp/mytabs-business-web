@@ -12,7 +12,7 @@
 .analytics-content {
   width: 95%;
   height: 100%;
-  background: rgba(253, 253, 253, 0.3);
+  background: var(--ktd-glass, rgba(253, 253, 253, 0.3));
   border-radius: 10px;
   padding: 24px;
   box-sizing: border-box;
@@ -34,7 +34,7 @@
 
 .analytics-header p {
   font-size: 14px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
   font-family: Outfit, sans-serif;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .analytics-card {
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -93,7 +93,7 @@
 
 .analytics-card-title {
   font-size: 14px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -102,17 +102,17 @@
 .analytics-card-value {
   font-size: 36px;
   font-weight: 700;
-  color: #333;
+  color: var(--ktd-ink, #333);
   margin-bottom: 8px;
 }
 
 .analytics-card-subtitle {
   font-size: 13px;
-  color: #999;
+  color: var(--ktd-ink-mute, #999);
 }
 
 .analytics-events-section {
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -128,7 +128,7 @@
 .analytics-events-header h2 {
   font-size: 20px;
   font-weight: 600;
-  color: #333;
+  color: var(--ktd-ink, #333);
 }
 
 .refresh-button {
@@ -148,7 +148,7 @@
 }
 
 .refresh-button:disabled {
-  background: #ccc;
+  background: var(--ktd-raised, #ccc);
   cursor: not-allowed;
 }
 
@@ -158,7 +158,7 @@
 }
 
 .events-table thead {
-  background: #f8f9fa;
+  background: var(--ktd-bg, #f8f9fa);
 }
 
 .events-table th {
@@ -166,20 +166,20 @@
   text-align: left;
   font-size: 13px;
   font-weight: 600;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .events-table td {
   padding: 16px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--ktd-line, #f0f0f0);
   font-size: 14px;
-  color: #333;
+  color: var(--ktd-ink, #333);
 }
 
 .events-table tbody tr:hover {
-  background: #f8f9fa;
+  background: var(--ktd-bg, #f8f9fa);
 }
 
 .event-name {
@@ -188,15 +188,15 @@
 }
 
 .event-date {
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
 }
 
 .pta-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #e3f2fd;
-  color: #1976d2;
+  background: color-mix(in srgb, #e3f2fd var(--ktd-tint, 100%), var(--ktd-panel, #fff));
+  color: color-mix(in srgb, #1976d2 var(--ktd-text-mix, 100%), #fff);
   padding: 4px 12px;
   border-radius: 12px;
   font-weight: 600;
@@ -214,7 +214,7 @@
 .loading-spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid #f0f0f0;
+  border: 4px solid var(--ktd-line, #f0f0f0);
   border-top-color: #00AAD6;
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -227,26 +227,26 @@
 .loading-text {
   margin-top: 16px;
   font-size: 14px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
 }
 
 .error-container {
-  background: #fff3f3;
-  border: 1px solid #ffcdd2;
+  background: color-mix(in srgb, #fff3f3 var(--ktd-tint, 100%), var(--ktd-panel, #fff));
+  border: 1px solid color-mix(in srgb, #ffcdd2 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff));
   border-radius: 8px;
   padding: 16px;
   margin: 20px 0;
 }
 
 .error-text {
-  color: #d32f2f;
+  color: color-mix(in srgb, #d32f2f var(--ktd-text-mix, 100%), #fff);
   font-size: 14px;
 }
 
 .empty-state {
   text-align: center;
   padding: 60px 20px;
-  color: #999;
+  color: var(--ktd-ink-mute, #999);
 }
 
 .empty-state-icon {
@@ -257,5 +257,5 @@
 
 .empty-state-text {
   font-size: 16px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
 }

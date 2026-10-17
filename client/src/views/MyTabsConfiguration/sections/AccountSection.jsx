@@ -9,7 +9,7 @@ import http from '../../../utils/axios/http';
 const inputStyle = {
   width: '100%',
   borderRadius: '8px',
-  border: '1px solid #E5E7EB',
+  border: '1px solid var(--ktd-line, #E5E7EB)',
   padding: '9px 12px',
   fontSize: '14px',
   fontFamily: 'inherit',
@@ -58,7 +58,7 @@ const PasswordStrengthIndicator = ({ password }) => {
               flex: 1,
               height: '4px',
               borderRadius: '2px',
-              backgroundColor: i < metCount ? color : '#E5E7EB',
+              backgroundColor: i < metCount ? color : 'var(--ktd-raised, #E5E7EB)',
               transition: 'background-color 0.2s',
             }}
             data-testid={`strength-bar-${i}`}
@@ -157,10 +157,10 @@ const MfaSetup = () => {
       {/* Toggle */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box>
-          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827' }}>
+          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)' }}>
             Enable MFA
           </Typography>
-          <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Require a verification code from your authenticator app when signing in
           </Typography>
         </Box>
@@ -169,26 +169,26 @@ const MfaSetup = () => {
             label={mfaEnabled ? 'Enabled' : 'Disabled'}
             size="small"
             sx={{
-              backgroundColor: mfaEnabled ? '#ECFDF5' : '#F3F4F6',
-              color: mfaEnabled ? '#059669' : '#6B7280',
+              backgroundColor: mfaEnabled ? 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-bg, #F3F4F6)',
+              color: mfaEnabled ? '#059669' : 'var(--ktd-ink-soft, #6B7280)',
               fontWeight: 500, fontSize: '12px',
             }}
           />
           <Switch
             checked={mfaEnabled || setupStep !== 'idle'}
             onChange={handleToggle}
-            sx={{ '& .MuiSwitch-switchBase.Mui-checked': { color: '#4F46E5' }, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#4F46E5' } }}
+            sx={{ '& .MuiSwitch-switchBase.Mui-checked': { color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#4F46E5' } }}
           />
         </Box>
       </Box>
 
       {/* QR Code Step */}
       {setupStep === 'qrCode' && secretCode && (
-        <Box sx={{ mt: 1, p: 2, backgroundColor: '#F9FAFB', borderRadius: '10px' }}>
-          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827', mb: 1 }}>
+        <Box sx={{ mt: 1, p: 2, backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderRadius: '10px' }}>
+          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
             Step 1: Scan QR Code
           </Typography>
-          <Typography sx={{ fontSize: '13px', color: '#6B7280', mb: 2 }}>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 2 }}>
             Open your authenticator app (Google Authenticator, Authy, etc.) and scan this code, or enter the secret manually.
           </Typography>
 
@@ -201,14 +201,14 @@ const MfaSetup = () => {
             />
           </Box>
 
-          <Typography sx={{ fontSize: '12px', color: '#6B7280', mb: 1 }}>
+          <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 1 }}>
             Or enter this secret manually:
           </Typography>
-          <Box sx={{ backgroundColor: '#fff', border: '1px solid #E5E7EB', borderRadius: '6px', padding: '8px 12px', fontFamily: 'monospace', fontSize: '13px', wordBreak: 'break-all', mb: 2 }}>
+          <Box sx={{ backgroundColor: 'var(--ktd-panel, #fff)', border: '1px solid var(--ktd-line, #E5E7EB)', borderRadius: '6px', padding: '8px 12px', fontFamily: 'monospace', fontSize: '13px', wordBreak: 'break-all', mb: 2 }}>
             {secretCode}
           </Box>
 
-          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#111827', mb: 1 }}>
+          <Typography sx={{ fontSize: '14px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', mb: 1 }}>
             Step 2: Enter Verification Code
           </Typography>
           <Box sx={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
@@ -218,7 +218,7 @@ const MfaSetup = () => {
               onChange={(e) => { setVerifyCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6)); setError(''); }}
               placeholder="6-digit code"
               maxLength={6}
-              style={{ width: '140px', padding: '9px 12px', fontSize: '16px', fontFamily: 'monospace', borderRadius: '8px', border: '1px solid #E5E7EB', outline: 'none', letterSpacing: '4px', textAlign: 'center' }}
+              style={{ width: '140px', padding: '9px 12px', fontSize: '16px', fontFamily: 'monospace', borderRadius: '8px', border: '1px solid var(--ktd-line, #E5E7EB)', outline: 'none', letterSpacing: '4px', textAlign: 'center' }}
             />
             <Button
               variant="contained"
@@ -234,7 +234,7 @@ const MfaSetup = () => {
 
           <Button
             onClick={() => { setSetupStep('idle'); setSecretCode(''); setVerifyCode(''); setError(''); }}
-            sx={{ textTransform: 'none', color: '#6B7280', fontSize: '13px', mt: 1, width: 'fit-content' }}
+            sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)', fontSize: '13px', mt: 1, width: 'fit-content' }}
           >
             Cancel Setup
           </Button>
@@ -243,7 +243,7 @@ const MfaSetup = () => {
 
       {/* Success */}
       {setupStep === 'done' && (
-        <Box sx={{ p: 2, backgroundColor: '#ECFDF5', borderRadius: '10px' }}>
+        <Box sx={{ p: 2, backgroundColor: 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '10px' }}>
           <Typography sx={{ fontSize: '14px', color: '#059669', fontWeight: 500 }}>
             ✓ MFA is enabled. You'll need your authenticator app code each time you sign in.
           </Typography>
@@ -252,7 +252,7 @@ const MfaSetup = () => {
 
       {/* Already enabled info */}
       {mfaEnabled && setupStep === 'idle' && (
-        <Box sx={{ p: 2, backgroundColor: '#ECFDF5', borderRadius: '10px' }}>
+        <Box sx={{ p: 2, backgroundColor: 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: '10px' }}>
           <Typography sx={{ fontSize: '14px', color: '#059669', fontWeight: 500 }}>
             ✓ MFA is active. Your account is protected with authenticator app verification.
           </Typography>
@@ -321,7 +321,7 @@ const AccountSection = () => {
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '480px' }}>
           {passwordSuccess ? (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px', py: 2 }}>
-              <Box sx={{ width: 32, height: 32, borderRadius: '50%', backgroundColor: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Box sx={{ width: 32, height: 32, borderRadius: '50%', backgroundColor: 'color-mix(in srgb, #ECFDF5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Typography sx={{ fontSize: '16px', color: '#059669', lineHeight: 1 }}>✓</Typography>
               </Box>
               <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#059669', flex: 1 }}>
@@ -383,7 +383,7 @@ const AccountSection = () => {
                 />
               </SettingsFieldGroup>
 
-              <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>
+              <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
                 Requirements: 8+ characters, uppercase, lowercase, number, special character
               </Typography>
 

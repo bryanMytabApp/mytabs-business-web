@@ -36,8 +36,8 @@ const ConsentPreview = ({
           mb: 2,
         }}
       >
-        <VisibilityIcon sx={{ color: "#71727A", fontSize: 18 }} />
-        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#71727A", textTransform: "uppercase", letterSpacing: 0.5 }}>
+        <VisibilityIcon sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 18 }} />
+        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 0.5 }}>
           Preview — Attendee View
         </Typography>
       </Box>
@@ -48,7 +48,7 @@ const ConsentPreview = ({
         sx={{
           borderRadius: 4,
           overflow: "hidden",
-          border: "2px solid #E0E0E0",
+          border: "2px solid var(--ktd-line, #E0E0E0)",
         }}
       >
         {/* Header Bar */}
@@ -78,7 +78,7 @@ const ConsentPreview = ({
             sx={{
               fontWeight: 800,
               fontSize: 18,
-              color: "#1D1B20",
+              color: "var(--ktd-ink, #1D1B20)",
               mb: 2,
               textAlign: "center",
             }}
@@ -91,7 +91,7 @@ const ConsentPreview = ({
             <Typography
               sx={{
                 fontSize: 13,
-                color: "#424242",
+                color: "var(--ktd-ink, #424242)",
                 lineHeight: 1.7,
                 mb: 2,
                 whiteSpace: "pre-wrap",
@@ -105,14 +105,14 @@ const ConsentPreview = ({
             <Box
               sx={{
                 p: 2,
-                background: "#FAFAFA",
+                background: "var(--ktd-bg, #FAFAFA)",
                 borderRadius: 2,
-                border: "1px dashed #E0E0E0",
+                border: "1px dashed var(--ktd-line, #E0E0E0)",
                 mb: 2,
                 textAlign: "center",
               }}
             >
-              <Typography sx={{ fontSize: 13, color: "#9E9E9E", fontStyle: "italic" }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-mute, #9E9E9E)", fontStyle: "italic" }}>
                 No terms body text configured yet.
               </Typography>
             </Box>
@@ -126,7 +126,7 @@ const ConsentPreview = ({
                 sx={{
                   fontSize: 12,
                   fontWeight: 700,
-                  color: "#71727A",
+                  color: "var(--ktd-ink-soft, #71727A)",
                   mb: 1,
                   textTransform: "uppercase",
                   letterSpacing: 0.5,
@@ -139,7 +139,7 @@ const ConsentPreview = ({
                   key={idx}
                   sx={{
                     fontSize: 12,
-                    color: "#616161",
+                    color: "var(--ktd-ink-soft, #616161)",
                     lineHeight: 1.6,
                     mb: 0.75,
                     pl: 1.5,
@@ -177,7 +177,7 @@ const ConsentPreview = ({
             <Typography
               sx={{
                 fontSize: 11,
-                color: "#9E9E9E",
+                color: "var(--ktd-ink-mute, #9E9E9E)",
                 mt: 1,
                 fontStyle: "italic",
               }}

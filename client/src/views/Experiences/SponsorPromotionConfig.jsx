@@ -305,7 +305,7 @@ const PromotionEditor = memo(
     return (
       <Box
         data-testid={`promotion-editor-${idx}`}
-        sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+        sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -351,7 +351,7 @@ const PromotionEditor = memo(
 
         {/* Creative upload (Req 10.6) */}
         <Box sx={{ mb: 2 }}>
-          <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "#0d1b35" }}>
+          <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "var(--ktd-ink, #0d1b35)" }}>
             Creative (PNG, JPEG, or WebP · max 5 MB)
           </Typography>
           <Box sx={{ display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
@@ -386,7 +386,7 @@ const PromotionEditor = memo(
                 component="img"
                 src={promo.creativePreview || promo.creativeAssetUrl}
                 alt="Creative preview"
-                sx={{ height: 48, maxWidth: 140, objectFit: "contain", borderRadius: 1, border: "1px solid #E5E7EB" }}
+                sx={{ height: 48, maxWidth: 140, objectFit: "contain", borderRadius: 1, border: "1px solid var(--ktd-line, #E5E7EB)" }}
               />
             )}
           </Box>
@@ -430,7 +430,7 @@ const PromotionEditor = memo(
         />
 
         {/* Call to action group (Req 10.5) */}
-        <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "#0d1b35" }}>
+        <Typography variant="body2" sx={{ fontWeight: 700, mb: 1, color: "var(--ktd-ink, #0d1b35)" }}>
           Call to Action
         </Typography>
         <Box sx={{ display: "flex", gap: 1.5, mb: 2, flexWrap: "wrap", alignItems: "flex-start" }}>
@@ -820,7 +820,7 @@ const SponsorPromotionConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Promotions ({form.promotions.length}/{LIMITS.MAX_PROMOTIONS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Author each sponsor promotion: link a sponsor, upload a creative, and set the headline, call to action, placement, display window, and optional goals.
       </Typography>
 
@@ -893,20 +893,20 @@ const SponsorPromotionConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review & Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Review your promotions, then save the configuration to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.promotions.length} promotion{form.promotions.length === 1 ? "" : "s"}
         </Typography>
         {form.promotions.map((promo, idx) => {
           const sponsor = sponsors.find((s) => s.sponsorId === promo.sponsorId);
           return (
-            <Typography key={promo.promotionId} sx={{ fontSize: 13, color: "#374151" }}>
+            <Typography key={promo.promotionId} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
               {idx + 1}. {promo.headline || `Promotion ${idx + 1}`}{" "}
-              <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+              <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                 ({sponsor?.displayName || "no sponsor"} · {promo.placement})
               </Typography>
             </Typography>

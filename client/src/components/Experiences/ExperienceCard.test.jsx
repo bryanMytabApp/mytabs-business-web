@@ -10,6 +10,9 @@ const mockInstance = {
   entryCount: 42,
 };
 
+// Lifecycle action buttons are icon-only; each one's accessible name comes from its title.
+const actionButton = (name) => screen.getByRole("button", { name });
+
 describe("ExperienceCard", () => {
   it("renders without crashing", () => {
     render(<ExperienceCard instance={mockInstance} />);
@@ -34,13 +37,13 @@ describe("ExperienceCard", () => {
 
   it("renders quick actions for Live state", () => {
     render(<ExperienceCard instance={mockInstance} />);
-    expect(screen.getByText("Pause")).toBeInTheDocument();
-    expect(screen.getByText("Close")).toBeInTheDocument();
+    expect(actionButton("Pause")).toBeInTheDocument();
+    expect(actionButton("Close")).toBeInTheDocument();
   });
 
   it("renders configure action for Draft state", () => {
     render(<ExperienceCard instance={{ ...mockInstance, state: "Draft" }} />);
-    expect(screen.getByText("Configure")).toBeInTheDocument();
+    expect(actionButton("Configure")).toBeInTheDocument();
   });
 
   it("calls onClick when card is clicked", () => {
@@ -53,14 +56,14 @@ describe("ExperienceCard", () => {
   it("calls onAction when an action button is clicked", () => {
     const onAction = jest.fn();
     render(<ExperienceCard instance={mockInstance} onAction={onAction} />);
-    fireEvent.click(screen.getByText("Pause"));
+    fireEvent.click(actionButton("Pause"));
     expect(onAction).toHaveBeenCalledWith("exp-001", "pause");
   });
 
   it("renders no actions for Closed state", () => {
     render(<ExperienceCard instance={{ ...mockInstance, state: "Closed" }} />);
-    expect(screen.queryByText("Pause")).not.toBeInTheDocument();
-    expect(screen.queryByText("Close")).not.toBeInTheDocument();
-    expect(screen.queryByText("Activate")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Close" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Activate" })).not.toBeInTheDocument();
   });
 });

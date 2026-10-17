@@ -138,22 +138,22 @@ const CouponLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 900, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Digital Coupons
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#EDE9FE",
-            color: isClosed ? "#DC2626" : "#6D28D9",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #6D28D9 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
           }}
         />
         {isClosed && (
-          <Typography sx={{ fontSize: 13, color: "#6B7280" }} data-testid="closed-indicator">
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }} data-testid="closed-indicator">
             This experience is closed. Final metrics below.
           </Typography>
         )}
@@ -163,17 +163,17 @@ const CouponLiveDashboard = () => {
       <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
         <Box
           data-testid="total-claimed"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#EDE9FE", minWidth: 140 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 140 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Total Claimed</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>{totalClaimed}</Typography>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Total Claimed</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>{totalClaimed}</Typography>
         </Box>
         <Box
           data-testid="total-redeemed"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 140 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 140 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Total Redeemed</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>{totalRedeemed}</Typography>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Total Redeemed</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>{totalRedeemed}</Typography>
         </Box>
       </Box>
 
@@ -185,9 +185,9 @@ const CouponLiveDashboard = () => {
 
       {/* Empty state (Requirement 10.8). */}
       {!hasClaims && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="empty-state">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="empty-state">
           <CardContent sx={{ p: 3, textAlign: "center" }}>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }}>
               No coupons claimed yet.
             </Typography>
           </CardContent>
@@ -209,17 +209,17 @@ const CouponLiveDashboard = () => {
           <Card
             key={offer.offerId || idx}
             elevation={0}
-            sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+            sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
             data-testid={`offer-card-${offer.offerId || idx}`}
           >
             <CardContent sx={{ p: 3 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5, flexWrap: "wrap" }}>
                 <LocalOfferOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
                 <Box sx={{ flex: 1, minWidth: 160 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
                     {offer.title || `Offer ${idx + 1}`}
                   </Typography>
-                  <Typography sx={{ fontSize: 13, color: "#6B7280" }}>
+                  <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}>
                     {offer.vendorName || "Vendor"}
                   </Typography>
                 </Box>
@@ -229,8 +229,8 @@ const CouponLiveDashboard = () => {
                     size="small"
                     data-testid={`fully-claimed-${offer.offerId || idx}`}
                     sx={{
-                      background: "#FEE2E2",
-                      color: "#DC2626",
+                      background: "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+                      color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)",
                       fontWeight: 700,
                       fontSize: 11,
                       height: 22,
@@ -241,34 +241,34 @@ const CouponLiveDashboard = () => {
 
               <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Claimed</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Claimed</Typography>
                   <Typography
-                    sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                    sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     data-testid={`offer-claimed-${offer.offerId || idx}`}
                   >
                     {claimed}
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Redeemed</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Redeemed</Typography>
                   <Typography
-                    sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                    sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     data-testid={`offer-redeemed-${offer.offerId || idx}`}
                   >
                     {redeemed}
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Remaining</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Remaining</Typography>
                   <Typography
-                    sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                    sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     data-testid={`offer-remaining-${offer.offerId || idx}`}
                   >
                     {renderRemaining(offer.remainingInventory)}
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Redemption Rate</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Redemption Rate</Typography>
                   <Typography
                     sx={{ fontSize: 18, fontWeight: 800, color: ACCENT }}
                     data-testid={`offer-rate-${offer.offerId || idx}`}

@@ -144,7 +144,7 @@ const RSVPFormEditor = ({ eventId, businessId }) => {
 
       <div style={{ marginBottom: '20px' }}>
         <h3>Required Fields</h3>
-        <p style={{ color: '#666', fontSize: '14px' }}>
+        <p style={{ color: 'var(--ktd-ink-soft, #666)', fontSize: '14px' }}>
           These fields are always required:
         </p>
         <ul style={{ marginLeft: '20px' }}>
@@ -156,7 +156,7 @@ const RSVPFormEditor = ({ eventId, businessId }) => {
 
       <div style={{ marginBottom: '20px' }}>
         <h3>Optional Fields</h3>
-        <p style={{ color: '#666', fontSize: '14px' }}>
+        <p style={{ color: 'var(--ktd-ink-soft, #666)', fontSize: '14px' }}>
           Select which optional fields to include:
         </p>
         {availableOptionalFields.map(field => (
@@ -186,10 +186,10 @@ const RSVPFormEditor = ({ eventId, businessId }) => {
           </Button>
         </div>
         {form.customFields.length === 0 ? (
-          <p style={{ color: '#999', fontSize: '14px' }}>No custom fields added yet</p>
+          <p style={{ color: 'var(--ktd-ink-mute, #999)', fontSize: '14px' }}>No custom fields added yet</p>
         ) : (
           form.customFields.map((field, index) => (
-            <div key={index} style={{ marginBottom: '15px', padding: '10px', border: '1px solid #ddd', borderRadius: '4px' }}>
+            <div key={index} style={{ marginBottom: '15px', padding: '10px', border: '1px solid var(--ktd-line, #ddd)', borderRadius: '4px' }}>
               <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
                 <TextField
                   label="Field Name"

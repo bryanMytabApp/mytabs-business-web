@@ -19,23 +19,23 @@ const tableStyles = {
   headerCell: {
     fontWeight: 600,
     fontSize: '12px',
-    color: '#6B7280',
+    color: 'var(--ktd-ink-soft, #6B7280)',
     textTransform: 'uppercase',
     padding: '10px 12px',
-    borderBottom: '2px solid #E5E7EB',
+    borderBottom: '2px solid var(--ktd-line, #E5E7EB)',
   },
   bodyRow: {
-    borderBottom: '1px solid #F3F4F6',
+    borderBottom: '1px solid var(--ktd-line, #F3F4F6)',
   },
   bodyCell: {
     fontSize: '14px',
-    color: '#111827',
+    color: 'var(--ktd-ink, #111827)',
     padding: '12px',
     verticalAlign: 'middle',
   },
   lockedText: {
     fontSize: '12px',
-    color: '#6B7280',
+    color: 'var(--ktd-ink-soft, #6B7280)',
     fontStyle: 'italic',
   },
 };
@@ -97,7 +97,7 @@ const NotificationsSection = () => {
                   data-testid={`notification-row-${category.id}`}
                 >
                   <Box component="td" sx={tableStyles.bodyCell}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>
                       {category.label}
                     </Typography>
                   </Box>

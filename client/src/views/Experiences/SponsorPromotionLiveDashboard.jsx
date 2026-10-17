@@ -161,22 +161,22 @@ const SponsorPromotionLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 900, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Sponsor Promotions
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#EDE9FE",
-            color: isClosed ? "#DC2626" : "#6D28D9",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #6D28D9 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
           }}
         />
         {isClosed && (
-          <Typography sx={{ fontSize: 13, color: "#6B7280" }} data-testid="closed-indicator">
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }} data-testid="closed-indicator">
             This experience is closed. Final metrics below.
           </Typography>
         )}
@@ -186,17 +186,17 @@ const SponsorPromotionLiveDashboard = () => {
       <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
         <Box
           data-testid="total-impressions"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#EDE9FE", minWidth: 140 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 140 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Total Impressions</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>{totalImpressions}</Typography>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Total Impressions</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>{totalImpressions}</Typography>
         </Box>
         <Box
           data-testid="total-engagements"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 140 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 140 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Total Engagements</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>{totalEngagements}</Typography>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Total Engagements</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>{totalEngagements}</Typography>
         </Box>
       </Box>
 
@@ -208,9 +208,9 @@ const SponsorPromotionLiveDashboard = () => {
 
       {/* Empty state (Requirement 11.8). */}
       {!hasImpressions && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }} data-testid="empty-state">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }} data-testid="empty-state">
           <CardContent sx={{ p: 3, textAlign: "center" }}>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }}>
               No promotion impressions yet.
             </Typography>
           </CardContent>
@@ -231,14 +231,14 @@ const SponsorPromotionLiveDashboard = () => {
           <Card
             key={key}
             elevation={0}
-            sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+            sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
             data-testid={`promotion-card-${key}`}
           >
             <CardContent sx={{ p: 3 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5, flexWrap: "wrap" }}>
                 <CampaignOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
                 <Box sx={{ flex: 1, minWidth: 160 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
                     {promo.headline || `Promotion ${idx + 1}`}
                   </Typography>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
@@ -251,7 +251,7 @@ const SponsorPromotionLiveDashboard = () => {
                       />
                     )}
                     <Typography
-                      sx={{ fontSize: 13, color: "#6B7280" }}
+                      sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}
                       data-testid={`promotion-sponsor-${key}`}
                     >
                       {sponsorName}
@@ -262,25 +262,25 @@ const SponsorPromotionLiveDashboard = () => {
 
               <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Impressions</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Impressions</Typography>
                   <Typography
-                    sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                    sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     data-testid={`promotion-impressions-${key}`}
                   >
                     {impressions}
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Engagements</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Engagements</Typography>
                   <Typography
-                    sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                    sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                     data-testid={`promotion-engagements-${key}`}
                   >
                     {engagements}
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Click-Through Rate</Typography>
+                  <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Click-Through Rate</Typography>
                   <Typography
                     sx={{ fontSize: 18, fontWeight: 800, color: ACCENT }}
                     data-testid={`promotion-ctr-${key}`}
@@ -294,10 +294,10 @@ const SponsorPromotionLiveDashboard = () => {
               {hasImpressionGoal && (
                 <Box sx={{ mt: 2 }} data-testid={`promotion-impression-goal-${key}`}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                    <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>
+                    <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>
                       Impression Goal
                     </Typography>
-                    <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>
+                    <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>
                       {formatCtr(promo.impressionGoalAttainment)}
                     </Typography>
                   </Box>
@@ -307,7 +307,7 @@ const SponsorPromotionLiveDashboard = () => {
                     sx={{
                       height: 8,
                       borderRadius: 4,
-                      backgroundColor: "#EDE9FE",
+                      backgroundColor: "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
                       "& .MuiLinearProgress-bar": { backgroundColor: ACCENT },
                     }}
                   />
@@ -316,10 +316,10 @@ const SponsorPromotionLiveDashboard = () => {
               {hasEngagementGoal && (
                 <Box sx={{ mt: 2 }} data-testid={`promotion-engagement-goal-${key}`}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                    <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>
+                    <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>
                       Engagement Goal
                     </Typography>
-                    <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>
+                    <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>
                       {formatCtr(promo.engagementGoalAttainment)}
                     </Typography>
                   </Box>
@@ -329,7 +329,7 @@ const SponsorPromotionLiveDashboard = () => {
                     sx={{
                       height: 8,
                       borderRadius: 4,
-                      backgroundColor: "#EDE9FE",
+                      backgroundColor: "color-mix(in srgb, #EDE9FE var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
                       "& .MuiLinearProgress-bar": { backgroundColor: ACCENT },
                     }}
                   />
@@ -343,7 +343,7 @@ const SponsorPromotionLiveDashboard = () => {
       {/* Per-sponsor ROI section grouping sponsorRoi by sponsor (Req 11.4). */}
       {sponsorRoi.length > 0 && (
         <Box sx={{ mt: 4 }} data-testid="sponsor-roi-section">
-          <Typography sx={{ fontWeight: 800, fontSize: 18, color: "#1D1B20", mb: 1.5 }}>
+          <Typography sx={{ fontWeight: 800, fontSize: 18, color: "var(--ktd-ink, #1D1B20)", mb: 1.5 }}>
             Per-Sponsor ROI
           </Typography>
           {sponsorRoi.map((roi, idx) => {
@@ -354,37 +354,37 @@ const SponsorPromotionLiveDashboard = () => {
               <Card
                 key={key}
                 elevation={0}
-                sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+                sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
                 data-testid={`sponsor-roi-card-${key}`}
               >
                 <CardContent sx={{ p: 3 }}>
                   <Typography
-                    sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 1.5 }}
+                    sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 1.5 }}
                     data-testid={`sponsor-roi-name-${key}`}
                   >
                     {roi.sponsorName || roi.sponsorId || `Sponsor ${idx + 1}`}
                   </Typography>
                   <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
                     <Box>
-                      <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Impressions</Typography>
+                      <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Impressions</Typography>
                       <Typography
-                        sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                        sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                         data-testid={`sponsor-roi-impressions-${key}`}
                       >
                         {impressions}
                       </Typography>
                     </Box>
                     <Box>
-                      <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Engagements</Typography>
+                      <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Engagements</Typography>
                       <Typography
-                        sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}
+                        sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
                         data-testid={`sponsor-roi-engagements-${key}`}
                       >
                         {engagements}
                       </Typography>
                     </Box>
                     <Box>
-                      <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Click-Through Rate</Typography>
+                      <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Click-Through Rate</Typography>
                       <Typography
                         sx={{ fontSize: 18, fontWeight: 800, color: ACCENT }}
                         data-testid={`sponsor-roi-ctr-${key}`}

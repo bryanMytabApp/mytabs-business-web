@@ -190,7 +190,7 @@ const MarketEditor = memo(
     return (
       <Box
         data-testid={`market-editor-${idx}`}
-        sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+        sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -237,7 +237,7 @@ const MarketEditor = memo(
         />
 
         <Box>
-          <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#374151", mb: 1 }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #374151)", mb: 1 }}>
             Outcomes ({options.length}/{LIMITS.MAX_OPTIONS})
           </Typography>
           {errors[`markets[${idx}].options`] && (
@@ -454,7 +454,7 @@ const PredictionConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Markets ({form.markets.length}/{LIMITS.MAX_MARKETS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Author your prediction markets. Set a question, the possible outcomes, a close deadline, and a point value for each. The winning outcome is declared later when you resolve the market.
       </Typography>
 
@@ -495,11 +495,11 @@ const PredictionConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Review the prediction markets, then save the configuration to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.markets.length} market{form.markets.length === 1 ? "" : "s"}
         </Typography>
@@ -511,9 +511,9 @@ const PredictionConfig = () => {
               : "no deadline set";
           return (
             <Box key={m.id} sx={{ mb: 1 }}>
-              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>
+              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
                 {idx + 1}. {m.question || `Market ${idx + 1}`}{" "}
-                <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+                <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                   ({m.options.length} outcomes · {m.pointValue} pts · closes {deadlineLabel})
                 </Typography>
               </Typography>
@@ -554,10 +554,10 @@ const PredictionConfig = () => {
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 3 }}>
         <InsightsOutlinedIcon sx={{ color: ACCENT, fontSize: 28 }} />
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+          <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             Configure Prediction Challenges
           </Typography>
-          <Typography sx={{ color: "#71727A", fontSize: 13 }}>
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 13 }}>
             Author prediction markets attendees can bet on for points, resolved after the outcome is known.
           </Typography>
         </Box>
@@ -576,8 +576,8 @@ const PredictionConfig = () => {
               cursor: "pointer",
               fontSize: 13,
               fontWeight: 700,
-              color: activeStep === i ? "#fff" : "#6B7280",
-              background: activeStep === i ? ACCENT : "#F3F4F6",
+              color: activeStep === i ? "#fff" : "var(--ktd-ink-soft, #6B7280)",
+              background: activeStep === i ? ACCENT : "var(--ktd-bg, #F3F4F6)",
             }}
           >
             {i + 1}. {label}
@@ -595,7 +595,7 @@ const PredictionConfig = () => {
               ? navigate(`/admin/my-events/${eventId}/experiences`)
               : setActiveStep(activeStep - 1)
           }
-          sx={{ textTransform: "none", color: "#6B7280" }}
+          sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #6B7280)" }}
         >
           {activeStep === 0 ? "Cancel" : "← Back"}
         </Button>

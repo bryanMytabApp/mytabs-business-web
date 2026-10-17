@@ -151,7 +151,7 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
         ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: "#fff", borderRadius: 16, padding: 28,
+          background: "var(--ktd-panel, #fff)", borderRadius: 16, padding: 28,
           width: "90%", maxWidth: 480,
           boxShadow: "0 20px 60px rgba(0,0,0,0.2)",
           fontFamily: "'Outfit', sans-serif", position: "relative",
@@ -160,7 +160,7 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
       >
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-          <h2 id={titleId} style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "#111827" }}>
+          <h2 id={titleId} style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "var(--ktd-ink, #111827)" }}>
             Contact Support
           </h2>
           <button
@@ -170,7 +170,7 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
               background: "transparent", border: "none",
               cursor: loading ? "not-allowed" : "pointer", padding: 4,
               display: "inline-flex", alignItems: "center", justifyContent: "center",
-              borderRadius: 6, color: "#6B7280",
+              borderRadius: 6, color: "var(--ktd-ink-soft, #6B7280)",
             }}
           >
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -179,13 +179,13 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
           </button>
         </div>
 
-        <p style={{ margin: "0 0 20px", fontSize: 13, color: "#6B7280" }}>
+        <p style={{ margin: "0 0 20px", fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}>
           Let us know how we can help. We typically respond within 24 hours.
         </p>
 
         {/* Type Selector */}
         <div style={{ marginBottom: 16 }}>
-          <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+          <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)", marginBottom: 6 }}>
             What is this about?
           </label>
           <button
@@ -195,9 +195,9 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
             style={{
               width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
               padding: "10px 14px", borderRadius: 8,
-              border: "1.5px solid #E5E7EB", background: "#F9FAFB",
+              border: "1.5px solid var(--ktd-line, #E5E7EB)", background: "var(--ktd-bg, #F9FAFB)",
               fontSize: 14, fontFamily: "'Outfit', sans-serif", fontWeight: 500,
-              cursor: "pointer", color: requestType ? "#111827" : "#9CA3AF",
+              cursor: "pointer", color: requestType ? "var(--ktd-ink, #111827)" : "var(--ktd-ink-mute, #9CA3AF)",
             }}
           >
             {requestType ? (
@@ -208,7 +208,7 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
             ) : (
               <span>Select a category...</span>
             )}
-            <svg viewBox="0 0 24 24" width="16" height="16" style={{ color: "#6B7280" }}>
+            <svg viewBox="0 0 24 24" width="16" height="16" style={{ color: "var(--ktd-ink-soft, #6B7280)" }}>
               <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
@@ -216,8 +216,8 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
           {/* Type dropdown */}
           {showTypePicker && (
             <div style={{
-              marginTop: 4, border: "1px solid #E5E7EB", borderRadius: 8,
-              background: "#fff", boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+              marginTop: 4, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 8,
+              background: "var(--ktd-panel, #fff)", boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
               overflow: "hidden",
             }}>
               {REQUEST_TYPES.map((type) => (
@@ -226,18 +226,18 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
                   onClick={() => { setRequestType(type); setShowTypePicker(false); }}
                   style={{
                     width: "100%", display: "flex", alignItems: "center", gap: 10,
-                    padding: "10px 14px", border: "none", borderBottom: "1px solid #F3F4F6",
-                    background: requestType?.key === type.key ? "#EEF2FF" : "transparent",
+                    padding: "10px 14px", border: "none", borderBottom: "1px solid var(--ktd-line, #F3F4F6)",
+                    background: requestType?.key === type.key ? "color-mix(in srgb, #EEF2FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "transparent",
                     cursor: "pointer", fontFamily: "'Outfit', sans-serif", textAlign: "left",
                   }}
                 >
                   <span style={{ fontSize: 18 }}>{type.icon}</span>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: "#111827" }}>{type.label}</div>
-                    <div style={{ fontSize: 11, color: "#6B7280" }}>{type.desc}</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #111827)" }}>{type.label}</div>
+                    <div style={{ fontSize: 11, color: "var(--ktd-ink-soft, #6B7280)" }}>{type.desc}</div>
                   </div>
                   {requestType?.key === type.key && (
-                    <span style={{ color: "#4F46E5", fontWeight: 700 }}>✓</span>
+                    <span style={{ color: "color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)", fontWeight: 700 }}>✓</span>
                   )}
                 </button>
               ))}
@@ -247,7 +247,7 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
 
         {/* Subject */}
         <div style={{ marginBottom: 16 }}>
-          <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+          <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)", marginBottom: 6 }}>
             Subject
           </label>
           <input
@@ -258,9 +258,9 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
             disabled={loading}
             style={{
               width: "100%", padding: "10px 14px", borderRadius: 8,
-              border: "1.5px solid #E5E7EB", fontSize: 14,
+              border: "1.5px solid var(--ktd-line, #E5E7EB)", fontSize: 14,
               fontFamily: "'Outfit', sans-serif", fontWeight: 500,
-              backgroundColor: "#F9FAFB", color: "#111827",
+              backgroundColor: "var(--ktd-bg, #F9FAFB)", color: "var(--ktd-ink, #111827)",
               outline: "none", boxSizing: "border-box",
             }}
             onFocus={(e) => { e.target.style.borderColor = "#4F46E5"; e.target.style.backgroundColor = "#fff"; }}
@@ -270,7 +270,7 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
 
         {/* Message */}
         <div style={{ marginBottom: 20 }}>
-          <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+          <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)", marginBottom: 6 }}>
             Message
           </label>
           <textarea
@@ -282,15 +282,15 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
             rows={5}
             style={{
               width: "100%", padding: "10px 14px", borderRadius: 8,
-              border: "1.5px solid #E5E7EB", fontSize: 14,
+              border: "1.5px solid var(--ktd-line, #E5E7EB)", fontSize: 14,
               fontFamily: "'Outfit', sans-serif", fontWeight: 500,
-              backgroundColor: "#F9FAFB", color: "#111827",
+              backgroundColor: "var(--ktd-bg, #F9FAFB)", color: "var(--ktd-ink, #111827)",
               resize: "vertical", outline: "none", boxSizing: "border-box",
             }}
             onFocus={(e) => { e.target.style.borderColor = "#4F46E5"; e.target.style.backgroundColor = "#fff"; }}
             onBlur={(e) => { e.target.style.borderColor = "#E5E7EB"; e.target.style.backgroundColor = "#F9FAFB"; }}
           />
-          <div style={{ fontSize: 11, color: message.length >= 2000 ? "#DC2626" : "#6B7280", textAlign: "right", marginTop: 4 }}>
+          <div style={{ fontSize: 11, color: message.length >= 2000 ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "var(--ktd-ink-soft, #6B7280)", textAlign: "right", marginTop: 4 }}>
             {message.length}/2000
           </div>
         </div>
@@ -300,9 +300,9 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
           <button
             type="button" onClick={handleClose} disabled={loading}
             style={{
-              padding: "10px 20px", borderRadius: 8, border: "1px solid #E5E7EB",
+              padding: "10px 20px", borderRadius: 8, border: "1px solid var(--ktd-line, #E5E7EB)",
               fontSize: 13, fontWeight: 600, cursor: loading ? "not-allowed" : "pointer",
-              backgroundColor: "#fff", color: "#374151", fontFamily: "'Outfit', sans-serif",
+              backgroundColor: "var(--ktd-panel, #fff)", color: "var(--ktd-ink, #374151)", fontFamily: "'Outfit', sans-serif",
             }}
           >
             Cancel
@@ -322,11 +322,11 @@ export default function FeedbackDialog({ open, onClose, triggerRef }) {
 
         {/* Email fallback */}
         <div style={{
-          marginTop: 16, padding: "12px 16px", background: "#F9FAFB",
+          marginTop: 16, padding: "12px 16px", background: "var(--ktd-bg, #F9FAFB)",
           borderRadius: 8, textAlign: "center",
         }}>
-          <span style={{ fontSize: 12, color: "#6B7280" }}>Or email us directly at </span>
-          <a href="mailto:support@keeptabs.app" style={{ fontSize: 12, fontWeight: 600, color: "#4F46E5", textDecoration: "none" }}>
+          <span style={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>Or email us directly at </span>
+          <a href="mailto:support@keeptabs.app" style={{ fontSize: 12, fontWeight: 600, color: "color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)", textDecoration: "none" }}>
             support@keeptabs.app
           </a>
         </div>

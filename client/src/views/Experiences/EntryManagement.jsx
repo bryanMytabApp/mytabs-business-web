@@ -185,11 +185,11 @@ const EntryManagement = () => {
       <Box sx={{ mb: 3 }}>
         <Typography
           variant="h5"
-          sx={{ fontWeight: 800, color: "#1D1B20", fontSize: { xs: "1.25rem", md: "1.5rem" } }}
+          sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)", fontSize: { xs: "1.25rem", md: "1.5rem" } }}
         >
           Entry Management
         </Typography>
-        <Typography sx={{ color: "#71727A", fontSize: 14, mt: 0.5 }}>
+        <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14, mt: 0.5 }}>
           Search, view, and manage raffle entries for this experience.
         </Typography>
       </Box>
@@ -197,7 +197,7 @@ const EntryManagement = () => {
       {/* Search Bar */}
       <Paper
         elevation={0}
-        sx={{ p: 2.5, borderRadius: 3, border: "1px solid #E8E8E8", mb: 3 }}
+        sx={{ p: 2.5, borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 3 }}
       >
         <Box
           sx={{
@@ -250,7 +250,7 @@ const EntryManagement = () => {
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />
+                  <SearchIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />
                 </InputAdornment>
               ),
             }}
@@ -294,15 +294,15 @@ const EntryManagement = () => {
             p: 5,
             textAlign: "center",
             borderRadius: 3,
-            border: "1.5px dashed #E0E0E0",
-            background: "#FAFAFA",
+            border: "1.5px dashed var(--ktd-line, #E0E0E0)",
+            background: "var(--ktd-bg, #FAFAFA)",
           }}
         >
-          <SearchIcon sx={{ fontSize: 40, color: "#BDBDBD", mb: 1 }} />
-          <Typography sx={{ color: "#71727A", fontWeight: 600, fontSize: 14 }}>
+          <SearchIcon sx={{ fontSize: 40, color: "var(--ktd-ink-mute, #BDBDBD)", mb: 1 }} />
+          <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600, fontSize: 14 }}>
             No entries found
           </Typography>
-          <Typography sx={{ color: "#9E9E9E", fontSize: 13, mt: 0.5 }}>
+          <Typography sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 13, mt: 0.5 }}>
             Try adjusting your search criteria or check back later.
           </Typography>
         </Paper>
@@ -310,30 +310,30 @@ const EntryManagement = () => {
         <TableContainer
           component={Paper}
           elevation={0}
-          sx={{ borderRadius: 3, border: "1px solid #E8E8E8" }}
+          sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)" }}
         >
           <Table size="small">
             <TableHead>
-              <TableRow sx={{ background: "#FAFAFA" }}>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+              <TableRow sx={{ background: "var(--ktd-bg, #FAFAFA)" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Entry ID
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Attendee Name
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Entry Code
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Channel
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Timestamp
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }}>
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }}>
                   Status
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "#71727A" }} align="right">
+                <TableCell sx={{ fontWeight: 700, fontSize: 12, color: "var(--ktd-ink-soft, #71727A)" }} align="right">
                   Actions
                 </TableCell>
               </TableRow>
@@ -343,7 +343,7 @@ const EntryManagement = () => {
                 <TableRow
                   key={entry.entryId}
                   sx={{
-                    "&:hover": { background: "#FAFAFA" },
+                    "&:hover": { background: "var(--ktd-bg, #FAFAFA)" },
                     opacity: entry.status === "invalid" ? 0.6 : 1,
                   }}
                 >
@@ -361,7 +361,7 @@ const EntryManagement = () => {
                       )}
                     </Box>
                   </TableCell>
-                  <TableCell sx={{ fontSize: 12, fontFamily: "monospace", color: "#424242" }}>
+                  <TableCell sx={{ fontSize: 12, fontFamily: "monospace", color: "var(--ktd-ink, #424242)" }}>
                     {entry.entryCode || "—"}
                   </TableCell>
                   <TableCell sx={{ fontSize: 13 }}>
@@ -372,7 +372,7 @@ const EntryManagement = () => {
                       sx={{ fontSize: 11, fontWeight: 500 }}
                     />
                   </TableCell>
-                  <TableCell sx={{ fontSize: 12, color: "#616161" }}>
+                  <TableCell sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #616161)" }}>
                     {formatTimestamp(entry.timestamp)}
                   </TableCell>
                   <TableCell>{getStatusChip(entry.status)}</TableCell>
@@ -389,8 +389,8 @@ const EntryManagement = () => {
                           : "Invalidate entry"
                       }
                       sx={{
-                        color: isWinner(entry) || entry.status === "invalid" ? "#BDBDBD" : "#E53935",
-                        "&:hover": { background: "#FFEBEE" },
+                        color: isWinner(entry) || entry.status === "invalid" ? "var(--ktd-ink-mute, #BDBDBD)" : "color-mix(in srgb, #E53935 var(--ktd-text-mix, 100%), #fff)",
+                        "&:hover": { background: "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                       }}
                     >
                       <BlockIcon fontSize="small" />
@@ -417,7 +417,7 @@ const EntryManagement = () => {
         <DialogContent>
           {selectedEntry && (
             <Box sx={{ mb: 2 }}>
-              <Typography sx={{ fontSize: 13, color: "#71727A", mb: 1 }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", mb: 1 }}>
                 You are about to invalidate the entry for{" "}
                 <strong>{selectedEntry.attendeeName || "Unknown"}</strong> (code:{" "}
                 <code>{selectedEntry.entryCode}</code>). This entry will be
@@ -444,7 +444,7 @@ const EntryManagement = () => {
         <DialogActions sx={{ px: 3, pb: 2.5 }}>
           <Button
             onClick={handleCloseInvalidateDialog}
-            sx={{ textTransform: "none", color: "#71727A", fontWeight: 600 }}
+            sx={{ textTransform: "none", color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}
           >
             Cancel
           </Button>

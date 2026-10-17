@@ -360,7 +360,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 8 }}>
         <CircularProgress size={36} />
-        <Typography sx={{ ml: 2, color: '#6B7280', fontSize: '14px' }}>Loading member lists...</Typography>
+        <Typography sx={{ ml: 2, color: 'var(--ktd-ink-soft, #6B7280)', fontSize: '14px' }}>Loading member lists...</Typography>
       </Box>
     );
   }
@@ -381,7 +381,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
     <Box sx={{ py: 2 }}>
       {/* Header with Create button */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-        <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#1F2937' }}>
+        <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #1F2937)' }}>
           Saved Member Lists
         </Typography>
         {(userRole === 'owner' || userRole === 'admin') && (
@@ -399,11 +399,11 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
 
       {/* Empty state */}
       {lists.length === 0 && (
-        <Paper sx={{ p: 4, textAlign: 'center', borderRadius: '12px', border: '1px solid #E5E7EB' }} elevation={0}>
-          <Typography sx={{ fontSize: '15px', color: '#6B7280', mb: 1 }}>
+        <Paper sx={{ p: 4, textAlign: 'center', borderRadius: '12px', border: '1px solid var(--ktd-line, #E5E7EB)' }} elevation={0}>
+          <Typography sx={{ fontSize: '15px', color: 'var(--ktd-ink-soft, #6B7280)', mb: 1 }}>
             No saved member lists yet.
           </Typography>
-          <Typography sx={{ fontSize: '13px', color: '#9CA3AF' }}>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
             Create a list here or save one from a private event&apos;s members page.
           </Typography>
         </Paper>
@@ -415,12 +415,12 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
           {lists.map((list) => (
             <Paper
               key={list.listId}
-              sx={{ mb: 2, borderRadius: '12px', border: '1px solid #E5E7EB', overflow: 'hidden' }}
+              sx={{ mb: 2, borderRadius: '12px', border: '1px solid var(--ktd-line, #E5E7EB)', overflow: 'hidden' }}
               elevation={0}
             >
               {/* List row */}
               <ListItem
-                sx={{ py: 1.5, px: 2, cursor: 'pointer', '&:hover': { backgroundColor: '#F9FAFB' } }}
+                sx={{ py: 1.5, px: 2, cursor: 'pointer', '&:hover': { backgroundColor: 'var(--ktd-bg, #F9FAFB)' } }}
                 onClick={() => handleToggleExpand(list.listId)}
                 secondaryAction={
                   (userRole === 'owner' || userRole === 'admin') && renamingListId !== list.listId ? (
@@ -431,10 +431,10 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
                       <IconButton size="small" onClick={(e) => { e.stopPropagation(); setDeleteDialog({ listId: list.listId, listName: list.listName, memberCount: list.memberCount || 0 }); }} title="Delete">
                         <DeleteIcon fontSize="small" sx={{ color: '#EF4444' }} />
                       </IconButton>
-                      {expandedListId === list.listId ? <ExpandLessIcon sx={{ color: '#6B7280', mt: 0.5 }} /> : <ExpandMoreIcon sx={{ color: '#6B7280', mt: 0.5 }} />}
+                      {expandedListId === list.listId ? <ExpandLessIcon sx={{ color: 'var(--ktd-ink-soft, #6B7280)', mt: 0.5 }} /> : <ExpandMoreIcon sx={{ color: 'var(--ktd-ink-soft, #6B7280)', mt: 0.5 }} />}
                     </Box>
                   ) : (
-                    <Box>{expandedListId === list.listId ? <ExpandLessIcon sx={{ color: '#6B7280' }} /> : <ExpandMoreIcon sx={{ color: '#6B7280' }} />}</Box>
+                    <Box>{expandedListId === list.listId ? <ExpandLessIcon sx={{ color: 'var(--ktd-ink-soft, #6B7280)' }} /> : <ExpandMoreIcon sx={{ color: 'var(--ktd-ink-soft, #6B7280)' }} />}</Box>
                   )
                 }
               >
@@ -453,7 +453,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
                     <Button size="small" onClick={() => handleRename(list.listId)} disabled={renaming} sx={{ textTransform: 'none', minWidth: 'auto' }}>
                       {renaming ? <CircularProgress size={16} /> : 'Save'}
                     </Button>
-                    <Button size="small" onClick={handleCancelRename} sx={{ textTransform: 'none', minWidth: 'auto', color: '#6B7280' }}>
+                    <Button size="small" onClick={handleCancelRename} sx={{ textTransform: 'none', minWidth: 'auto', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                       Cancel
                     </Button>
                   </Box>
@@ -470,7 +470,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
               {/* Expanded member list */}
               <Collapse in={expandedListId === list.listId}>
                 <Divider />
-                <Box sx={{ p: 2, backgroundColor: '#FAFAFA' }}>
+                <Box sx={{ p: 2, backgroundColor: 'var(--ktd-bg, #FAFAFA)' }}>
                   {expandLoading ? (
                     <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
                       <CircularProgress size={24} />
@@ -531,7 +531,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
 
                       {/* Member list */}
                       {expandedMembers.length === 0 ? (
-                        <Typography sx={{ fontSize: '13px', color: '#9CA3AF', textAlign: 'center', py: 2 }}>
+                        <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)', textAlign: 'center', py: 2 }}>
                           No members in this list yet.
                         </Typography>
                       ) : (
@@ -539,7 +539,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
                           {expandedMembers.map((member) => (
                             <ListItem
                               key={member.email}
-                              sx={{ px: 1, py: 1.2, borderRadius: '6px', borderBottom: '1px solid #F3F4F6', '&:hover': { backgroundColor: '#F3F4F6' } }}
+                              sx={{ px: 1, py: 1.2, borderRadius: '6px', borderBottom: '1px solid var(--ktd-line, #F3F4F6)', '&:hover': { backgroundColor: 'var(--ktd-bg, #F3F4F6)' } }}
                               secondaryAction={
                                 (userRole === 'owner' || userRole === 'admin') && (
                                   <IconButton
@@ -553,10 +553,10 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
                               }
                             >
                               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1 }}>
-                                <Typography sx={{ fontSize: '13px', color: '#111827', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink, #111827)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                   {member.email}
                                 </Typography>
-                                <Typography sx={{ fontSize: '13px', color: '#6B7280', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                   {member.memberName || '—'}
                                 </Typography>
                               </Box>
@@ -566,7 +566,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
                       )}
                       {/* Member cap indicator */}
                       {expandedMembers.length > 0 && (
-                        <Typography sx={{ fontSize: '11px', color: '#9CA3AF', mt: 1, textAlign: 'right' }}>
+                        <Typography sx={{ fontSize: '11px', color: 'var(--ktd-ink-mute, #9CA3AF)', mt: 1, textAlign: 'right' }}>
                           {expandedMembers.length} / {MEMBER_CAP} members
                         </Typography>
                       )}
@@ -601,7 +601,7 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
           />
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => { setCreateDialogOpen(false); setNewListName(''); setCreateError(null); }} disabled={creating} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={() => { setCreateDialogOpen(false); setNewListName(''); setCreateError(null); }} disabled={creating} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Cancel
           </Button>
           <Button onClick={handleCreate} variant="contained" disabled={creating} disableElevation sx={{ textTransform: 'none', borderRadius: '8px', backgroundColor: '#4F46E5', '&:hover': { backgroundColor: '#4338CA' } }}>
@@ -619,15 +619,15 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
       >
         <DialogTitle sx={{ fontWeight: 600 }}>Delete List</DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: '14px', color: '#374151' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)' }}>
             Are you sure you want to delete &quot;{deleteDialog?.listName}&quot;?
           </Typography>
-          <Typography sx={{ fontSize: '13px', color: '#6B7280', mt: 1 }}>
+          <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', mt: 1 }}>
             This will permanently remove the list and its {deleteDialog?.memberCount || 0} member{(deleteDialog?.memberCount || 0) !== 1 ? 's' : ''}. This action cannot be undone.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setDeleteDialog(null)} disabled={deleting} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={() => setDeleteDialog(null)} disabled={deleting} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Cancel
           </Button>
           <Button onClick={handleDelete} variant="contained" disabled={deleting} disableElevation sx={{ textTransform: 'none', borderRadius: '8px', backgroundColor: '#EF4444', '&:hover': { backgroundColor: '#DC2626' } }}>
@@ -645,12 +645,12 @@ const MemberListsTab = ({ selectedBusinessId, userRole }) => {
       >
         <DialogTitle sx={{ fontWeight: 600 }}>Remove Member</DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: '14px', color: '#374151' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)' }}>
             Remove &quot;{removeMemberDialog?.memberName}&quot; ({removeMemberDialog?.email}) from this list?
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setRemoveMemberDialog(null)} disabled={removingMember} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={() => setRemoveMemberDialog(null)} disabled={removingMember} sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Cancel
           </Button>
           <Button onClick={handleRemoveMember} variant="contained" disabled={removingMember} disableElevation sx={{ textTransform: 'none', borderRadius: '8px', backgroundColor: '#EF4444', '&:hover': { backgroundColor: '#DC2626' } }}>

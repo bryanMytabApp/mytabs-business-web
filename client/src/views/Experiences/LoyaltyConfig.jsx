@@ -240,7 +240,7 @@ const RuleItem = memo(({ rule, idx, count, errors, onUpdate, onDelete }) => {
   return (
     <Box
       data-testid={`rule-editor-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -335,7 +335,7 @@ const RewardItem = memo(({ reward, idx, count, errors, onUpdate, onDelete }) => 
   return (
     <Box
       data-testid={`reward-editor-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -446,7 +446,7 @@ const TierItem = memo(({ tier, idx, count, errors, onUpdate, onDelete }) => {
   return (
     <Box
       data-testid={`tier-editor-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -716,7 +716,7 @@ const LoyaltyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Earning Rules ({form.earningRules.length}/{LIMITS.MAX_RULES})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Define how attendees earn points. Each rule grants points for an action, with an optional per-attendee earn cap.
       </Typography>
 
@@ -764,7 +764,7 @@ const LoyaltyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Rewards Catalog ({form.rewards.length}/{LIMITS.MAX_REWARDS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Define the rewards attendees can redeem with points. Set the label, the point cost, and the inventory.
       </Typography>
 
@@ -803,7 +803,7 @@ const LoyaltyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Membership Tiers ({form.membershipTiers.length}/{LIMITS.MAX_TIERS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Optional. Reward repeat engagement with tiers based on lifetime accrued points. Leave empty for no tiers.
       </Typography>
 
@@ -814,7 +814,7 @@ const LoyaltyConfig = () => {
       )}
 
       {form.membershipTiers.length === 0 && (
-        <Typography sx={{ fontSize: 13, color: "#9CA3AF", mb: 2, fontStyle: "italic" }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-mute, #9CA3AF)", mb: 2, fontStyle: "italic" }}>
           No membership tiers configured.
         </Typography>
       )}
@@ -848,20 +848,20 @@ const LoyaltyConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review & Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Review your loyalty program, then save the configuration to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.earningRules.length} earning rule{form.earningRules.length === 1 ? "" : "s"} ·{" "}
           {form.rewards.length} reward{form.rewards.length === 1 ? "" : "s"} ·{" "}
           {form.membershipTiers.length} tier{form.membershipTiers.length === 1 ? "" : "s"}
         </Typography>
         {form.rewards.map((reward, idx) => (
-          <Typography key={reward.id} sx={{ fontSize: 13, color: "#374151" }}>
+          <Typography key={reward.id} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
             {idx + 1}. {reward.rewardLabel || `Reward ${idx + 1}`}{" "}
-            <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+            <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
               ({reward.pointCost} pts ·{" "}
               {reward.inventoryMode === "unlimited"
                 ? "Unlimited"

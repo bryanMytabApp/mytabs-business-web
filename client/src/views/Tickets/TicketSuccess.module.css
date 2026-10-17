@@ -8,7 +8,7 @@
 }
 
 .card {
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   max-width: 600px;
@@ -42,13 +42,13 @@
 
 .message {
   font-size: 18px;
-  color: #7f8c8d;
+  color: var(--ktd-ink-mute, #7f8c8d);
   line-height: 1.6;
   margin-bottom: 30px;
 }
 
 .infoBox {
-  background: #f8f9fa;
+  background: var(--ktd-bg, #f8f9fa);
   border-radius: 12px;
   padding: 25px;
   margin-bottom: 30px;
@@ -57,7 +57,7 @@
 
 .infoBox h3 {
   font-size: 20px;
-  color: #2c3e50;
+  color: var(--ktd-ink, #2c3e50);
   margin: 0 0 15px 0;
   font-weight: 600;
 }
@@ -70,9 +70,9 @@
 
 .infoBox li {
   font-size: 16px;
-  color: #555;
+  color: var(--ktd-ink-soft, #555);
   padding: 10px 0;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--ktd-line, #e0e0e0);
 }
 
 .infoBox li:last-child {
@@ -85,7 +85,7 @@
 
 .small {
   font-size: 12px;
-  color: #95a5a6;
+  color: var(--ktd-ink-mute, #95a5a6);
   margin: 0;
 }
 
@@ -115,7 +115,7 @@
 
 .countdown {
   font-size: 14px;
-  color: #95a5a6;
+  color: var(--ktd-ink-mute, #95a5a6);
   margin: 0;
 }
 

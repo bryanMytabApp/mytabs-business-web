@@ -10,7 +10,7 @@ import { headerActionsSx, backNavSx, actionButtonsSx } from "./reportStyles";
  * Report header with back navigation and export action buttons.
  *
  * Props:
- *  - onPrint (function): triggers window.print() for PDF export
+ *  - onPrint (function): generates and downloads the report PDF
  *  - onExport (function): triggers JSON data export
  *  - allLoaded (boolean): when false, disables the Export JSON button
  *  - eventId (string): event ID for back navigation

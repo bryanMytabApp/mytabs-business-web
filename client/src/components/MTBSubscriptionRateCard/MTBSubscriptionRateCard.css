@@ -16,7 +16,7 @@
 }
 
 .MTBSubscriptionRateCard-main.unselected {
-  background-color: #FDFDFD4D;
+  background-color: var(--ktd-glass, #FDFDFD4D);
 }
 
 .ratePeriod,
@@ -24,14 +24,14 @@
 .billingInfo {
   display: flex;
   font-family: "Outfit";
-  color: #7C7B7B;
+  color: var(--ktd-ink-soft, #7C7B7B);
 }
 
 .rateValue{
   align-items: center;
 }
 .ratePeriod {
-  color: #7C7B7B;
+  color: var(--ktd-ink-soft, #7C7B7B);
   font-weight: 500;
   font-size: 16px;
   flex: 1;
@@ -39,7 +39,7 @@
 
 .ratePeriod.selected,
 .rateValue.selected {
-  color: black;
+  color: var(--ktd-ink, black);
 }
 
 .rateValue {
@@ -48,21 +48,21 @@
 }
 
 .billingInfo.selected{
-  color:#008A25;
+  color:color-mix(in srgb, #008A25 var(--ktd-text-mix, 100%), #fff);
   justify-self: flex-end;
   align-self: flex-end;
 }
 .billingInfo {
   font-weight: 500;
   font-size: 16px;
-  color: #7C7B7B
+  color: var(--ktd-ink-soft, #7C7B7B)
 }
 
 .rateSuffix {
   font-family: Outfit;
   font-weight: 700;
   font-size: 20px;
-  color: #676565;
+  color: var(--ktd-ink-soft, #676565);
 }
 
 .selectionIcon {

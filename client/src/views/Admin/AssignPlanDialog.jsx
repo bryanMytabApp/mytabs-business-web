@@ -170,7 +170,7 @@ const AssignPlanDialog = ({ open, onClose, business }) => {
         </IconButton>
       </DialogTitle>
       <DialogContent dividers>
-        <Typography sx={{ fontSize: 14, color: '#374151', mb: 2 }}>
+        <Typography sx={{ fontSize: 14, color: 'var(--ktd-ink, #374151)', mb: 2 }}>
           Choose which pricing version <strong>{customerName}</strong> will see on their subscription
           screen. They keep choosing their own plan level; only the prices come from the version you
           pick, for the window below.

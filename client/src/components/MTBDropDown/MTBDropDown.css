@@ -10,7 +10,7 @@
 .options-list {
   position: absolute;
   width: 100%;
-  background-color: white;
+  background-color: var(--ktd-panel, white);
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
   z-index: 1000;
 }
@@ -23,7 +23,7 @@
 }
 
 .option-item:hover {
-  background-color: #f0f0f0;
+  background-color: var(--ktd-bg, #f0f0f0);
 }
 
 .square {

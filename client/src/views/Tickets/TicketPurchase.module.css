@@ -22,7 +22,7 @@
 }
 
 .card {
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   max-width: 600px;
@@ -33,12 +33,12 @@
 
 .loading,
 .error {
-  background: white;
+  background: var(--ktd-panel, white);
   border-radius: 20px;
   padding: 40px;
   text-align: center;
   font-size: 18px;
-  color: #666;
+  color: var(--ktd-ink-soft, #666);
 }
 
 .error {
@@ -46,27 +46,27 @@
 }
 
 .header {
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid var(--ktd-line, #f0f0f0);
   padding-bottom: 20px;
   margin-bottom: 30px;
 }
 
 .header h1 {
   font-size: 28px;
-  color: #2c3e50;
+  color: var(--ktd-ink, #2c3e50);
   margin: 0 0 10px 0;
   font-weight: 700;
 }
 
 .date {
   font-size: 16px;
-  color: #7f8c8d;
+  color: var(--ktd-ink-mute, #7f8c8d);
   margin: 5px 0;
 }
 
 .location {
   font-size: 14px;
-  color: #95a5a6;
+  color: var(--ktd-ink-mute, #95a5a6);
   margin: 5px 0;
 }
 
@@ -76,7 +76,7 @@
 
 .section h2 {
   font-size: 20px;
-  color: #2c3e50;
+  color: var(--ktd-ink, #2c3e50);
   margin-bottom: 15px;
   font-weight: 600;
 }
@@ -88,7 +88,7 @@
 }
 
 .ticketOption {
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--ktd-line, #e0e0e0);
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -112,19 +112,19 @@
 .ticketOption.soldOut {
   opacity: 0.5;
   cursor: not-allowed;
-  background: #f5f5f5;
+  background: var(--ktd-bg, #f5f5f5);
 }
 
 .ticketInfo h3 {
   font-size: 18px;
-  color: #2c3e50;
+  color: var(--ktd-ink, #2c3e50);
   margin: 0 0 5px 0;
   font-weight: 600;
 }
 
 .ticketInfo p {
   font-size: 14px;
-  color: #7f8c8d;
+  color: var(--ktd-ink-mute, #7f8c8d);
   margin: 5px 0;
 }
 
@@ -152,7 +152,7 @@
   width: 40px;
   height: 40px;
   border: 2px solid #00AAD6;
-  background: white;
+  background: var(--ktd-panel, white);
   color: #00AAD6;
   border-radius: 8px;
   font-size: 20px;
@@ -174,14 +174,14 @@
 .quantitySelector span {
   font-size: 24px;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--ktd-ink, #2c3e50);
   min-width: 40px;
   text-align: center;
 }
 
 .maxNote {
   font-size: 12px;
-  color: #95a5a6;
+  color: var(--ktd-ink-mute, #95a5a6);
   margin: 0;
 }
 
@@ -193,7 +193,7 @@
 
 .input {
   padding: 15px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--ktd-line, #e0e0e0);
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 0.3s ease;
@@ -206,7 +206,7 @@
 }
 
 .summary {
-  background: #f8f9fa;
+  background: var(--ktd-bg, #f8f9fa);
   border-radius: 12px;
   padding: 20px;
 }
@@ -216,11 +216,11 @@
   justify-content: space-between;
   padding: 10px 0;
   font-size: 16px;
-  color: #2c3e50;
+  color: var(--ktd-ink, #2c3e50);
 }
 
 .summaryRow.total {
-  border-top: 2px solid #e0e0e0;
+  border-top: 2px solid var(--ktd-line, #e0e0e0);
   margin-top: 10px;
   padding-top: 15px;
   font-size: 20px;
@@ -230,7 +230,7 @@
 
 .summaryRow .small {
   font-size: 14px;
-  color: #7f8c8d;
+  color: var(--ktd-ink-mute, #7f8c8d);
 }
 
 .purchaseButton {
@@ -260,7 +260,7 @@
 .secureNote {
   text-align: center;
   font-size: 14px;
-  color: #95a5a6;
+  color: var(--ktd-ink-mute, #95a5a6);
   margin-top: 15px;
 }
 
@@ -282,4 +282,22 @@
   .ticketPrice {
     font-size: 20px;
   }
+}
+
+/* Rendered inside the mytabs.app ticket popup (?embed=1): the popup supplies the frame. */
+.embedded {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  background: var(--ktd-panel, #fff);
+  padding: 0;
+}
+
+.embedded .card {
+  box-sizing: border-box;
+  max-width: none;
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 24px;
 }

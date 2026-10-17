@@ -141,7 +141,7 @@ const LockedEngagementModal = ({
                       height: 8,
                       borderRadius: "50%",
                       cursor: "pointer",
-                      background: i === slideIdx ? "#fff" : "rgba(255,255,255,0.5)",
+                      background: i === slideIdx ? "var(--ktd-panel, #fff)" : "var(--ktd-glass, rgba(255,255,255,0.5))",
                     }}
                   />
                 ))}
@@ -184,11 +184,11 @@ const LockedEngagementModal = ({
       </Box>
 
       <DialogContent sx={{ p: 3 }}>
-        <Typography id="locked-engagement-title" sx={{ fontWeight: 900, fontSize: 20, color: "#0D1B2A", mb: 0.5 }}>
+        <Typography id="locked-engagement-title" sx={{ fontWeight: 900, fontSize: 20, color: "var(--ktd-ink, #0D1B2A)", mb: 0.5 }}>
           {info.title}
         </Typography>
         {info.tagline && (
-          <Typography sx={{ fontSize: 14, color: "#6b7684", mb: 2 }}>
+          <Typography sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #6b7684)", mb: 2 }}>
             {info.tagline}
           </Typography>
         )}
@@ -199,7 +199,7 @@ const LockedEngagementModal = ({
             <Typography sx={{ fontWeight: 800, fontSize: 12, textTransform: "uppercase", letterSpacing: 0.6, color: accentColor, mb: 0.75 }}>
               Why it's valuable
             </Typography>
-            <Typography sx={{ fontSize: 14, lineHeight: 1.5, color: "#3a4450" }}>
+            <Typography sx={{ fontSize: 14, lineHeight: 1.5, color: "var(--ktd-ink, #3a4450)" }}>
               {info.value}
             </Typography>
           </Box>
@@ -213,7 +213,7 @@ const LockedEngagementModal = ({
             </Typography>
             <Box component="ol" sx={{ m: 0, pl: 2.4, display: "flex", flexDirection: "column", gap: 0.5 }}>
               {info.howItWorks.map((step, i) => (
-                <Typography key={i} component="li" sx={{ fontSize: 13.5, lineHeight: 1.5, color: "#3a4450" }}>
+                <Typography key={i} component="li" sx={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--ktd-ink, #3a4450)" }}>
                   {step}
                 </Typography>
               ))}
@@ -241,7 +241,7 @@ const LockedEngagementModal = ({
           <Button
             variant="text"
             onClick={onClose}
-            sx={{ textTransform: "none", fontWeight: 700, color: "#6b7684" }}
+            sx={{ textTransform: "none", fontWeight: 700, color: "var(--ktd-ink-soft, #6b7684)" }}
           >
             Not now
           </Button>

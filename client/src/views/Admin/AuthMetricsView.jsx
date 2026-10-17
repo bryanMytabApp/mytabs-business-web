@@ -68,11 +68,11 @@ const MOCK_ORG_METRICS = {
  */
 const PROVIDER_ICONS = {
   google: <GoogleIcon sx={{ color: "#4285F4", fontSize: 20 }} />,
-  apple: <AppleIcon sx={{ color: "#000", fontSize: 20 }} />,
-  facebook: <FacebookIcon sx={{ color: "#1877F2", fontSize: 20 }} />,
-  email: <EmailIcon sx={{ color: "#666", fontSize: 20 }} />,
+  apple: <AppleIcon sx={{ color: "var(--ktd-ink, #000)", fontSize: 20 }} />,
+  facebook: <FacebookIcon sx={{ color: "color-mix(in srgb, #1877F2 var(--ktd-text-mix, 100%), #fff)", fontSize: 20 }} />,
+  email: <EmailIcon sx={{ color: "var(--ktd-ink-soft, #666)", fontSize: 20 }} />,
   phone: <PhoneAndroidIcon sx={{ color: "#4CAF50", fontSize: 20 }} />,
-  sso: <BusinessIcon sx={{ color: "#7B1FA2", fontSize: 20 }} />,
+  sso: <BusinessIcon sx={{ color: "color-mix(in srgb, #7B1FA2 var(--ktd-text-mix, 100%), #fff)", fontSize: 20 }} />,
 };
 
 /**
@@ -182,7 +182,7 @@ export default function AuthMetricsView() {
                       sx={{
                         height: 10,
                         borderRadius: 5,
-                        backgroundColor: "#f0f0f0",
+                        backgroundColor: "var(--ktd-bg, #f0f0f0)",
                         "& .MuiLinearProgress-bar": {
                           borderRadius: 5,
                           backgroundColor: PROVIDER_COLORS[item.provider] || "#999",
@@ -220,7 +220,7 @@ export default function AuthMetricsView() {
               <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
                 <Card
                   variant="outlined"
-                  sx={{ flex: 1, minWidth: 150, backgroundColor: "#FFF3E0" }}
+                  sx={{ flex: 1, minWidth: 150, backgroundColor: "color-mix(in srgb, #FFF3E0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}
                 >
                   <CardContent sx={{ textAlign: "center", py: 2 }}>
                     <WarningAmberIcon sx={{ color: "#E65100", fontSize: 28, mb: 0.5 }} />
@@ -235,11 +235,11 @@ export default function AuthMetricsView() {
 
                 <Card
                   variant="outlined"
-                  sx={{ flex: 1, minWidth: 150, backgroundColor: "#FFEBEE" }}
+                  sx={{ flex: 1, minWidth: 150, backgroundColor: "color-mix(in srgb, #FFEBEE var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}
                 >
                   <CardContent sx={{ textAlign: "center", py: 2 }}>
-                    <WarningAmberIcon sx={{ color: "#C62828", fontSize: 28, mb: 0.5 }} />
-                    <Typography variant="h4" sx={{ fontWeight: 700, color: "#C62828" }}>
+                    <WarningAmberIcon sx={{ color: "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)", fontSize: 28, mb: 0.5 }} />
+                    <Typography variant="h4" sx={{ fontWeight: 700, color: "color-mix(in srgb, #C62828 var(--ktd-text-mix, 100%), #fff)" }}>
                       {failedAttempts.last24Hours}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -250,11 +250,11 @@ export default function AuthMetricsView() {
 
                 <Card
                   variant="outlined"
-                  sx={{ flex: 1, minWidth: 150, backgroundColor: "#F3E5F5" }}
+                  sx={{ flex: 1, minWidth: 150, backgroundColor: "color-mix(in srgb, #F3E5F5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}
                 >
                   <CardContent sx={{ textAlign: "center", py: 2 }}>
-                    <BlockIcon sx={{ color: "#7B1FA2", fontSize: 28, mb: 0.5 }} />
-                    <Typography variant="h4" sx={{ fontWeight: 700, color: "#7B1FA2" }}>
+                    <BlockIcon sx={{ color: "color-mix(in srgb, #7B1FA2 var(--ktd-text-mix, 100%), #fff)", fontSize: 28, mb: 0.5 }} />
+                    <Typography variant="h4" sx={{ fontWeight: 700, color: "color-mix(in srgb, #7B1FA2 var(--ktd-text-mix, 100%), #fff)" }}>
                       {failedAttempts.flaggedAccounts}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -328,7 +328,7 @@ export default function AuthMetricsView() {
       <Card variant="outlined" sx={{ mb: 3 }}>
         <CardContent>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
-            <GroupIcon sx={{ color: "#7B1FA2" }} />
+            <GroupIcon sx={{ color: "color-mix(in srgb, #7B1FA2 var(--ktd-text-mix, 100%), #fff)" }} />
             <Typography variant="h6" sx={{ fontWeight: 600 }}>
               Organization Login Metrics
             </Typography>
@@ -343,10 +343,10 @@ export default function AuthMetricsView() {
               <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
                 <Card
                   variant="outlined"
-                  sx={{ flex: 1, minWidth: 140, backgroundColor: "#E8F5E9" }}
+                  sx={{ flex: 1, minWidth: 140, backgroundColor: "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}
                 >
                   <CardContent sx={{ textAlign: "center", py: 2 }}>
-                    <Typography variant="h4" sx={{ fontWeight: 700, color: "#2E7D32" }}>
+                    <Typography variant="h4" sx={{ fontWeight: 700, color: "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)" }}>
                       {orgMetrics.totalMembers}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -357,10 +357,10 @@ export default function AuthMetricsView() {
 
                 <Card
                   variant="outlined"
-                  sx={{ flex: 1, minWidth: 140, backgroundColor: "#EDE7F6" }}
+                  sx={{ flex: 1, minWidth: 140, backgroundColor: "color-mix(in srgb, #EDE7F6 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" }}
                 >
                   <CardContent sx={{ textAlign: "center", py: 2 }}>
-                    <Typography variant="h4" sx={{ fontWeight: 700, color: "#7B1FA2" }}>
+                    <Typography variant="h4" sx={{ fontWeight: 700, color: "color-mix(in srgb, #7B1FA2 var(--ktd-text-mix, 100%), #fff)" }}>
                       {orgMetrics.ssoLogins}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">

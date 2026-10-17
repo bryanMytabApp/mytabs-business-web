@@ -438,10 +438,10 @@ const PrivacySection = () => {
         <SettingsCard title="Privacy Settings" subtitle="Access restricted">
           <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, py: 4 }}>
             <Typography sx={{ fontSize: '48px' }}>🔒</Typography>
-            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#374151' }}>
+            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: 'var(--ktd-ink, #374151)' }}>
               Not Authorized
             </Typography>
-            <Typography sx={{ fontSize: '14px', color: '#6B7280', textAlign: 'center', maxWidth: 400 }}>
+            <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)', textAlign: 'center', maxWidth: 400 }}>
               You do not have permission to update privacy settings. Only business admins and organization owners can manage these settings.
             </Typography>
           </Box>
@@ -459,7 +459,7 @@ const PrivacySection = () => {
       <Tabs
         value={privacyTab}
         onChange={(e, v) => setPrivacyTab(v)}
-        sx={{ mb: 2, '& .MuiTab-root': { textTransform: 'none', fontSize: '14px', fontWeight: 500, minWidth: 'auto', padding: '8px 16px' }, '& .Mui-selected': { color: '#4F46E5' }, '& .MuiTabs-indicator': { backgroundColor: '#4F46E5' } }}
+        sx={{ mb: 2, '& .MuiTab-root': { textTransform: 'none', fontSize: '14px', fontWeight: 500, minWidth: 'auto', padding: '8px 16px' }, '& .Mui-selected': { color: 'color-mix(in srgb, #4F46E5 var(--ktd-text-mix, 100%), #fff)' }, '& .MuiTabs-indicator': { backgroundColor: '#4F46E5' } }}
       >
         {showOrgTab && <Tab label="Organization" />}
         {showBusinessTab && <Tab label="Business" />}
@@ -491,8 +491,8 @@ const PrivacySection = () => {
                     {profileVisibility === option.id && <Box sx={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#4F46E5' }} />}
                   </Box>
                   <Box>
-                    <Typography sx={{ fontSize: '14px', fontWeight: 500, color: '#111827' }}>{option.label}</Typography>
-                    <Typography sx={{ fontSize: '12px', color: '#6B7280' }}>{option.desc}</Typography>
+                    <Typography sx={{ fontSize: '14px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>{option.label}</Typography>
+                    <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-soft, #6B7280)' }}>{option.desc}</Typography>
                   </Box>
                 </Box>
               ))}
@@ -523,7 +523,7 @@ const PrivacySection = () => {
           )}
 
           {!selectedBusinessId && !businessData && isOrgOwner && (
-            <Typography sx={{ fontSize: '13px', color: '#9CA3AF', textAlign: 'center', py: 2 }}>Select a business above to manage its visibility settings</Typography>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-mute, #9CA3AF)', textAlign: 'center', py: 2 }}>Select a business above to manage its visibility settings</Typography>
           )}
 
           {(selectedBusinessId || businessData) && businessData && (
@@ -536,8 +536,8 @@ const PrivacySection = () => {
                         {businessVisibility === option.id && <Box sx={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#4F46E5' }} />}
                       </Box>
                       <Box>
-                        <Typography sx={{ fontSize: '13px', fontWeight: 500, color: '#111827' }}>{option.label}</Typography>
-                        <Typography sx={{ fontSize: '11px', color: '#6B7280' }}>{option.desc}</Typography>
+                        <Typography sx={{ fontSize: '13px', fontWeight: 500, color: 'var(--ktd-ink, #111827)' }}>{option.label}</Typography>
+                        <Typography sx={{ fontSize: '11px', color: 'var(--ktd-ink-soft, #6B7280)' }}>{option.desc}</Typography>
                       </Box>
                     </Box>
                   ))}
@@ -547,8 +547,8 @@ const PrivacySection = () => {
 
               {/* Event visibility summary */}
               {customVisibilityCount > 0 && (
-                <Box sx={{ mt: 1, px: 2, py: 1.5, backgroundColor: '#F9FAFB', borderRadius: '8px', border: '1px solid #E5E7EB' }}>
-                  <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>
+                <Box sx={{ mt: 1, px: 2, py: 1.5, backgroundColor: 'var(--ktd-bg, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--ktd-line, #E5E7EB)' }}>
+                  <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
                     {customVisibilityCount} {customVisibilityCount === 1 ? 'event has' : 'events have'} custom visibility settings
                   </Typography>
                 </Box>
@@ -564,7 +564,7 @@ const PrivacySection = () => {
       {privacyTab === ((showOrgTab ? 1 : 0) + (showBusinessTab ? 1 : 0)) && (
       <SettingsCard title="Data Export" subtitle="Download a copy of your personal data">
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <Typography sx={{ fontSize: '14px', color: '#6B7280' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink-soft, #6B7280)' }}>
             Request a copy of all data associated with your account. This includes your profile information, activity history, and preferences.
           </Typography>
           {exportError && (
@@ -583,7 +583,7 @@ const PrivacySection = () => {
               {exporting ? <><CircularProgress size={16} sx={{ color: '#fff', mr: 1 }} /> Preparing Export...</> : 'Download My Data'}
             </Button>
           </Box>
-          <Typography sx={{ fontSize: '12px', color: '#9CA3AF' }}>
+          <Typography sx={{ fontSize: '12px', color: 'var(--ktd-ink-mute, #9CA3AF)' }}>
             Last exported: {lastExported ? new Date(lastExported).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Never'}
           </Typography>
         </Box>
@@ -598,11 +598,11 @@ const PrivacySection = () => {
       >
         <DialogTitle id="bulk-update-dialog-title">Update Event Visibility</DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: '14px', color: '#374151' }}>
+          <Typography sx={{ fontSize: '14px', color: 'var(--ktd-ink, #374151)' }}>
             Would you like to update all events to match the new business visibility?
           </Typography>
           {customVisibilityCount > 0 && (
-            <Typography sx={{ fontSize: '13px', color: '#6B7280', mt: 1 }}>
+            <Typography sx={{ fontSize: '13px', color: 'var(--ktd-ink-soft, #6B7280)', mt: 1 }}>
               {customVisibilityCount} {customVisibilityCount === 1 ? 'event currently has' : 'events currently have'} custom visibility settings that will be overwritten.
             </Typography>
           )}
@@ -610,7 +610,7 @@ const PrivacySection = () => {
         <DialogActions>
           <Button
             onClick={() => handleBulkUpdateConfirm(false)}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'var(--ktd-ink-soft, #6B7280)' }}
           >
             No, keep event settings
           </Button>

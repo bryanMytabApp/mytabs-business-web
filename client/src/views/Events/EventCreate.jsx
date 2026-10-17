@@ -1056,7 +1056,7 @@ const EventCreate = () => {
               alignItems: 'center',
               cursor: 'pointer',
               zIndex: 10,
-              background: 'rgba(255, 255, 255, 0.9)',
+              background: 'var(--ktd-panel, rgba(255, 255, 255, 0.9))',
               padding: '4px 8px',
               borderRadius: '8px'
             }}
@@ -1071,7 +1071,7 @@ const EventCreate = () => {
               fontWeight: '500',
               lineHeight: '18px',
               textAlign: 'left',
-              color: '#676565',
+              color: 'var(--ktd-ink-soft, #676565)',
               marginLeft: '4px'
             }}>
               GO BACK
@@ -1137,7 +1137,7 @@ const EventCreate = () => {
                     justifyContent: "center",
                     width: "180px",
                     height: "180px",
-                    backgroundColor: "white",
+                    backgroundColor: "var(--ktd-panel, white)",
                     borderRadius: "15%",
                     flexDirection: "column",
                     opacity: event.enabled ? 1 : 0.5,
@@ -1167,7 +1167,7 @@ const EventCreate = () => {
                       fontSize: "16px",
                       fontWeight: 500,
                       fontFamily: "Outfit",
-                      color: selectedItem === event.type ? "#00AAD7" : "#676565",
+                      color: selectedItem === event.type ? "#00AAD7" : "var(--ktd-ink-soft, #676565)",
                       boxShadow: "0px 4.679279327392578px 9.358558654785156px 0px #32324702",
                     }}>
                       <span className="material-symbols-outlined"
@@ -1183,7 +1183,7 @@ const EventCreate = () => {
                     {event.comingSoon && (
                       <span style={{
                         fontSize: "12px",
-                        color: "#999",
+                        color: "var(--ktd-ink-mute, #999)",
                         marginTop: "4px",
                         fontStyle: "italic"
                       }}>
@@ -1226,7 +1226,7 @@ const EventCreate = () => {
             </h5>
             
             <div style={{
-              backgroundColor: 'white',
+              backgroundColor: 'var(--ktd-panel, white)',
               borderRadius: '15px',
               padding: '20px',
               boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
@@ -1331,11 +1331,11 @@ const EventCreate = () => {
                 {/* Start Date */}
                 <div style={{
                   padding: '12px 20px',
-                  border: '1px solid #ddd',
+                  border: '1px solid var(--ktd-line, #ddd)',
                   borderRadius: '8px',
-                  backgroundColor: 'white',
+                  backgroundColor: 'var(--ktd-panel, white)',
                   fontSize: '16px',
-                  color: '#333',
+                  color: 'var(--ktd-ink, #333)',
                   minWidth: '150px',
                   textAlign: 'center'
                 }}>
@@ -1343,16 +1343,16 @@ const EventCreate = () => {
                 </div>
                 
                 {/* Separator */}
-                <span style={{ color: '#999', fontSize: '18px' }}>–</span>
+                <span style={{ color: 'var(--ktd-ink-mute, #999)', fontSize: '18px' }}>–</span>
                 
                 {/* End Date */}
                 <div style={{
                   padding: '12px 20px',
-                  border: '1px solid #ddd',
+                  border: '1px solid var(--ktd-line, #ddd)',
                   borderRadius: '8px',
-                  backgroundColor: 'white',
+                  backgroundColor: 'var(--ktd-panel, white)',
                   fontSize: '16px',
-                  color: '#333',
+                  color: 'var(--ktd-ink, #333)',
                   minWidth: '150px',
                   textAlign: 'center'
                 }}>
@@ -1372,11 +1372,11 @@ const EventCreate = () => {
                   }}
                   style={{
                     padding: '12px 30px',
-                    border: '1px solid #ddd',
+                    border: '1px solid var(--ktd-line, #ddd)',
                     borderRadius: '8px',
-                    backgroundColor: 'white',
+                    backgroundColor: 'var(--ktd-panel, white)',
                     fontSize: '16px',
-                    color: '#666',
+                    color: 'var(--ktd-ink-soft, #666)',
                     cursor: 'pointer',
                     fontFamily: 'Outfit',
                     fontWeight: 500,
@@ -1400,7 +1400,7 @@ const EventCreate = () => {
                     padding: '12px 40px',
                     border: 'none',
                     borderRadius: '8px',
-                    backgroundColor: selectedShowDates.length === 0 ? '#ccc' : '#F09925',
+                    backgroundColor: selectedShowDates.length === 0 ? 'var(--ktd-raised, #ccc)' : '#F09925',
                     fontSize: '16px',
                     color: 'white',
                     cursor: selectedShowDates.length === 0 ? 'not-allowed' : 'pointer',
@@ -1431,7 +1431,7 @@ const EventCreate = () => {
               alignItems: 'center',
               gap: '10px',
               fontSize: '16px',
-              color: '#666',
+              color: 'var(--ktd-ink-soft, #666)',
               fontFamily: 'Outfit'
             }}>
               <span>Dates selected</span>
@@ -1443,10 +1443,10 @@ const EventCreate = () => {
                   width: '50px',
                   padding: '8px',
                   textAlign: 'center',
-                  border: '1px solid #ddd',
+                  border: '1px solid var(--ktd-line, #ddd)',
                   borderRadius: '5px',
                   fontSize: '16px',
-                  backgroundColor: '#f5f5f5'
+                  backgroundColor: 'var(--ktd-bg, #f5f5f5)'
                 }}
               />
               <span>of</span>
@@ -1458,10 +1458,10 @@ const EventCreate = () => {
                   width: '60px',
                   padding: '8px',
                   textAlign: 'center',
-                  border: '1px solid #ddd',
+                  border: '1px solid var(--ktd-line, #ddd)',
                   borderRadius: '5px',
                   fontSize: '16px',
-                  backgroundColor: '#f5f5f5'
+                  backgroundColor: 'var(--ktd-bg, #f5f5f5)'
                 }}
               />
             </div>
@@ -1525,7 +1525,7 @@ const EventCreate = () => {
                   <div style={{ width: '100%', marginBottom: '12px' }}>
                     <div style={{ 
                       fontSize: '13px', 
-                      color: '#666', 
+                      color: 'var(--ktd-ink-soft, #666)', 
                       marginBottom: '6px',
                       fontFamily: 'Outfit'
                     }}>
@@ -1540,7 +1540,7 @@ const EventCreate = () => {
                           minDate={moment()}
                           sx={{
                             width: '100%',
-                            background: '#FCFCFC',
+                            background: 'var(--ktd-panel, #FCFCFC)',
                             borderRadius: '10px',
                             boxShadow: '0px 4.679279327392578px 9.358558654785156px 0px #32324702',
                             '& .MuiOutlinedInput-notchedOutline': {
@@ -1552,7 +1552,7 @@ const EventCreate = () => {
                             },
                             '& .MuiSvgIcon-root': {
                               fontSize: '24px',
-                              color: '#666'
+                              color: 'var(--ktd-ink-soft, #666)'
                             },
                             '& .MuiInputBase-input': {
                               cursor: 'pointer'
@@ -1598,7 +1598,7 @@ const EventCreate = () => {
                         <div style={{ 
                           fontSize: '13px', 
                           fontWeight: 500, 
-                          color: '#666', 
+                          color: 'var(--ktd-ink-soft, #666)', 
                           marginBottom: '8px',
                           fontFamily: 'Outfit'
                         }}>
@@ -1646,7 +1646,7 @@ const EventCreate = () => {
                             style={{ 
                               position: 'absolute',
                               right: '14px',
-                              color: '#666',
+                              color: 'var(--ktd-ink-soft, #666)',
                               fontSize: '24px',
                               pointerEvents: 'none'
                             }}
@@ -1661,7 +1661,7 @@ const EventCreate = () => {
                         <div style={{ 
                           fontSize: '13px', 
                           fontWeight: 500, 
-                          color: '#666', 
+                          color: 'var(--ktd-ink-soft, #666)', 
                           marginBottom: '8px',
                           fontFamily: 'Outfit'
                         }}>
@@ -1715,7 +1715,7 @@ const EventCreate = () => {
                             style={{ 
                               position: 'absolute',
                               right: '14px',
-                              color: '#666',
+                              color: 'var(--ktd-ink-soft, #666)',
                               fontSize: '24px',
                               pointerEvents: 'none'
                             }}
@@ -1783,7 +1783,7 @@ const EventCreate = () => {
                     style={{
                       width: '20px',
                       height: '20px',
-                      background: 'white',
+                      background: 'var(--ktd-panel, white)',
                       borderRadius: '50%',
                       cursor: 'pointer',
                       boxShadow: '0px 0px 0px 4px #98A2B324',
@@ -1810,7 +1810,7 @@ const EventCreate = () => {
                     style={{
                       width: '20px',
                       height: '20px',
-                      background: 'white',
+                      background: 'var(--ktd-panel, white)',
                       borderRadius: '50%',
                       cursor: 'pointer',
                       boxShadow: '0px 0px 0px 4px #98A2B324',
@@ -1846,8 +1846,8 @@ const EventCreate = () => {
                     {/* Address Details Display (Read-only) - Horizontal Layout */}
                     {(item.address1 || item.city || item.state || item.zipCode) && (
                       <div style={{
-                        backgroundColor: '#F8F9FA',
-                        border: '1px solid #E9ECEF',
+                        backgroundColor: 'var(--ktd-bg, #F8F9FA)',
+                        border: '1px solid var(--ktd-line, #E9ECEF)',
                         borderRadius: '10px',
                         padding: '15px',
                         marginBottom: '15px'
@@ -1855,7 +1855,7 @@ const EventCreate = () => {
                         <div style={{
                           fontSize: '14px',
                           fontWeight: '600',
-                          color: '#495057',
+                          color: 'var(--ktd-ink-soft, #495057)',
                           marginBottom: '10px'
                         }}>
                           Address Details:
@@ -1870,7 +1870,7 @@ const EventCreate = () => {
                           {item.address1 && (
                             <div style={{
                               fontSize: '14px',
-                              color: '#6C757D',
+                              color: 'var(--ktd-ink-soft, #6C757D)',
                               flex: '2 1 200px'
                             }}>
                               <strong>Street:</strong> {item.address1}
@@ -1880,7 +1880,7 @@ const EventCreate = () => {
                           {item.city && (
                             <div style={{
                               fontSize: '14px',
-                              color: '#6C757D',
+                              color: 'var(--ktd-ink-soft, #6C757D)',
                               flex: '1 1 120px'
                             }}>
                               <strong>City:</strong> {item.city}
@@ -1890,7 +1890,7 @@ const EventCreate = () => {
                           {item.state && (
                             <div style={{
                               fontSize: '14px',
-                              color: '#6C757D',
+                              color: 'var(--ktd-ink-soft, #6C757D)',
                               flex: '0 1 80px'
                             }}>
                               <strong>State:</strong> {item.state}
@@ -1900,7 +1900,7 @@ const EventCreate = () => {
                           {item.zipCode && (
                             <div style={{
                               fontSize: '14px',
-                              color: '#6C757D',
+                              color: 'var(--ktd-ink-soft, #6C757D)',
                               flex: '0 1 100px'
                             }}>
                               <strong>Zip:</strong> {item.zipCode}
@@ -1932,7 +1932,7 @@ const EventCreate = () => {
               </div>
               <div style={{ 
                 fontSize: '13px', 
-                color: '#666', 
+                color: 'var(--ktd-ink-soft, #666)', 
                 marginBottom: '12px',
                 fontFamily: 'Outfit'
               }}>
@@ -1963,10 +1963,10 @@ const EventCreate = () => {
                         borderRadius: '10px',
                         border: (eventVisibility || businessData?.visibility || 'public') === option.id 
                           ? '2px solid #00AAD6' 
-                          : '1.5px solid #E0E0E0',
+                          : '1.5px solid var(--ktd-line, #E0E0E0)',
                         backgroundColor: (eventVisibility || businessData?.visibility || 'public') === option.id 
-                          ? '#F0F9FF' 
-                          : '#FFFFFF',
+                          ? 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' 
+                          : 'var(--ktd-panel, #FFFFFF)',
                         transition: 'all 0.2s ease',
                       }}
                       onClick={() => setEventVisibility(option.id)}
@@ -1975,7 +1975,7 @@ const EventCreate = () => {
                         style={{
                           width: '20px',
                           height: '20px',
-                          background: 'white',
+                          background: 'var(--ktd-panel, white)',
                           borderRadius: '50%',
                           cursor: 'pointer',
                           boxShadow: '0px 0px 0px 4px #98A2B324',
@@ -1995,14 +1995,14 @@ const EventCreate = () => {
                           fontFamily: 'Outfit',
                           fontSize: '14px',
                           fontWeight: 600,
-                          color: '#333',
+                          color: 'var(--ktd-ink, #333)',
                         }}>
                           {option.label}
                         </div>
                         <div style={{
                           fontFamily: 'Outfit',
                           fontSize: '12px',
-                          color: '#666',
+                          color: 'var(--ktd-ink-soft, #666)',
                           marginTop: '2px',
                         }}>
                           {option.desc}
@@ -2079,7 +2079,7 @@ const EventCreate = () => {
                 textAlign: 'center',
                 fontSize: '18px',
                 fontWeight: '600',
-                color: '#333'
+                color: 'var(--ktd-ink, #333)'
               }}>
                 What type of ticketing would you like to create?
               </div>
@@ -2104,9 +2104,9 @@ const EventCreate = () => {
                     flexDirection: 'column',
                     alignItems: 'center',
                     padding: '14px',
-                    border: tickets[0]?.option === 'Tabs Tickets' ? '2px solid #00AAD6' : '1.5px solid #E0E0E0',
+                    border: tickets[0]?.option === 'Tabs Tickets' ? '2px solid #00AAD6' : '1.5px solid var(--ktd-line, #E0E0E0)',
                     borderRadius: '12px',
-                    backgroundColor: tickets[0]?.option === 'Tabs Tickets' ? '#F0F9FF' : '#FFFFFF',
+                    backgroundColor: tickets[0]?.option === 'Tabs Tickets' ? 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #FFFFFF)',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
                     boxShadow: tickets[0]?.option === 'Tabs Tickets' ? '0 2px 8px rgba(0, 170, 214, 0.15)' : '0 1px 4px rgba(0, 0, 0, 0.08)',
@@ -2131,7 +2131,7 @@ const EventCreate = () => {
                         width: '6px',
                         height: '6px',
                         borderRadius: '50%',
-                        backgroundColor: 'white'
+                        backgroundColor: 'var(--ktd-panel, white)'
                       }} />
                     )}
                   </div>
@@ -2145,7 +2145,7 @@ const EventCreate = () => {
                     <div style={{
                       width: '80px',
                       height: '52px',
-                      backgroundColor: '#F0F9FF',
+                      backgroundColor: 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                       borderRadius: '8px',
                       display: 'flex',
                       alignItems: 'center',
@@ -2161,14 +2161,14 @@ const EventCreate = () => {
                       <div style={{
                         fontSize: '13px',
                         fontWeight: '600',
-                        color: '#333',
+                        color: 'var(--ktd-ink, #333)',
                         marginBottom: '4px'
                       }}>
                         Tickets with Tabs
                       </div>
                       <div style={{
                         fontSize: '11px',
-                        color: '#666',
+                        color: 'var(--ktd-ink-soft, #666)',
                         lineHeight: '1.4'
                       }}>
                         Sell tickets through MyTabs platform with your branding
@@ -2188,9 +2188,9 @@ const EventCreate = () => {
                     flexDirection: 'column',
                     alignItems: 'center',
                     padding: '14px',
-                    border: tickets[0]?.option === 'External link' ? '2px solid #00AAD6' : '1.5px solid #E0E0E0',
+                    border: tickets[0]?.option === 'External link' ? '2px solid #00AAD6' : '1.5px solid var(--ktd-line, #E0E0E0)',
                     borderRadius: '12px',
-                    backgroundColor: tickets[0]?.option === 'External link' ? '#F0F9FF' : '#FFFFFF',
+                    backgroundColor: tickets[0]?.option === 'External link' ? 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #FFFFFF)',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
                     boxShadow: tickets[0]?.option === 'External link' ? '0 2px 8px rgba(0, 170, 214, 0.15)' : '0 1px 4px rgba(0, 0, 0, 0.08)',
@@ -2215,7 +2215,7 @@ const EventCreate = () => {
                         width: '6px',
                         height: '6px',
                         borderRadius: '50%',
-                        backgroundColor: 'white'
+                        backgroundColor: 'var(--ktd-panel, white)'
                       }} />
                     )}
                   </div>
@@ -2229,7 +2229,7 @@ const EventCreate = () => {
                     <div style={{
                       width: '56px',
                       height: '52px',
-                      backgroundColor: '#F0F9FF',
+                      backgroundColor: 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                       borderRadius: '8px',
                       display: 'flex',
                       alignItems: 'center',
@@ -2248,14 +2248,14 @@ const EventCreate = () => {
                       <div style={{
                         fontSize: '13px',
                         fontWeight: '600',
-                        color: '#333',
+                        color: 'var(--ktd-ink, #333)',
                         marginBottom: '4px'
                       }}>
                         External Links
                       </div>
                       <div style={{
                         fontSize: '11px',
-                        color: '#666',
+                        color: 'var(--ktd-ink-soft, #666)',
                         lineHeight: '1.4'
                       }}>
                         Link to external ticketing platforms
@@ -2275,9 +2275,9 @@ const EventCreate = () => {
                     flexDirection: 'column',
                     alignItems: 'center',
                     padding: '14px',
-                    border: tickets[0]?.option === 'Free' ? '2px solid #00AAD6' : '1.5px solid #E0E0E0',
+                    border: tickets[0]?.option === 'Free' ? '2px solid #00AAD6' : '1.5px solid var(--ktd-line, #E0E0E0)',
                     borderRadius: '12px',
-                    backgroundColor: tickets[0]?.option === 'Free' ? '#F0F9FF' : '#FFFFFF',
+                    backgroundColor: tickets[0]?.option === 'Free' ? 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))' : 'var(--ktd-panel, #FFFFFF)',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
                     boxShadow: tickets[0]?.option === 'Free' ? '0 2px 8px rgba(0, 170, 214, 0.15)' : '0 1px 4px rgba(0, 0, 0, 0.08)',
@@ -2302,7 +2302,7 @@ const EventCreate = () => {
                         width: '6px',
                         height: '6px',
                         borderRadius: '50%',
-                        backgroundColor: 'white'
+                        backgroundColor: 'var(--ktd-panel, white)'
                       }} />
                     )}
                   </div>
@@ -2316,7 +2316,7 @@ const EventCreate = () => {
                     <div style={{
                       width: '56px',
                       height: '52px',
-                      backgroundColor: '#F0F9FF',
+                      backgroundColor: 'color-mix(in srgb, #F0F9FF var(--ktd-tint, 100%), var(--ktd-panel, #fff))',
                       borderRadius: '8px',
                       display: 'flex',
                       alignItems: 'center',
@@ -2335,14 +2335,14 @@ const EventCreate = () => {
                       <div style={{
                         fontSize: '13px',
                         fontWeight: '600',
-                        color: '#333',
+                        color: 'var(--ktd-ink, #333)',
                         marginBottom: '4px'
                       }}>
                         No Tickets
                       </div>
                       <div style={{
                         fontSize: '11px',
-                        color: '#666',
+                        color: 'var(--ktd-ink-soft, #666)',
                         lineHeight: '1.4'
                       }}>
                         Entry to event with no ticketing required
@@ -2423,7 +2423,7 @@ const EventCreate = () => {
                           style={{
                             width: '20px',
                             height: '20px',
-                            background: 'white',
+                            background: 'var(--ktd-panel, white)',
                             borderRadius: '50%',
                             cursor: 'pointer',
                             boxShadow: '0px 0px 0px 4px #98A2B324',
@@ -2447,7 +2447,7 @@ const EventCreate = () => {
                             }
                             style={{
                               fontWeight: 800,
-                              color: ticket.error ? 'red' : ticketSelectedIndex === index ? '#00AAD6' : '#514F4F',
+                              color: ticket.error ? 'red' : ticketSelectedIndex === index ? '#00AAD6' : 'var(--ktd-ink-soft, #514F4F)',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
                               whiteSpace: 'nowrap',
@@ -2771,7 +2771,7 @@ const EventCreate = () => {
         {/* Phone Screen */}
         <div style={{
           flex: 1,
-          backgroundColor: '#fff',
+          backgroundColor: 'var(--ktd-panel, #fff)',
           borderRadius: '15px',
           overflow: 'hidden',
           display: 'flex',

@@ -26,8 +26,8 @@ export const printStylesCSS = `
 
   body {
     font-size: 14px;
-    color: #000;
-    background: #fff;
+    color: var(--ktd-ink, #000);
+    background: var(--ktd-panel, #fff);
   }
 
   h1 {
@@ -55,8 +55,8 @@ export const printStylesCSS = `
   }
 
   * {
-    color: #000 !important;
-    background: #fff !important;
+    color: var(--ktd-ink, #000) !important;
+    background: var(--ktd-panel, #fff) !important;
   }
 
   .crypto-hash {
@@ -74,8 +74,8 @@ export const reportContainerSx = {
   maxWidth: '1100px',
   margin: '0 auto',
   padding: '32px 40px',
-  backgroundColor: '#fff',
-  color: '#000',
+  backgroundColor: 'var(--ktd-panel, #fff)',
+  color: 'var(--ktd-ink, #000)',
   fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
   fontSize: '14px',
   lineHeight: 1.6,
@@ -89,7 +89,7 @@ export const reportContainerSx = {
 export const sectionSx = {
   marginBottom: '32px',
   paddingBottom: '24px',
-  borderBottom: '1px solid #e0e0e0',
+  borderBottom: '1px solid var(--ktd-line, #e0e0e0)',
   '&:last-of-type': {
     borderBottom: 'none',
   },
@@ -99,7 +99,7 @@ export const sectionSx = {
 export const sectionHeadingSx = {
   fontSize: '20px',
   fontWeight: 700,
-  color: '#000',
+  color: 'var(--ktd-ink, #000)',
   marginBottom: '16px',
   textTransform: 'uppercase',
   letterSpacing: '0.5px',
@@ -109,7 +109,7 @@ export const sectionHeadingSx = {
 export const reportTitleSx = {
   fontSize: '24px',
   fontWeight: 700,
-  color: '#000',
+  color: 'var(--ktd-ink, #000)',
   marginBottom: '8px',
 };
 
@@ -117,14 +117,14 @@ export const reportTitleSx = {
 export const reportSubtitleSx = {
   fontSize: '16px',
   fontWeight: 400,
-  color: '#333',
+  color: 'var(--ktd-ink, #333)',
   marginBottom: '24px',
 };
 
 /** Body text — 14px minimum */
 export const bodyTextSx = {
   fontSize: '14px',
-  color: '#000',
+  color: 'var(--ktd-ink, #000)',
   lineHeight: 1.6,
 };
 
@@ -132,7 +132,7 @@ export const bodyTextSx = {
 export const labelSx = {
   fontSize: '14px',
   fontWeight: 600,
-  color: '#333',
+  color: 'var(--ktd-ink, #333)',
   minWidth: '180px',
   display: 'inline-block',
 };
@@ -141,7 +141,7 @@ export const labelSx = {
 export const valueSx = {
   fontSize: '14px',
   fontWeight: 400,
-  color: '#000',
+  color: 'var(--ktd-ink, #000)',
 };
 
 /** Key-value row container */
@@ -156,7 +156,7 @@ export const fieldRowSx = {
 /** Table container styles */
 export const tableContainerSx = {
   marginTop: '16px',
-  border: '1px solid #e0e0e0',
+  border: '1px solid var(--ktd-line, #e0e0e0)',
   borderRadius: '4px',
   overflow: 'auto',
 };
@@ -165,8 +165,8 @@ export const tableContainerSx = {
 export const tableHeaderCellSx = {
   fontSize: '13px',
   fontWeight: 700,
-  color: '#000',
-  backgroundColor: '#f5f5f5',
+  color: 'var(--ktd-ink, #000)',
+  backgroundColor: 'var(--ktd-bg, #f5f5f5)',
   borderBottom: '2px solid #000',
   whiteSpace: 'nowrap',
   padding: '10px 12px',
@@ -175,8 +175,8 @@ export const tableHeaderCellSx = {
 /** Table body cell */
 export const tableCellSx = {
   fontSize: '14px',
-  color: '#000',
-  borderBottom: '1px solid #e0e0e0',
+  color: 'var(--ktd-ink, #000)',
+  borderBottom: '1px solid var(--ktd-line, #e0e0e0)',
   padding: '8px 12px',
 };
 
@@ -185,17 +185,17 @@ export const cryptoHashSx = {
   fontFamily: 'monospace',
   fontSize: '13px',
   wordBreak: 'break-all',
-  color: '#000',
-  backgroundColor: '#f9f9f9',
+  color: 'var(--ktd-ink, #000)',
+  backgroundColor: 'var(--ktd-bg, #f9f9f9)',
   padding: '8px 12px',
   borderRadius: '4px',
-  border: '1px solid #e0e0e0',
+  border: '1px solid var(--ktd-line, #e0e0e0)',
 };
 
 /** Attestation statement list item */
 export const attestationItemSx = {
   fontSize: '14px',
-  color: '#000',
+  color: 'var(--ktd-ink, #000)',
   marginBottom: '12px',
   paddingLeft: '16px',
   borderLeft: '3px solid #333',
@@ -209,7 +209,7 @@ export const headerActionsSx = {
   justifyContent: 'space-between',
   marginBottom: '24px',
   paddingBottom: '16px',
-  borderBottom: '1px solid #e0e0e0',
+  borderBottom: '1px solid var(--ktd-line, #e0e0e0)',
 };
 
 /** Back navigation button area */
@@ -230,7 +230,7 @@ export const actionButtonsSx = {
 export const summaryCountSx = {
   fontSize: '14px',
   fontWeight: 600,
-  color: '#333',
+  color: 'var(--ktd-ink, #333)',
   marginBottom: '8px',
 };
 
@@ -239,7 +239,7 @@ export const timelineEntrySx = {
   display: 'flex',
   gap: '16px',
   padding: '12px 0',
-  borderBottom: '1px solid #f0f0f0',
+  borderBottom: '1px solid var(--ktd-line, #f0f0f0)',
   '&:last-of-type': {
     borderBottom: 'none',
   },
@@ -249,7 +249,7 @@ export const timelineEntrySx = {
 export const timelineTimestampSx = {
   fontSize: '13px',
   fontFamily: 'monospace',
-  color: '#555',
+  color: 'var(--ktd-ink-soft, #555)',
   minWidth: '180px',
   flexShrink: 0,
 };
@@ -257,14 +257,14 @@ export const timelineTimestampSx = {
 /** Timeline event description */
 export const timelineDescriptionSx = {
   fontSize: '14px',
-  color: '#000',
+  color: 'var(--ktd-ink, #000)',
   flex: 1,
 };
 
 /** "Not Provided" fallback text */
 export const notProvidedSx = {
   fontSize: '14px',
-  color: '#666',
+  color: 'var(--ktd-ink-soft, #666)',
   fontStyle: 'italic',
 };
 
@@ -273,10 +273,10 @@ export const integrityHashSx = {
   fontFamily: 'monospace',
   fontSize: '12px',
   wordBreak: 'break-all',
-  color: '#000',
-  backgroundColor: '#f5f5f5',
+  color: 'var(--ktd-ink, #000)',
+  backgroundColor: 'var(--ktd-bg, #f5f5f5)',
   padding: '12px 16px',
   borderRadius: '4px',
-  border: '1px solid #ddd',
+  border: '1px solid var(--ktd-line, #ddd)',
   marginTop: '16px',
 };

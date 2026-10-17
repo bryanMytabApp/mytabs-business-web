@@ -141,7 +141,7 @@ const PrizeTierEditor = memo(({ tier, idx, count, errors, onUpdate, onDelete }) 
   return (
     <Box
       data-testid={`prize-tier-${idx}`}
-      sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+      sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
@@ -327,7 +327,7 @@ const InstantWinConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Prize Pool ({form.prizePool.length}/{LIMITS.MAX_TIERS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Add one tier per prize. Each tier sets how many prizes are available and the chance a play
         wins that tier.
       </Typography>
@@ -354,17 +354,17 @@ const InstantWinConfig = () => {
           mb: 2,
           p: 1.5,
           borderRadius: 2,
-          background: totalExceeds ? "#FEF2F2" : "#F8F9FA",
+          background: totalExceeds ? "color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-bg, #F8F9FA)",
           border: `1px solid ${totalExceeds ? "#FCA5A5" : "#E5E7EB"}`,
         }}
       >
-        <Typography sx={{ fontSize: 13, fontWeight: 700, color: "#374151" }}>
+        <Typography sx={{ fontSize: 13, fontWeight: 700, color: "var(--ktd-ink, #374151)" }}>
           Total win probability: {total.toFixed(4)}
         </Typography>
         {totalExceeds && (
           <Typography
             data-testid="total-win-probability-warning"
-            sx={{ fontSize: 12, color: "#DC2626", mt: 0.5 }}
+            sx={{ fontSize: 12, color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)", mt: 0.5 }}
           >
             The combined win probabilities exceed 1. Lower a tier so the total is 1 or less.
           </Typography>
@@ -400,7 +400,7 @@ const InstantWinConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Rules &amp; Review
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Set how many times each attendee can play and the message shown when a play does not win.
       </Typography>
 
@@ -445,19 +445,19 @@ const InstantWinConfig = () => {
       />
 
       {/* Review summary */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
         <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>
           {form.prizePool.length} prize tier{form.prizePool.length === 1 ? "" : "s"}
         </Typography>
         {form.prizePool.map((tier, idx) => (
-          <Typography key={tier.id} sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+          <Typography key={tier.id} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
             {idx + 1}. {tier.prizeLabel || `Tier ${idx + 1}`}{" "}
-            <Typography component="span" sx={{ fontSize: 12, color: "#6B7280" }}>
+            <Typography component="span" sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
               (qty {tier.prizeQuantity || 0} · p {Number(tier.winProbability) || 0})
             </Typography>
           </Typography>
         ))}
-        <Typography sx={{ fontSize: 12, color: "#6B7280", mt: 1 }}>
+        <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mt: 1 }}>
           Total win probability: {total.toFixed(4)}
         </Typography>
       </Box>

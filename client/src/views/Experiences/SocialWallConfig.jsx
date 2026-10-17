@@ -220,7 +220,7 @@ const KeywordRow = memo(({ index, value, error, onChange, onRemove }) => (
       aria-label={`Remove keyword ${index + 1}`}
       data-testid={`keyword-remove-${index}`}
       onClick={() => onRemove(index)}
-      sx={{ mt: 0.5, color: "#6B7280" }}
+      sx={{ mt: 0.5, color: "var(--ktd-ink-soft, #6B7280)" }}
     >
       <DeleteOutlineIcon fontSize="small" />
     </IconButton>
@@ -402,7 +402,7 @@ const SocialWallConfig = () => {
         <Typography variant="h6" sx={{ mb: 0.5 }}>
           Window & Moderation
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
           Set when attendees may post to the wall, and choose how posts are moderated before
           appearing in the feed.
         </Typography>
@@ -418,7 +418,7 @@ const SocialWallConfig = () => {
 
         <Box
           data-testid="window-editor-postWindow"
-          sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+          sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
         >
           <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13, mb: 1.5 }}>
             Post Window
@@ -457,7 +457,7 @@ const SocialWallConfig = () => {
           </Box>
         </Box>
 
-        <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+        <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
           <FormControl
             component="fieldset"
             error={!!errors["moderationMode"]}
@@ -504,7 +504,7 @@ const SocialWallConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Content Rules & Media
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Cap how often attendees may post and how long posts can be, filter unwanted keywords, and
         decide whether photos are allowed and how the feed is ordered.
       </Typography>
@@ -576,13 +576,13 @@ const SocialWallConfig = () => {
       {/* Keyword filter — add/remove rows, each in a memoized KeywordRow. */}
       <Box
         data-testid="keyword-filter"
-        sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}
+        sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}
       >
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13, mb: 1.5 }}>
           Keyword filter
         </Typography>
         {form.keywordFilter.keywords.length === 0 && (
-          <Typography sx={{ fontSize: 12, color: "#9CA3AF", mb: 1 }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mb: 1 }}>
             No keywords. Add terms to filter matching posts.
           </Typography>
         )}
@@ -610,7 +610,7 @@ const SocialWallConfig = () => {
       </Box>
 
       {/* Photos toggle + media constraints (hidden/disabled when photos off, Req 12.4). */}
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
         <FormControlLabel
           control={
             <Switch
@@ -702,28 +702,28 @@ const SocialWallConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review & Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Review your social wall configuration, then save it to this experience.
       </Typography>
 
-      <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+      <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Post window: {form.postWindow.start?.format?.("MMM D, YYYY h:mm A") || "—"} →{" "}
           {form.postWindow.end?.format?.("MMM D, YYYY h:mm A") || "—"}
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Moderation: {form.moderationMode}
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Feed sort: {form.feedSortMode}
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Limits: up to {form.postRateLimit} post(s) / 60s · {form.textLengthLimit} char(s) per post
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151", mb: 0.5 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)", mb: 0.5 }}>
           Keywords: {form.keywordFilter.keywords.filter((k) => k && k.trim()).join(", ") || "none"}
         </Typography>
-        <Typography sx={{ fontSize: 13, color: "#374151" }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
           Photos:{" "}
           {form.allowPhotos
             ? `allowed · ${allowedFileTypes.join(", ") || "—"} · up to ${Number(

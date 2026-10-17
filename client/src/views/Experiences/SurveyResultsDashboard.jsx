@@ -32,17 +32,17 @@ const ChoicePanel = React.memo(({ aggregate }) => {
         return (
           <Box key={opt.id} sx={{ mb: 1.25 }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>
+              <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
                 {opt.label}
               </Typography>
               <Typography
-                sx={{ fontSize: 13, color: "#6B7280" }}
+                sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}
                 data-testid={`opt-stat-${aggregate.questionId}-${opt.id}`}
               >
                 {count} · {pct}%
               </Typography>
             </Box>
-            <Box sx={{ height: 8, borderRadius: 4, background: "#F3F4F6", overflow: "hidden" }}>
+            <Box sx={{ height: 8, borderRadius: 4, background: "var(--ktd-bg, #F3F4F6)", overflow: "hidden" }}>
               <Box
                 data-testid={`opt-bar-${aggregate.questionId}-${opt.id}`}
                 sx={{
@@ -59,7 +59,7 @@ const ChoicePanel = React.memo(({ aggregate }) => {
       })}
       {answerCount === 0 && (
         <Typography
-          sx={{ fontSize: 12, color: "#9CA3AF", mt: 1 }}
+          sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 1 }}
           data-testid={`zero-${aggregate.questionId}`}
         >
           No responses yet
@@ -88,11 +88,11 @@ const RatingPanel = React.memo(({ aggregate }) => {
   return (
     <>
       <Box sx={{ mb: 2 }}>
-        <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 600 }}>
+        <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 600 }}>
           AVERAGE RATING
         </Typography>
         <Typography
-          sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}
+          sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}
           data-testid={`avg-${aggregate.questionId}`}
         >
           {aggregate?.average ?? 0}
@@ -104,15 +104,15 @@ const RatingPanel = React.memo(({ aggregate }) => {
           const pct = (b.count / maxCount) * 100;
           return (
             <Box key={b.value} sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.75 }}>
-              <Typography sx={{ fontSize: 12, color: "#6B7280", width: 20 }}>{b.value}</Typography>
-              <Box sx={{ flex: 1, height: 8, borderRadius: 4, background: "#F3F4F6", overflow: "hidden" }}>
+              <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", width: 20 }}>{b.value}</Typography>
+              <Box sx={{ flex: 1, height: 8, borderRadius: 4, background: "var(--ktd-bg, #F3F4F6)", overflow: "hidden" }}>
                 <Box
                   data-testid={`dist-bar-${aggregate.questionId}-${b.value}`}
                   sx={{ height: "100%", width: `${pct}%`, background: ACCENT, borderRadius: 4 }}
                 />
               </Box>
               <Typography
-                sx={{ fontSize: 12, color: "#6B7280", width: 28, textAlign: "right" }}
+                sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", width: 28, textAlign: "right" }}
                 data-testid={`dist-count-${aggregate.questionId}-${b.value}`}
               >
                 {b.count}
@@ -124,7 +124,7 @@ const RatingPanel = React.memo(({ aggregate }) => {
 
       {answerCount === 0 && (
         <Typography
-          sx={{ fontSize: 12, color: "#9CA3AF", mt: 1 }}
+          sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 1 }}
           data-testid={`zero-${aggregate.questionId}`}
         >
           No responses yet
@@ -146,7 +146,7 @@ const FreeTextPanel = React.memo(({ aggregate }) => {
   if (texts.length === 0) {
     return (
       <Typography
-        sx={{ fontSize: 13, color: "#9CA3AF" }}
+        sx={{ fontSize: 13, color: "var(--ktd-ink-mute, #9CA3AF)" }}
         data-testid={`zero-${aggregate.questionId}`}
       >
         No responses yet
@@ -160,9 +160,9 @@ const FreeTextPanel = React.memo(({ aggregate }) => {
         <Box
           key={i}
           data-testid={`text-${aggregate.questionId}-${i}`}
-          sx={{ p: 1.25, mb: 1, borderRadius: 2, background: "#F8F9FA", border: "1px solid #F0F0F0" }}
+          sx={{ p: 1.25, mb: 1, borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)", border: "1px solid var(--ktd-line, #F0F0F0)" }}
         >
-          <Typography sx={{ fontSize: 13, color: "#374151" }}>{text}</Typography>
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>{text}</Typography>
         </Box>
       ))}
     </Box>
@@ -183,14 +183,14 @@ const QuestionPanel = React.memo(({ aggregate }) => {
       elevation={0}
       data-testid={`question-panel-${aggregate.questionId}`}
       data-type={type}
-      sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+      sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
     >
       <CardContent sx={{ p: 3 }}>
         <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 1.5, mb: 2 }}>
-          <Typography sx={{ fontWeight: 700, fontSize: 15, color: "#1D1B20", flex: 1 }}>
+          <Typography sx={{ fontWeight: 700, fontSize: 15, color: "var(--ktd-ink, #1D1B20)", flex: 1 }}>
             {aggregate?.prompt || aggregate?.questionId}
           </Typography>
-          <Typography sx={{ fontSize: 12, color: "#9CA3AF" }} data-testid={`answer-count-${aggregate.questionId}`}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)" }} data-testid={`answer-count-${aggregate.questionId}`}>
             {aggregate?.answerCount || 0} responses
           </Typography>
         </Box>
@@ -318,7 +318,7 @@ const SurveyResultsDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 800, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }} data-testid="survey-title">
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }} data-testid="survey-title">
           {title}
         </Typography>
         <Chip
@@ -326,8 +326,8 @@ const SurveyResultsDashboard = () => {
           size="small"
           data-testid="availability-chip"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#E8F5E9",
-            color: isClosed ? "#DC2626" : "#2E7D32",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -336,7 +336,7 @@ const SurveyResultsDashboard = () => {
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, mb: 3, flexWrap: "wrap" }}>
-        <Typography sx={{ color: "#374151", fontSize: 15 }} data-testid="total-responses">
+        <Typography sx={{ color: "var(--ktd-ink, #374151)", fontSize: 15 }} data-testid="total-responses">
           {totalResponses} total response{totalResponses === 1 ? "" : "s"}
         </Typography>
         <Button
@@ -363,7 +363,7 @@ const SurveyResultsDashboard = () => {
       )}
 
       {questions.length === 0 ? (
-        <Typography sx={{ color: "#9CA3AF", fontSize: 14, textAlign: "center", py: 6 }}>
+        <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, textAlign: "center", py: 6 }}>
           No questions configured yet.
         </Typography>
       ) : (

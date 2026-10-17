@@ -33,7 +33,7 @@ describe("ReportHeader", () => {
   it("renders without crashing", () => {
     renderHeader();
     expect(screen.getByLabelText("Back to Drawing History")).toBeInTheDocument();
-    expect(screen.getByText("Print / Save as PDF")).toBeInTheDocument();
+    expect(screen.getByText("Download PDF")).toBeInTheDocument();
     expect(screen.getByText("Export Data (JSON)")).toBeInTheDocument();
   });
 
@@ -45,10 +45,10 @@ describe("ReportHeader", () => {
     );
   });
 
-  it("calls onPrint when Print button is clicked", () => {
+  it("calls onPrint when the Download PDF button is clicked", () => {
     const onPrint = jest.fn();
     renderHeader({ onPrint });
-    fireEvent.click(screen.getByText("Print / Save as PDF"));
+    fireEvent.click(screen.getByText("Download PDF"));
     expect(onPrint).toHaveBeenCalledTimes(1);
   });
 

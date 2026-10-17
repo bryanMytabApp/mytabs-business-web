@@ -73,7 +73,7 @@ const SubscriptionItem = ({isSelected, price, plan, benefits, onClick, bottomTex
           <div style={{}}>
             <div className='unselected-subscription-item-title'>
               ${price}
-              <span style={{color: "#929191", fontSize: "20px"}}>/month</span>
+              <span style={{color: "var(--ktd-ink-mute, #929191)", fontSize: "20px"}}>/month</span>
             </div>
             <div className='unselected-subscription-item-subtitle'>{plan}</div>
             <div className='unselected-subscription-list'></div>
@@ -90,7 +90,7 @@ const SubscriptionItem = ({isSelected, price, plan, benefits, onClick, bottomTex
                     alt='checkmark'
                   />
                 </div>
-                <div style={{fontFamily: "Outfit", color: "#929191", fontSize: "16px"}}>{el}</div>
+                <div style={{fontFamily: "Outfit", color: "var(--ktd-ink-mute, #929191)", fontSize: "16px"}}>{el}</div>
               </span>
             ))}
           </div>
@@ -113,7 +113,7 @@ const SubscriptionItem = ({isSelected, price, plan, benefits, onClick, bottomTex
             style={{
               fontFamily: "Outfit",
               fontSize: "10px",
-              color: "#767979",
+              color: "var(--ktd-ink-soft, #767979)",
               width: "92%",
               textAlign: "center",
               display: "flex",

@@ -110,11 +110,12 @@ describe("EventMembers", () => {
     // Check column headers
     expect(screen.getByText("Email")).toBeInTheDocument();
     expect(screen.getByText("Name")).toBeInTheDocument();
-    expect(screen.getByText("Role")).toBeInTheDocument();
     expect(screen.getByText("Delivery")).toBeInTheDocument();
     expect(screen.getByText("Redemption")).toBeInTheDocument();
     expect(screen.getByText("Code")).toBeInTheDocument();
     expect(screen.getByText("Actions")).toBeInTheDocument();
+    // The Role column was removed from the members table.
+    expect(screen.queryByText("Role")).not.toBeInTheDocument();
   });
 
   it("renders failed and invalidated status badges correctly", async () => {

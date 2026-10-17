@@ -234,25 +234,25 @@ const CreateOrganization = () => {
           </div>
         </div>
         {requestData.fromRequest && (
-          <div style={{ padding: '12px 16px', background: '#E8F5E9', borderRadius: 8, marginBottom: 16, fontSize: 14, fontFamily: 'Outfit' }}>
+          <div style={{ padding: '12px 16px', background: 'color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))', borderRadius: 8, marginBottom: 16, fontSize: 14, fontFamily: 'Outfit' }}>
             <strong>📋 From approved request:</strong> {requestData.businessName} — {requestData.email}
-            {requestData.message && <span style={{ color: '#666', marginLeft: 8 }}>({requestData.message.split('\n')[0]})</span>}
+            {requestData.message && <span style={{ color: 'var(--ktd-ink-soft, #666)', marginLeft: 8 }}>({requestData.message.split('\n')[0]})</span>}
           </div>
         )}
         <div style={{ display: "flex", gap: 8, marginBottom: 20, paddingLeft: 4, alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             <div style={{ width: 28, height: 28, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "#F09925", color: "#fff", fontFamily: "Outfit", fontSize: 13, fontWeight: 600 }}>1</div>
-            <div style={{ width: 40, height: 2, background: step >= 1 ? "#F09925" : "#E0E0E0" }} />
-            <div style={{ width: 28, height: 28, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: step >= 1 ? "#F09925" : "#E0E0E0", color: "#fff", fontFamily: "Outfit", fontSize: 13, fontWeight: 600 }}>2</div>
+            <div style={{ width: 40, height: 2, background: step >= 1 ? "#F09925" : "var(--ktd-raised, #E0E0E0)" }} />
+            <div style={{ width: 28, height: 28, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: step >= 1 ? "#F09925" : "var(--ktd-raised, #E0E0E0)", color: "#fff", fontFamily: "Outfit", fontSize: 13, fontWeight: 600 }}>2</div>
           </div>
           {step === 1 && (
-            <div style={{ display: "flex", gap: 0, border: "1px solid #d5d5d5", borderRadius: 8, overflow: "hidden" }}>
+            <div style={{ display: "flex", gap: 0, border: "1px solid var(--ktd-line, #d5d5d5)", borderRadius: 8, overflow: "hidden" }}>
               {INTERVAL_ORDER.map((int) => (
                 <button key={int} type="button" onClick={() => { setSelectedInterval(int); if (isCustom && customAmount < 3) setCustomAmount(2); }} style={{
                   padding: "8px 20px", fontFamily: "Outfit", fontSize: 13, fontWeight: 500, cursor: "pointer",
-                  border: "none", borderRight: int !== "yearly" ? "1px solid #d5d5d5" : "none",
-                  background: selectedInterval === int ? "#F09925" : "#fff",
-                  color: selectedInterval === int ? "#fff" : "#666", transition: "all 0.15s",
+                  border: "none", borderRight: int !== "yearly" ? "1px solid var(--ktd-line, #d5d5d5)" : "none",
+                  background: selectedInterval === int ? "#F09925" : "var(--ktd-panel, #fff)",
+                  color: selectedInterval === int ? "#fff" : "var(--ktd-ink-soft, #666)", transition: "all 0.15s",
                 }}>{INTERVAL_LABELS[int]}</button>
               ))}
             </div>
@@ -262,7 +262,7 @@ const CreateOrganization = () => {
           <div className={styles.twoCol}>
             <div className={styles.leftCol}>
               <div className={styles.searchContainer}>
-                <SearchIcon fontSize="small" sx={{ color: "#8F8F8F" }} />
+                <SearchIcon fontSize="small" sx={{ color: "var(--ktd-ink-mute, #8F8F8F)" }} />
                 <input className={styles.searchInput} placeholder="Search businesses by name, city, or ID..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
               </div>
               <div className={styles.list}>
@@ -309,7 +309,7 @@ const CreateOrganization = () => {
               {plansLoading ? (
                 <div style={{ padding: "40px 0", textAlign: "center" }}><MTBLoading /></div>
               ) : tierNames.length === 0 ? (
-                <div style={{ padding: "40px 0", textAlign: "center", fontFamily: "Outfit", color: "#71727A" }}>No subscription plans available.</div>
+                <div style={{ padding: "40px 0", textAlign: "center", fontFamily: "Outfit", color: "var(--ktd-ink-soft, #71727A)" }}>No subscription plans available.</div>
               ) : (
                 <>
                   {/* Plan cards */}
@@ -323,38 +323,38 @@ const CreateOrganization = () => {
                       return (
                         <div key={tierName} onClick={() => { setSelectedPlanLevel(tierName); setIsCustom(false); }} style={{
                           padding: "16px",
-                          border: isSelected ? "2px solid #F09925" : "1.5px solid #E0E0E0",
-                          borderRadius: 12, background: isSelected ? "#FFF8F0" : "#fff",
+                          border: isSelected ? "2px solid #F09925" : "1.5px solid var(--ktd-line, #E0E0E0)",
+                          borderRadius: 12, background: isSelected ? "color-mix(in srgb, #FFF8F0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
                           cursor: "pointer", transition: "all 0.15s", position: "relative",
                         }}>
                           {isSelected && <CheckCircleIcon sx={{ position: "absolute", top: 10, right: 10, color: "#F09925", fontSize: 20 }} />}
-                          <div style={{ fontFamily: "Outfit", fontSize: 14, fontWeight: 700, color: "#1a1a1a", marginBottom: 4 }}>{tierName}</div>
-                          <div style={{ fontFamily: "Outfit", fontSize: 24, fontWeight: 700, color: "#1a1a1a", marginBottom: 2 }}>
+                          <div style={{ fontFamily: "Outfit", fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1a1a1a)", marginBottom: 4 }}>{tierName}</div>
+                          <div style={{ fontFamily: "Outfit", fontSize: 24, fontWeight: 700, color: "var(--ktd-ink, #1a1a1a)", marginBottom: 2 }}>
                             {dollars ? ("$" + dollars) : "\u2014"}
-                            <span style={{ fontSize: 12, fontWeight: 400, color: "#71727A" }}>{" " + INTERVAL_SUFFIX[selectedInterval]}</span>
+                            <span style={{ fontSize: 12, fontWeight: 400, color: "var(--ktd-ink-soft, #71727A)" }}>{" " + INTERVAL_SUFFIX[selectedInterval]}</span>
                           </div>
                           {dollars && selectedInterval !== "monthly" && (
-                            <div style={{ fontFamily: "Outfit", fontSize: 11, color: "#71727A", marginBottom: 6 }}>
+                            <div style={{ fontFamily: "Outfit", fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", marginBottom: 6 }}>
                               {"$" + formatDollars(planForInterval.amount / (selectedInterval === "quarterly" ? 3 : 12)) + "/month"}
                             </div>
                           )}
-                          <div style={{ borderTop: "1px solid #eee", paddingTop: 8, marginTop: 6 }}>
+                          <div style={{ borderTop: "1px solid var(--ktd-line, #eee)", paddingTop: 8, marginTop: 6 }}>
                             {benefits.map((b, i) => (
                               <div key={i} style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 4 }}>
                                 <span style={{ color: "#00AAD6", fontSize: 12, fontWeight: 700 }}>{"\u2713"}</span>
-                                <span style={{ fontFamily: "Outfit", fontSize: 11, color: "#555" }}>{b}</span>
+                                <span style={{ fontFamily: "Outfit", fontSize: 11, color: "var(--ktd-ink-soft, #555)" }}>{b}</span>
                               </div>
                             ))}
                           </div>
-                          <div style={{ borderTop: "1px solid #eee", paddingTop: 8, marginTop: 8 }}>
-                            <div style={{ fontFamily: "Outfit", fontSize: 10, fontWeight: 600, color: "#71727A", marginBottom: 3 }}>All pricing:</div>
+                          <div style={{ borderTop: "1px solid var(--ktd-line, #eee)", paddingTop: 8, marginTop: 8 }}>
+                            <div style={{ fontFamily: "Outfit", fontSize: 10, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", marginBottom: 3 }}>All pricing:</div>
                             {INTERVAL_ORDER.map((int) => {
                               const p = tierPlans[int];
                               const pDollars = p ? formatDollars(p.amount) : null;
                               if (!pDollars) return null;
                               const isCurrent = int === selectedInterval;
                               return (
-                                <div key={int} style={{ fontFamily: "Outfit", fontSize: 10, color: isCurrent ? "#F09925" : "#888", fontWeight: isCurrent ? 600 : 400, marginBottom: 1 }}>
+                                <div key={int} style={{ fontFamily: "Outfit", fontSize: 10, color: isCurrent ? "#F09925" : "var(--ktd-ink-mute, #888)", fontWeight: isCurrent ? 600 : 400, marginBottom: 1 }}>
                                   {INTERVAL_LABELS[int]}: ${pDollars} USD
                                 </div>
                               );
@@ -366,18 +366,18 @@ const CreateOrganization = () => {
                     {/* Custom amount card */}
                     <div onClick={() => { if (!isCustom) { setIsCustom(true); setSelectedPlanLevel(null); if (!customAmount) setCustomAmount(2); } }} style={{
                       padding: "16px",
-                      border: isCustom ? "2px solid #F09925" : "1.5px solid #E0E0E0",
-                      borderRadius: 12, background: isCustom ? "#FFF8F0" : "#fff",
+                      border: isCustom ? "2px solid #F09925" : "1.5px solid var(--ktd-line, #E0E0E0)",
+                      borderRadius: 12, background: isCustom ? "color-mix(in srgb, #FFF8F0 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "var(--ktd-panel, #fff)",
                       cursor: "pointer", transition: "all 0.15s", position: "relative",
                     }}>
                       {isCustom && <CheckCircleIcon sx={{ position: "absolute", top: 10, right: 10, color: "#F09925", fontSize: 20 }} />}
-                      <div style={{ fontFamily: "Outfit", fontSize: 14, fontWeight: 700, color: "#1a1a1a", marginBottom: 4 }}>Custom</div>
-                      <div style={{ fontFamily: "Outfit", fontSize: 24, fontWeight: 700, color: "#1a1a1a", marginBottom: 2 }}>
+                      <div style={{ fontFamily: "Outfit", fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1a1a1a)", marginBottom: 4 }}>Custom</div>
+                      <div style={{ fontFamily: "Outfit", fontSize: 24, fontWeight: 700, color: "var(--ktd-ink, #1a1a1a)", marginBottom: 2 }}>
                         {isCustom ? (() => { const bundle = Math.floor((customAmount - 1) / 10); const discount = 1 - (bundle * 0.0025); const perBiz = 50 * discount; const monthly = customAmount * perBiz; const total = selectedInterval === "yearly" ? monthly * 12 : selectedInterval === "quarterly" ? monthly * 3 : monthly; return "$" + total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}); })() : "\u2014"}
-                        <span style={{ fontSize: 12, fontWeight: 400, color: "#71727A" }}>{" " + INTERVAL_SUFFIX[selectedInterval]}</span>
+                        <span style={{ fontSize: 12, fontWeight: 400, color: "var(--ktd-ink-soft, #71727A)" }}>{" " + INTERVAL_SUFFIX[selectedInterval]}</span>
                       </div>
                       {isCustom && selectedInterval !== "monthly" && (
-                        <div style={{ fontFamily: "Outfit", fontSize: 11, color: "#71727A", marginBottom: 6 }}>
+                        <div style={{ fontFamily: "Outfit", fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", marginBottom: 6 }}>
                           {"$" + (() => { const bundle = Math.floor((customAmount - 1) / 10); const discount = 1 - (bundle * 0.0025); return (customAmount * 50 * discount).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}); })() + "/month"}
                         </div>
                       )}
@@ -388,14 +388,14 @@ const CreateOrganization = () => {
                           <input type="range" min={2} max={250} step={1} value={customAmount || 3} onChange={(e) => setCustomAmount(Number(e.target.value))} style={{
                             width: "100%", accentColor: "#F09925", height: 6, cursor: "pointer",
                           }} />
-                          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "Outfit", fontSize: 10, color: "#888", marginTop: 2 }}>
+                          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "Outfit", fontSize: 10, color: "var(--ktd-ink-mute, #888)", marginTop: 2 }}>
                             <span>2</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span>
                           </div>
                         </div>
                       )}
 
                       {/* Checkmarks */}
-                      <div style={{ borderTop: "1px solid #eee", paddingTop: 8, marginTop: 6 }}>
+                      <div style={{ borderTop: "1px solid var(--ktd-line, #eee)", paddingTop: 8, marginTop: 6 }}>
                         {[
                           isCustom ? customAmount + " businesses" : "3+ businesses",
                           isCustom ? Math.min(Math.max(customAmount, 26), 250) + " active events" : "26+ active events",
@@ -405,15 +405,15 @@ const CreateOrganization = () => {
                         ].map((b, i) => (
                           <div key={i} style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 4 }}>
                             <span style={{ color: "#00AAD6", fontSize: 12, fontWeight: 700 }}>{"\u2713"}</span>
-                            <span style={{ fontFamily: "Outfit", fontSize: 11, color: "#555" }}>{b}</span>
+                            <span style={{ fontFamily: "Outfit", fontSize: 11, color: "var(--ktd-ink-soft, #555)" }}>{b}</span>
                           </div>
                         ))}
                       </div>
 
                       {/* All pricing */}
                       {isCustom && (
-                        <div style={{ borderTop: "1px solid #eee", paddingTop: 8, marginTop: 8 }}>
-                          <div style={{ fontFamily: "Outfit", fontSize: 10, fontWeight: 600, color: "#71727A", marginBottom: 3 }}>All pricing:</div>
+                        <div style={{ borderTop: "1px solid var(--ktd-line, #eee)", paddingTop: 8, marginTop: 8 }}>
+                          <div style={{ fontFamily: "Outfit", fontSize: 10, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", marginBottom: 3 }}>All pricing:</div>
                           {INTERVAL_ORDER.map((int) => {
                             const bundle = Math.floor((customAmount - 1) / 10);
                             const discount = 1 - (bundle * 0.0025);
@@ -421,7 +421,7 @@ const CreateOrganization = () => {
                             const total = int === "yearly" ? monthly * 12 : int === "quarterly" ? monthly * 3 : monthly;
                             const isCurrent = int === selectedInterval;
                             return (
-                              <div key={int} style={{ fontFamily: "Outfit", fontSize: 10, color: isCurrent ? "#F09925" : "#888", fontWeight: isCurrent ? 600 : 400, marginBottom: 1 }}>
+                              <div key={int} style={{ fontFamily: "Outfit", fontSize: 10, color: isCurrent ? "#F09925" : "var(--ktd-ink-mute, #888)", fontWeight: isCurrent ? 600 : 400, marginBottom: 1 }}>
                                 {INTERVAL_LABELS[int]}: ${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD
                               </div>
                             );
@@ -478,8 +478,8 @@ const CreateOrganization = () => {
                   {isSubmitting ? "Creating..." : selectedBusiness?.accountType === 'organization' ? "Upgrade Organization" : "Create Organization"}
                 </button>
                 <button onClick={() => setStep(0)} style={{
-                  width: "100%", marginTop: 8, padding: "10px 24px", background: "none", color: "#71727A",
-                  border: "1px solid #d5d5d5", borderRadius: 50, fontFamily: "Outfit", fontSize: 15, cursor: "pointer",
+                  width: "100%", marginTop: 8, padding: "10px 24px", background: "none", color: "var(--ktd-ink-soft, #71727A)",
+                  border: "1px solid var(--ktd-line, #d5d5d5)", borderRadius: 50, fontFamily: "Outfit", fontSize: 15, cursor: "pointer",
                 }}>Back</button>
               </div>
             </div>

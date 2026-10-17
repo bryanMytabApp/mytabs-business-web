@@ -159,11 +159,11 @@ const AiAgentBilling = () => {
       <Paper sx={{ p: 3, borderRadius: 2 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
           <AutoAwesomeIcon sx={{ color: "#F09925" }} />
-          <Typography variant="h6" sx={{ fontWeight: 700, color: "#1D1B20" }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
             AI Event Discovery Agents
           </Typography>
         </Box>
-        <Typography sx={{ color: "#71727A", fontSize: 14 }}>
+        <Typography sx={{ color: "var(--ktd-ink-soft, #71727A)", fontSize: 14 }}>
           {cancelled
             ? "Your AI Agent subscription has been cancelled."
             : "No active AI Agent subscription."}
@@ -191,7 +191,7 @@ const AiAgentBilling = () => {
       <Paper sx={{ p: 3, borderRadius: 2, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
           <AutoAwesomeIcon sx={{ color: "#F09925" }} />
-          <Typography variant="h6" sx={{ fontWeight: 700, color: "#1D1B20" }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
             AI Event Discovery Agents
           </Typography>
         </Box>
@@ -208,22 +208,22 @@ const AiAgentBilling = () => {
           }}
         >
           <Box>
-            <Typography sx={{ fontSize: 13, color: "#71727A", fontWeight: 600 }}>
+            <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}>
               Current Plan
             </Typography>
-            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "#1D1B20" }}>
+            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
               {activeTier.name}{" "}
-              <Typography component="span" sx={{ fontSize: 14, color: "#71727A", fontWeight: 500 }}>
+              <Typography component="span" sx={{ fontSize: 14, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 500 }}>
                 — {activeTier.price}
               </Typography>
             </Typography>
           </Box>
           {nextBillingDate && (
             <Box sx={{ textAlign: "right" }}>
-              <Typography sx={{ fontSize: 13, color: "#71727A", fontWeight: 600 }}>
+              <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}>
                 Next Billing Date
               </Typography>
-              <Typography sx={{ fontSize: 15, fontWeight: 600, color: "#1D1B20" }}>
+              <Typography sx={{ fontSize: 15, fontWeight: 600, color: "var(--ktd-ink, #1D1B20)" }}>
                 {nextBillingDate}
               </Typography>
             </Box>
@@ -235,10 +235,10 @@ const AiAgentBilling = () => {
         {/* Usage summary */}
         <Box sx={{ mb: 2 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-            <Typography sx={{ fontSize: 13, color: "#71727A", fontWeight: 600 }}>
+            <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}>
               Token Usage
             </Typography>
-            <Typography sx={{ fontSize: 13, color: "#71727A", fontWeight: 600 }}>
+            <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #71727A)", fontWeight: 600 }}>
               {formatTokens(tokensUsed)} / {activeTier.tokenPoolLabel}
             </Typography>
           </Box>
@@ -248,7 +248,7 @@ const AiAgentBilling = () => {
             sx={{
               height: 8,
               borderRadius: 4,
-              backgroundColor: "#E0E0E0",
+              backgroundColor: "var(--ktd-raised, #E0E0E0)",
               "& .MuiLinearProgress-bar": {
                 borderRadius: 4,
                 background:
@@ -285,7 +285,7 @@ const AiAgentBilling = () => {
         <Paper sx={{ p: 3, borderRadius: 2 }}>
           <Typography
             variant="h6"
-            sx={{ fontWeight: 700, color: "#1D1B20", mb: 2, fontSize: 16 }}
+            sx={{ fontWeight: 700, color: "var(--ktd-ink, #1D1B20)", mb: 2, fontSize: 16 }}
           >
             Invoice History
           </Typography>

@@ -4,6 +4,8 @@ import ErrorPage from "./ErrorPage";
 import ErrorBoundary from "../components/ErrorBoundary";
 import TabsHelp from "../components/TabsHelp/TabsHelp";
 import PageTracker from "../telemetry/PageTracker";
+import CookieBanner from "../theme/CookieBanner";
+import { FloatingThemeToggle } from "../theme/ThemeToggle";
 import { hasValidSession, clearSession, buildLoginUrl } from "../utils/auth/session";
 
 // Help context API. Set DOC_SYNC_HELP_API_URL at build time to override.
@@ -35,12 +37,18 @@ const isHelpDisabledPath = (pathname = "") =>
 // hood so it MUST live inside the RouterProvider tree, which is why it
 // can't go in App.jsx alongside other providers.
 const AppLayout = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const helpEnabled = !isHelpDisabledPath(pathname);
+  // Pages embedded in mytabs.app (ticket checkout ?embed=1, engagement config
+  // ?embedded=true) take their theme from ?theme= and show no site chrome.
+  const params = new URLSearchParams(search);
+  const embedded = params.get("embed") === "1" || params.get("embedded") === "true";
   return (
     <>
       <PageTracker />
       <Outlet />
+      {!embedded && <FloatingThemeToggle />}
+      {!embedded && <CookieBanner />}
       {helpEnabled && (
         <TabsHelp
           apiUrl={HELP_API_URL}
@@ -67,7 +75,7 @@ const PageLoader = () => (
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: '50vh',
-    background: 'linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%)',
+    background: 'var(--ktd-bg, linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%))',
     padding: '24px',
   }}>
     <div style={{
@@ -79,7 +87,7 @@ const PageLoader = () => (
       <div style={{
         width: '40px',
         height: '40px',
-        border: '3px solid #e0e0e0',
+        border: '3px solid var(--ktd-line, #e0e0e0)',
         borderTopColor: '#F09925',
         borderRadius: '50%',
         animation: 'spin 0.8s linear infinite',
@@ -225,6 +233,12 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
+            element: <LazyRoute><Homepage /></LazyRoute>,
+          },
+          {
+            // Alias kept so links shared while the homepage lived here still
+            // work. Static segment, so it ranks ahead of `business/:businessId`.
+            path: "business",
             element: <LazyRoute><Homepage /></LazyRoute>,
           },
           {

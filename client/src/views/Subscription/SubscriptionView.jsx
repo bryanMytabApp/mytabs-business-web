@@ -21,6 +21,7 @@ import {
   baselineLabel,
 } from "../../utils/pricing/pricingCatalog";
 import { clearSession } from "../../utils/auth/session";
+import ThemeToggle from "../../theme/ThemeToggle";
 
 const loadScript = (src) =>
   new Promise((resolve, reject) => {
@@ -365,17 +366,17 @@ const SubscriptionView = () => {
     bootstrap();
   }, [loaded]);
 
-  const dk = "#0d1b35";
-  const md = "#1a3354";
-  const mu = "#2a4a6e";
+  const dk = "var(--ktd-ink, #0d1b35)";
+  const md = "var(--ktd-ink, #1a3354)";
+  const mu = "var(--ktd-ink-soft, #2a4a6e)";
   const sh = "0 1px 6px rgba(0,0,0,0.28)";
 
   return (
-    <div style={{ background: "linear-gradient(135deg, #c8a96e 0%, #a8c4a0 18%, #5bbfbf 38%, #3aaccc 55%, #2196b8 70%, #1a7ab5 85%, #1560a8 100%)", minHeight: "100vh", fontFamily: "'Nunito', sans-serif", overflowX: "hidden", position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 50 }}>
+    <div style={{ background: "var(--ktd-hero-bg, linear-gradient(135deg, #c8a96e 0%, #a8c4a0 18%, #5bbfbf 38%, #3aaccc 55%, #2196b8 70%, #1a7ab5 85%, #1560a8 100%))", minHeight: "100vh", fontFamily: "'Nunito', sans-serif", overflowX: "hidden", position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 50 }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap');
         *{box-sizing:border-box;}
-        .subscription-page-root{background:linear-gradient(135deg, #c8a96e 0%, #a8c4a0 18%, #5bbfbf 38%, #3aaccc 55%, #2196b8 70%, #1a7ab5 85%, #1560a8 100%) !important;}
+        .subscription-page-root{background:var(--ktd-hero-bg, linear-gradient(135deg, #c8a96e 0%, #a8c4a0 18%, #5bbfbf 38%, #3aaccc 55%, #2196b8 70%, #1a7ab5 85%, #1560a8 100%)) !important;}
         .Subscription-view{display:none !important;}
         .plan-card{transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s;transform-style:preserve-3d;}
         .plan-card:hover{transform:translateY(-14px) scale(1.025) !important;}
@@ -383,8 +384,8 @@ const SubscriptionView = () => {
         .orange-btn:hover{transform:scale(1.06);box-shadow:0 14px 44px rgba(249,115,22,.5);}
         .dark-btn{background:linear-gradient(135deg,#0d1b35,#1a3354);color:white;border:none;border-radius:50px;padding:14px 36px;font-size:16px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:'Nunito',sans-serif;}
         .dark-btn:hover{transform:scale(1.06);box-shadow:0 14px 44px rgba(13,27,53,.4);}
-        .ghost-btn{background:rgba(255,255,255,.5);backdrop-filter:blur(12px);color:#0d1b35;border:1.5px solid rgba(13,27,53,.18);border-radius:50px;padding:14px 36px;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Nunito',sans-serif;}
-        .ghost-btn:hover{background:rgba(255,255,255,.78);border-color:rgba(13,27,53,.35);}
+        .ghost-btn{background:var(--ktd-glass, rgba(255,255,255,.5));backdrop-filter:blur(12px);color:var(--ktd-ink, #0d1b35);border:1.5px solid var(--ktd-line, rgba(13,27,53,.18));border-radius:50px;padding:14px 36px;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Nunito',sans-serif;}
+        .ghost-btn:hover{background:var(--ktd-panel, rgba(255,255,255,.78));border-color:var(--ktd-line, rgba(13,27,53,.35));}
         @keyframes gradShift{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
       `}</style>
 
@@ -395,15 +396,18 @@ const SubscriptionView = () => {
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <img src={logo} alt="Tabs" style={{ height: 36 }} />
         </div>
-        <button
-          type="button"
-          data-testid="subscription-logout"
-          onClick={handleBackToLogin}
-          className="ghost-btn"
-          style={{ padding: "10px 22px", fontSize: 14 }}
-        >
-          Log out
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <ThemeToggle />
+          <button
+            type="button"
+            data-testid="subscription-logout"
+            onClick={handleBackToLogin}
+            className="ghost-btn"
+            style={{ padding: "10px 22px", fontSize: 14 }}
+          >
+            Log out
+          </button>
+        </div>
       </nav>
 
       {/* HERO */}
@@ -423,12 +427,12 @@ const SubscriptionView = () => {
         <h1 ref={headlineRef} style={{ opacity: 1, fontSize: "clamp(46px,7vw,96px)", fontWeight: 1000, lineHeight: 0.95, color: dk, marginBottom: 28, maxWidth: 640, textShadow: "0 2px 10px rgba(0,0,0,.18)" }}>
           {isLoggedIn ? (
             hadCanceled ? (
-              <>Welcome<br /><span style={{ background: "linear-gradient(90deg,#0d4a8a,#f97316,#0d4a8a)", backgroundSize: "200%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", animation: "gradShift 5s ease infinite" }}>Back.</span></>
+              <>Welcome<br /><span style={{ background: "var(--ktd-hero-text, linear-gradient(90deg,#0d4a8a,#f97316,#0d4a8a))", backgroundSize: "200%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", animation: "gradShift 5s ease infinite" }}>Back.</span></>
             ) : (
-              <>Choose your<br /><span style={{ background: "linear-gradient(90deg,#0d4a8a,#f97316,#0d4a8a)", backgroundSize: "200%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", animation: "gradShift 5s ease infinite" }}>Plan.</span></>
+              <>Choose your<br /><span style={{ background: "var(--ktd-hero-text, linear-gradient(90deg,#0d4a8a,#f97316,#0d4a8a))", backgroundSize: "200%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", animation: "gradShift 5s ease infinite" }}>Plan.</span></>
             )
           ) : (
-            <>Unlock<br /><span style={{ background: "linear-gradient(90deg,#0d4a8a,#f97316,#0d4a8a)", backgroundSize: "200%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", animation: "gradShift 5s ease infinite" }}>Ad Space.</span></>
+            <>Unlock<br /><span style={{ background: "var(--ktd-hero-text, linear-gradient(90deg,#0d4a8a,#f97316,#0d4a8a))", backgroundSize: "200%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", animation: "gradShift 5s ease infinite" }}>Ad Space.</span></>
           )}
         </h1>
         <p ref={subRef} style={{ opacity: 1, color: md, fontSize: "clamp(15px,1.7vw,19px)", maxWidth: 480, lineHeight: 1.75, marginBottom: 44, fontWeight: 600, textShadow: sh }}>
@@ -462,7 +466,7 @@ const SubscriptionView = () => {
             Pick your power level.
           </h2>
           <p style={{ color: md, fontSize: 16, maxWidth: 460, margin: "0 auto 22px", fontWeight: 600, textShadow: sh }}>Every plan includes everything in the plan below it. Choose monthly or yearly billing.</p>
-          <div data-testid="billing-interval-toggle" role="group" aria-label="Billing interval" style={{ display: "inline-flex", background: "rgba(255,255,255,.5)", border: "1px solid rgba(255,255,255,.7)", borderRadius: 50, padding: 4, gap: 4 }}>
+          <div data-testid="billing-interval-toggle" role="group" aria-label="Billing interval" style={{ display: "inline-flex", background: "var(--ktd-glass, rgba(255,255,255,.5))", border: "1px solid var(--ktd-line, rgba(255,255,255,.7))", borderRadius: 50, padding: 4, gap: 4 }}>
             {[{ id: "monthly", label: "Monthly" }, { id: "yearly", label: "Yearly" }].map((opt) => (
               <button
                 key={opt.id}
@@ -498,7 +502,7 @@ const SubscriptionView = () => {
             const displayPrice = isCurrentPlan ? grandfatheredPrice : plan.price;
             return (
               <div key={plan.id} data-testid={`plan-card-${plan.id}`} ref={el => cardsRef.current[i] = el} className="plan-card" onMouseEnter={() => setHoveredCard(plan.id)} onMouseLeave={() => setHoveredCard(null)}
-                style={{ opacity: 1, position: "relative", borderRadius: 28, overflow: "hidden", background: plan.featured ? "linear-gradient(148deg,#1fb8c8 0%,#0d8fa2 55%,#0a6e80 100%)" : plan.isEnterprise ? "linear-gradient(148deg,#0d1b35 0%,#12294d 55%,#0a1e3c 100%)" : "rgba(255,255,255,0.58)", backdropFilter: "blur(22px)", border: plan.featured || plan.isEnterprise ? "none" : hoveredCard === plan.id ? "1px solid rgba(255,255,255,0.95)" : "1px solid rgba(255,255,255,0.68)", boxShadow: plan.featured ? "0 30px 80px rgba(10,110,128,.42)" : plan.isEnterprise ? "0 30px 80px rgba(13,27,53,.42)" : hoveredCard === plan.id ? "0 22px 64px rgba(0,0,0,.17)" : "0 8px 30px rgba(0,0,0,.1)", marginTop: plan.featured ? -26 : 0, cursor: "pointer" }}>
+                style={{ opacity: 1, position: "relative", borderRadius: 28, overflow: "hidden", background: plan.featured ? "linear-gradient(148deg,#1fb8c8 0%,#0d8fa2 55%,#0a6e80 100%)" : plan.isEnterprise ? "linear-gradient(148deg,#0d1b35 0%,#12294d 55%,#0a1e3c 100%)" : "var(--ktd-glass, rgba(255,255,255,0.58))", backdropFilter: "blur(22px)", border: plan.featured || plan.isEnterprise ? "none" : hoveredCard === plan.id ? "1px solid var(--ktd-line, rgba(255,255,255,0.95))" : "1px solid var(--ktd-line, rgba(255,255,255,0.68))", boxShadow: plan.featured ? "0 30px 80px rgba(10,110,128,.42)" : plan.isEnterprise ? "0 30px 80px rgba(13,27,53,.42)" : hoveredCard === plan.id ? "0 22px 64px rgba(0,0,0,.17)" : "0 8px 30px rgba(0,0,0,.1)", marginTop: plan.featured ? -26 : 0, cursor: "pointer" }}>
                 {plan.featured && (<div style={{ background: "rgba(255,255,255,.17)", padding: "10px 24px", textAlign: "center", fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", color: "white", textTransform: "uppercase" }}>✦ Most Popular</div>)}
                 {isCurrentPlan && (<div style={{ position: "absolute", top: 20, right: 20, background: "#10B981", color: "white", fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", padding: "5px 14px", borderRadius: 20, textTransform: "uppercase" }}>Your Plan</div>)}
                 <div style={{ padding: "40px 32px 34px" }}>
@@ -587,7 +591,7 @@ const SubscriptionView = () => {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 20, maxWidth: 760, margin: "0 auto" }}>
             {contractAddons.map((addon) => (
-              <div key={addon.id} data-testid={`contract-addon-${addon.id}`} style={{ borderRadius: 22, padding: "28px 28px", background: "rgba(255,255,255,.5)", backdropFilter: "blur(18px)", border: "1px solid rgba(255,255,255,.68)" }}>
+              <div key={addon.id} data-testid={`contract-addon-${addon.id}`} style={{ borderRadius: 22, padding: "28px 28px", background: "var(--ktd-glass, rgba(255,255,255,.5))", backdropFilter: "blur(18px)", border: "1px solid var(--ktd-line, rgba(255,255,255,.68))" }}>
                 <div style={{ fontSize: 20, fontWeight: 900, color: dk, marginBottom: 6 }}>{addon.name}</div>
                 <div style={{ fontSize: 13, color: mu, fontWeight: 700, marginBottom: 16 }}>{baselineLabel(addon.baseline)} · contract</div>
                 <button className="ghost-btn" style={{ width: "100%", fontSize: 15 }} onClick={() => navigate("/admin/service/organization")}>Contact us</button>
@@ -597,7 +601,7 @@ const SubscriptionView = () => {
         </div>
       </section>
 
-      <footer style={{ position: "relative", zIndex: 2, borderTop: "1px solid rgba(13,27,53,.14)", padding: "42px 24px", textAlign: "center" }}>
+      <footer style={{ position: "relative", zIndex: 2, borderTop: "1px solid var(--ktd-line, rgba(13,27,53,.14))", padding: "42px 24px", textAlign: "center" }}>
         <div style={{ color: mu, fontSize: 13, fontWeight: 600 }}>© 2026 Tabs. Built for local business. All rights reserved.</div>
       </footer>
     </div>

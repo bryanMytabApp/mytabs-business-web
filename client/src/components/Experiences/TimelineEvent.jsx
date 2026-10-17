@@ -102,7 +102,7 @@ const TimelineEvent = ({ type, message, timestamp, metadata, isLast = false }) =
             top: 32,
             bottom: -8,
             width: 2,
-            background: "#E8E8E8",
+            background: "var(--ktd-bg, #E8E8E8)",
           }}
         />
       )}
@@ -138,15 +138,15 @@ const TimelineEvent = ({ type, message, timestamp, metadata, isLast = false }) =
               color: config.color,
             }}
           />
-          <Typography sx={{ fontSize: 11, color: "#9E9E9E" }}>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9E9E9E)" }}>
             {formattedTime}
           </Typography>
         </Box>
-        <Typography sx={{ fontSize: 13, color: "#1D1B20", fontWeight: 500 }}>
+        <Typography sx={{ fontSize: 13, color: "var(--ktd-ink, #1D1B20)", fontWeight: 500 }}>
           {message}
         </Typography>
         {metadata && (
-          <Typography sx={{ fontSize: 11, color: "#71727A", mt: 0.25 }}>
+          <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-soft, #71727A)", mt: 0.25 }}>
             {Object.entries(metadata)
               .map(([key, val]) => `${key}: ${val}`)
               .join(" · ")}

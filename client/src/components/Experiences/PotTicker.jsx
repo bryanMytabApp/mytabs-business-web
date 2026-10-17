@@ -82,14 +82,14 @@ const PotTicker = ({ amount = 0, label = "Current Jackpot", currency = "USD" }) 
         <MonetizationOnOutlinedIcon sx={{ color: ACCENT, fontSize: 28 }} />
       </Box>
       <Box>
-        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#71727A", textTransform: "uppercase", letterSpacing: 0.5 }}>
+        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "var(--ktd-ink-soft, #71727A)", textTransform: "uppercase", letterSpacing: 0.5 }}>
           {label}
         </Typography>
         <Typography
           sx={{
             fontSize: 32,
             fontWeight: 800,
-            color: "#1D1B20",
+            color: "var(--ktd-ink, #1D1B20)",
             lineHeight: 1.2,
             fontVariantNumeric: "tabular-nums",
           }}

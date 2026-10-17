@@ -25,9 +25,9 @@ const SentimentPanel = React.memo(({ aggregate }) => {
   const zero = totalReactions === 0;
 
   return (
-    <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}>
+    <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}>
       <CardContent sx={{ p: 3 }}>
-        <Typography sx={{ fontWeight: 700, fontSize: 15, color: "#1D1B20", mb: 2 }}>
+        <Typography sx={{ fontWeight: 700, fontSize: 15, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
           Sentiment
         </Typography>
 
@@ -37,17 +37,17 @@ const SentimentPanel = React.memo(({ aggregate }) => {
           return (
             <Box key={opt.id} sx={{ mb: 1.25 }}>
               <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                <Typography sx={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>
+                <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--ktd-ink, #374151)" }}>
                   {opt.label}
                 </Typography>
                 <Typography
-                  sx={{ fontSize: 13, color: "#6B7280" }}
+                  sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}
                   data-testid={`opt-stat-${opt.id}`}
                 >
                   {count} · {pct}%
                 </Typography>
               </Box>
-              <Box sx={{ height: 8, borderRadius: 4, background: "#F3F4F6", overflow: "hidden" }}>
+              <Box sx={{ height: 8, borderRadius: 4, background: "var(--ktd-bg, #F3F4F6)", overflow: "hidden" }}>
                 <Box
                   data-testid={`opt-bar-${opt.id}`}
                   sx={{
@@ -65,29 +65,29 @@ const SentimentPanel = React.memo(({ aggregate }) => {
 
         {/* Summary row */}
         <Box
-          sx={{ display: "flex", gap: 4, mt: 2, pt: 2, borderTop: "1px solid #F3F4F6" }}
+          sx={{ display: "flex", gap: 4, mt: 2, pt: 2, borderTop: "1px solid var(--ktd-line, #F3F4F6)" }}
           data-testid="sentiment-summary"
         >
           <Box>
-            <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 600 }}>
+            <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 600 }}>
               AVG SENTIMENT
             </Typography>
-            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "#1D1B20" }} data-testid="avg-sentiment">
+            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }} data-testid="avg-sentiment">
               {aggregate?.averageSentiment ?? 0}
             </Typography>
           </Box>
           <Box>
-            <Typography sx={{ fontSize: 11, color: "#9CA3AF", fontWeight: 600 }}>
+            <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)", fontWeight: 600 }}>
               UNIQUE REACTORS
             </Typography>
-            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "#1D1B20" }} data-testid="unique-reactors">
+            <Typography sx={{ fontSize: 20, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }} data-testid="unique-reactors">
               {aggregate?.uniqueReactors ?? 0}
             </Typography>
           </Box>
         </Box>
 
         {zero && (
-          <Typography sx={{ fontSize: 12, color: "#9CA3AF", mt: 1 }} data-testid="aggregate-empty">
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 1 }} data-testid="aggregate-empty">
             No reactions yet
           </Typography>
         )}
@@ -133,15 +133,15 @@ const TrendPanel = React.memo(({ trend }) => {
   const polyline = points.map((p) => `${p.x},${p.y}`).join(" ");
 
   return (
-    <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8" }}>
+    <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)" }}>
       <CardContent sx={{ p: 3 }}>
-        <Typography sx={{ fontWeight: 700, fontSize: 15, color: "#1D1B20", mb: 2 }}>
+        <Typography sx={{ fontWeight: 700, fontSize: 15, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
           Sentiment Trend
         </Typography>
 
         {empty ? (
           <Typography
-            sx={{ fontSize: 13, color: "#9CA3AF", py: 3, textAlign: "center" }}
+            sx={{ fontSize: 13, color: "var(--ktd-ink-mute, #9CA3AF)", py: 3, textAlign: "center" }}
             data-testid="trend-empty"
           >
             No trend data yet
@@ -171,10 +171,10 @@ const TrendPanel = React.memo(({ trend }) => {
               ))}
             </svg>
             <Box sx={{ display: "flex", justifyContent: "space-between", mt: 1 }}>
-              <Typography sx={{ fontSize: 11, color: "#9CA3AF" }}>
+              <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)" }}>
                 {intervals.length} interval{intervals.length === 1 ? "" : "s"}
               </Typography>
-              <Typography sx={{ fontSize: 11, color: "#9CA3AF" }}>60s buckets</Typography>
+              <Typography sx={{ fontSize: 11, color: "var(--ktd-ink-mute, #9CA3AF)" }}>60s buckets</Typography>
             </Box>
           </Box>
         )}
@@ -263,15 +263,15 @@ const PulseFeedbackLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 720, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Pulse Feedback
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#E8F5E9",
-            color: isClosed ? "#DC2626" : "#2E7D32",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -280,7 +280,7 @@ const PulseFeedbackLiveDashboard = () => {
       </Box>
 
       {prompt && (
-        <Typography sx={{ color: "#374151", fontSize: 15, mb: 3 }} data-testid="pulse-prompt">
+        <Typography sx={{ color: "var(--ktd-ink, #374151)", fontSize: 15, mb: 3 }} data-testid="pulse-prompt">
           {prompt}
         </Typography>
       )}

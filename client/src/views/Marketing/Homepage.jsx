@@ -28,7 +28,8 @@
 //
 // _Requirements: 12.2, 15.1, 15.2, 17.1, 17.2_
 
-import React from "react";
+import React, { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 import useDocumentMeta from "./hooks/useDocumentMeta";
 
@@ -58,6 +59,15 @@ export const HOMEPAGE_DESCRIPTION =
  */
 export default function Homepage() {
   useDocumentMeta({ title: HOMEPAGE_TITLE, description: HOMEPAGE_DESCRIPTION });
+
+  // Links from other pages arrive as `/#contact` etc. The router does
+  // not scroll to hashes, so do it once the sections have rendered.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    target?.scrollIntoView({ block: "start" });
+  }, [hash]);
 
   return (
     <main className="marketing-homepage">

@@ -19,6 +19,7 @@ import { createMultipleClasses, parseJwt } from "../../utils/common";
 import axios from "axios";
 import { State, City } from 'country-state-city';
 import styles from '../MyBusiness/MyBusiness.module.css';
+import ThemeToggle from '../../theme/ThemeToggle';
 
 const countryCode = 'US';
 
@@ -617,6 +618,7 @@ export default function RegistrationView() {
         <Link to='/' className='Mobile-auth-header__logo' aria-label='Home'>
           <img src={logo} alt='My Tabs' />
         </Link>
+        <ThemeToggle className='Mobile-auth-header__theme' />
         <button
           type='button'
           className='Mobile-auth-header__back'
@@ -654,9 +656,10 @@ export default function RegistrationView() {
               Log in
             </span>
           </span>
+          <ThemeToggle className='Registration-header__theme' />
         </div>
         <form className={part === 2 ? "Body-categories" : "Body"}>
-          <div className='Account-details' style={{color: "black"}}>
+          <div className='Account-details' style={{color: "var(--ktd-ink, black)"}}>
             {firstHeaderText[part]}
           </div>
           {part === 0 && (
@@ -772,7 +775,7 @@ export default function RegistrationView() {
                 </div>
               </div>
 
-              <div className='Account-details' style={{color: "black"}}>
+              <div className='Account-details' style={{color: "var(--ktd-ink, black)"}}>
                 {secondHeaderText}
               </div>
               
@@ -789,7 +792,7 @@ export default function RegistrationView() {
                     width: '100%',
                     padding: '12px',
                     borderRadius: '10px',
-                    border: '1px solid #E0E0E0',
+                    border: '1px solid var(--ktd-line, #E0E0E0)',
                     fontSize: '14px'
                   }}
                   onBlur={() => {}}
@@ -800,16 +803,16 @@ export default function RegistrationView() {
               {/* Address Details Display (Read-only) */}
               {(formData.address1 || formData.city || formData.state || formData.zipCode) && (
                 <div style={{
-                  backgroundColor: '#F8F9FA',
-                  border: '1px solid #E9ECEF',
+                  backgroundColor: 'var(--ktd-bg, #F8F9FA)',
+                  border: '1px solid var(--ktd-line, #E9ECEF)',
                   borderRadius: '10px',
                   padding: '15px',
                   marginBottom: '15px'
                 }}>
-                  <div style={{ fontSize: '14px', fontWeight: '600', marginBottom: '8px', color: '#495057' }}>
+                  <div style={{ fontSize: '14px', fontWeight: '600', marginBottom: '8px', color: 'var(--ktd-ink-soft, #495057)' }}>
                     Selected Address:
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '14px', color: '#6C757D' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '14px', color: 'var(--ktd-ink-soft, #6C757D)' }}>
                     {formData.address1 && (
                       <div style={{ flex: '1 1 100%' }}>
                         <strong>Street:</strong> {formData.address1}

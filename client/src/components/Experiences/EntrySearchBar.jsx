@@ -62,7 +62,7 @@ const EntrySearchBar = ({
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
-              <SearchOutlinedIcon sx={{ color: "#9E9E9E", fontSize: 20 }} />
+              <SearchOutlinedIcon sx={{ color: "var(--ktd-ink-mute, #9E9E9E)", fontSize: 20 }} />
             </InputAdornment>
           ),
           endAdornment: (
@@ -71,7 +71,7 @@ const EntrySearchBar = ({
                 <CircularProgress size={18} sx={{ color: ACCENT }} />
               ) : value ? (
                 <IconButton size="small" onClick={handleClear} sx={{ p: 0.5 }}>
-                  <ClearIcon sx={{ fontSize: 18, color: "#9E9E9E" }} />
+                  <ClearIcon sx={{ fontSize: 18, color: "var(--ktd-ink-mute, #9E9E9E)" }} />
                 </IconButton>
               ) : null}
             </InputAdornment>
@@ -79,7 +79,7 @@ const EntrySearchBar = ({
           sx: {
             borderRadius: 2,
             fontSize: 14,
-            "& fieldset": { borderColor: "#E8E8E8" },
+            "& fieldset": { borderColor: "var(--ktd-line, #E8E8E8)" },
             "&:hover fieldset": { borderColor: ACCENT },
             "&.Mui-focused fieldset": { borderColor: ACCENT },
           },

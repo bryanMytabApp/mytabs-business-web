@@ -339,7 +339,7 @@ const SocialWallLiveDashboard = () => {
       {/* Header (Requirement 13.1). */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, flexWrap: "wrap" }}>
         <ForumOutlinedIcon sx={{ color: ACCENT, fontSize: 26 }} />
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Social Wall
         </Typography>
         <Chip
@@ -347,15 +347,15 @@ const SocialWallLiveDashboard = () => {
           size="small"
           data-testid="state-chip"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#FCE7F3",
-            color: isClosed ? "#DC2626" : "#BE185D",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #FCE7F3 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #BE185D var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
           }}
         />
         {isClosed && (
-          <Typography sx={{ fontSize: 13, color: "#6B7280" }} data-testid="closed-indicator">
+          <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }} data-testid="closed-indicator">
             This experience is closed. Final metrics below.
           </Typography>
         )}
@@ -385,28 +385,28 @@ const SocialWallLiveDashboard = () => {
       <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
         <Box
           data-testid="total-posts"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#FCE7F3", minWidth: 150 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #FCE7F3 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 150 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Posts</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Posts</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {totalPosts.toLocaleString()}
           </Typography>
         </Box>
         <Box
           data-testid="total-reactions"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 150 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 150 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Reactions</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Reactions</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {totalReactions.toLocaleString()}
           </Typography>
         </Box>
         <Box
           data-testid="unique-posters"
-          sx={{ px: 2, py: 1, borderRadius: 2, background: "#F3F4F6", minWidth: 150 }}
+          sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-bg, #F3F4F6)", minWidth: 150 }}
         >
-          <Typography sx={{ fontSize: 12, color: "#6B7280", fontWeight: 700 }}>Posters</Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "#1D1B20" }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", fontWeight: 700 }}>Posters</Typography>
+          <Typography sx={{ fontSize: 22, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {uniquePosters.toLocaleString()}
           </Typography>
         </Box>
@@ -414,27 +414,27 @@ const SocialWallLiveDashboard = () => {
 
       {/* Per-status counts (Requirement 13.5). */}
       <Box sx={{ display: "flex", gap: 2, mb: 3, flexWrap: "wrap" }}>
-        <Box data-testid="status-pending" sx={{ px: 2, py: 1, borderRadius: 2, background: "#FEF3C7", minWidth: 110 }}>
-          <Typography sx={{ fontSize: 12, color: "#92400E", fontWeight: 700 }}>Pending</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+        <Box data-testid="status-pending" sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #FEF3C7 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 110 }}>
+          <Typography sx={{ fontSize: 12, color: "color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)", fontWeight: 700 }}>Pending</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {counts.pending.toLocaleString()}
           </Typography>
         </Box>
-        <Box data-testid="status-approved" sx={{ px: 2, py: 1, borderRadius: 2, background: "#D1FAE5", minWidth: 110 }}>
-          <Typography sx={{ fontSize: 12, color: "#065F46", fontWeight: 700 }}>Approved</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+        <Box data-testid="status-approved" sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #D1FAE5 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 110 }}>
+          <Typography sx={{ fontSize: 12, color: "color-mix(in srgb, #065F46 var(--ktd-text-mix, 100%), #fff)", fontWeight: 700 }}>Approved</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {counts.approved.toLocaleString()}
           </Typography>
         </Box>
-        <Box data-testid="status-hidden" sx={{ px: 2, py: 1, borderRadius: 2, background: "#E5E7EB", minWidth: 110 }}>
-          <Typography sx={{ fontSize: 12, color: "#374151", fontWeight: 700 }}>Hidden</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+        <Box data-testid="status-hidden" sx={{ px: 2, py: 1, borderRadius: 2, background: "var(--ktd-raised, #E5E7EB)", minWidth: 110 }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink, #374151)", fontWeight: 700 }}>Hidden</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {counts.hidden.toLocaleString()}
           </Typography>
         </Box>
-        <Box data-testid="status-removed" sx={{ px: 2, py: 1, borderRadius: 2, background: "#FEE2E2", minWidth: 110 }}>
-          <Typography sx={{ fontSize: 12, color: "#991B1B", fontWeight: 700 }}>Removed</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "#1D1B20" }}>
+        <Box data-testid="status-removed" sx={{ px: 2, py: 1, borderRadius: 2, background: "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))", minWidth: 110 }}>
+          <Typography sx={{ fontSize: 12, color: "color-mix(in srgb, #991B1B var(--ktd-text-mix, 100%), #fff)", fontWeight: 700 }}>Removed</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
             {counts.removed.toLocaleString()}
           </Typography>
         </Box>
@@ -450,16 +450,16 @@ const SocialWallLiveDashboard = () => {
       {/* Moderation queue (Requirement 13.3). */}
       <Card
         elevation={0}
-        sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+        sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
         data-testid="moderation-queue"
       >
         <CardContent sx={{ p: 3 }}>
-          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 2 }}>
+          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
             Moderation Queue
           </Typography>
 
           {moderationQueue.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }} data-testid="moderation-empty">
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }} data-testid="moderation-empty">
               No posts awaiting review.
             </Typography>
           ) : (
@@ -476,7 +476,7 @@ const SocialWallLiveDashboard = () => {
                       alignItems: "center",
                       p: 1.5,
                       borderRadius: 2,
-                      border: "1px solid #F0F0F0",
+                      border: "1px solid var(--ktd-line, #F0F0F0)",
                       flexWrap: "wrap",
                     }}
                   >
@@ -485,7 +485,7 @@ const SocialWallLiveDashboard = () => {
                         width: 72,
                         height: 72,
                         borderRadius: 2,
-                        background: "#F3F4F6",
+                        background: "var(--ktd-bg, #F3F4F6)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -503,18 +503,18 @@ const SocialWallLiveDashboard = () => {
                         />
                       ) : (
                         <BrokenImageOutlinedIcon
-                          sx={{ color: "#9CA3AF" }}
+                          sx={{ color: "var(--ktd-ink-mute, #9CA3AF)" }}
                           data-testid={`moderation-photo-${item.postId}`}
                         />
                       )}
                     </Box>
                     <Box sx={{ flex: 1, minWidth: 160 }}>
-                      <Typography sx={{ fontSize: 14, color: "#1D1B20", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #1D1B20)", fontWeight: 600 }}>
                         {item.text || "(no text)"}
                       </Typography>
                       {item.createdAt && (
                         <Typography
-                          sx={{ fontSize: 12, color: "#9CA3AF" }}
+                          sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)" }}
                           data-testid={`moderation-time-${item.postId}`}
                         >
                           {new Date(item.createdAt).toLocaleString()}
@@ -548,9 +548,9 @@ const SocialWallLiveDashboard = () => {
                           textTransform: "none",
                           fontWeight: 700,
                           borderRadius: 2,
-                          color: "#DC2626",
+                          color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)",
                           borderColor: "#FCA5A5",
-                          "&:hover": { borderColor: "#DC2626", backgroundColor: "#FEF2F2" },
+                          "&:hover": { borderColor: "#DC2626", backgroundColor: "color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                         }}
                       >
                         Remove
@@ -568,16 +568,16 @@ const SocialWallLiveDashboard = () => {
           controls. Zero approved posts → empty state (Requirement 13.8). */}
       <Card
         elevation={0}
-        sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+        sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
         data-testid="approved-posts"
       >
         <CardContent sx={{ p: 3 }}>
-          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20", mb: 2 }}>
+          <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", mb: 2 }}>
             Approved Posts
           </Typography>
 
           {!hasApprovedPosts ? (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }} data-testid="empty-state">
+            <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14 }} data-testid="empty-state">
               No approved posts yet.
             </Typography>
           ) : (
@@ -594,7 +594,7 @@ const SocialWallLiveDashboard = () => {
                       alignItems: "center",
                       p: 1.5,
                       borderRadius: 2,
-                      border: "1px solid #F0F0F0",
+                      border: "1px solid var(--ktd-line, #F0F0F0)",
                       flexWrap: "wrap",
                     }}
                   >
@@ -603,7 +603,7 @@ const SocialWallLiveDashboard = () => {
                         width: 64,
                         height: 64,
                         borderRadius: 2,
-                        background: "#F3F4F6",
+                        background: "var(--ktd-bg, #F3F4F6)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -620,15 +620,15 @@ const SocialWallLiveDashboard = () => {
                           sx={{ width: "100%", height: "100%", objectFit: "cover" }}
                         />
                       ) : (
-                        <BrokenImageOutlinedIcon sx={{ color: "#9CA3AF" }} />
+                        <BrokenImageOutlinedIcon sx={{ color: "var(--ktd-ink-mute, #9CA3AF)" }} />
                       )}
                     </Box>
                     <Box sx={{ flex: 1, minWidth: 160 }}>
-                      <Typography sx={{ fontSize: 14, color: "#1D1B20", fontWeight: 600 }}>
+                      <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #1D1B20)", fontWeight: 600 }}>
                         {item.text || "(no text)"}
                       </Typography>
                       <Typography
-                        sx={{ fontSize: 12, color: "#9CA3AF" }}
+                        sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)" }}
                         data-testid={`approved-reactions-${item.postId}`}
                       >
                         {num(item.reactionCount).toLocaleString()} reactions
@@ -645,9 +645,9 @@ const SocialWallLiveDashboard = () => {
                           textTransform: "none",
                           fontWeight: 700,
                           borderRadius: 2,
-                          color: "#92400E",
-                          borderColor: "#FCD34D",
-                          "&:hover": { borderColor: "#92400E", backgroundColor: "#FFFBEB" },
+                          color: "color-mix(in srgb, #92400E var(--ktd-text-mix, 100%), #fff)",
+                          borderColor: "color-mix(in srgb, #FCD34D var(--ktd-tint-line, 100%), var(--ktd-panel, #fff))",
+                          "&:hover": { borderColor: "#92400E", backgroundColor: "color-mix(in srgb, #FFFBEB var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                         }}
                       >
                         Unapprove
@@ -662,9 +662,9 @@ const SocialWallLiveDashboard = () => {
                           textTransform: "none",
                           fontWeight: 700,
                           borderRadius: 2,
-                          color: "#374151",
-                          borderColor: "#D1D5DB",
-                          "&:hover": { borderColor: "#374151", backgroundColor: "#F9FAFB" },
+                          color: "var(--ktd-ink, #374151)",
+                          borderColor: "var(--ktd-line, #D1D5DB)",
+                          "&:hover": { borderColor: "#374151", backgroundColor: "var(--ktd-bg, #F9FAFB)" },
                         }}
                       >
                         Hide
@@ -679,9 +679,9 @@ const SocialWallLiveDashboard = () => {
                           textTransform: "none",
                           fontWeight: 700,
                           borderRadius: 2,
-                          color: "#DC2626",
+                          color: "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)",
                           borderColor: "#FCA5A5",
-                          "&:hover": { borderColor: "#DC2626", backgroundColor: "#FEF2F2" },
+                          "&:hover": { borderColor: "#DC2626", backgroundColor: "color-mix(in srgb, #FEF2F2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" },
                         }}
                       >
                         Remove

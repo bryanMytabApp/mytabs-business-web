@@ -80,11 +80,11 @@ const MarketCard = React.memo(
       <Card
         elevation={0}
         data-testid={`market-card-${market.id}`}
-        sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mb: 2 }}
+        sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mb: 2 }}
       >
         <CardContent sx={{ p: 3 }}>
           <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 1.5, mb: 2 }}>
-            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#1D1B20", flex: 1 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 16, color: "var(--ktd-ink, #1D1B20)", flex: 1 }}>
               {market.question || market.id}
             </Typography>
             <Chip
@@ -99,10 +99,10 @@ const MarketCard = React.memo(
           {state === "open" && remaining !== null && (
             <Box sx={{ mb: 2 }} data-testid={`countdown-${market.id}`}>
               <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #374151)" }}>
                   Predictions close in
                 </Typography>
-                <Typography sx={{ fontSize: 12, color: "#6B7280" }}>
+                <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>
                   {Math.ceil(remaining)}s
                 </Typography>
               </Box>
@@ -112,7 +112,7 @@ const MarketCard = React.memo(
                 sx={{
                   height: 8,
                   borderRadius: 4,
-                  background: "#F3F4F6",
+                  background: "var(--ktd-bg, #F3F4F6)",
                   "& .MuiLinearProgress-bar": { background: ACCENT, transition: "width 1s linear" },
                 }}
               />
@@ -127,7 +127,7 @@ const MarketCard = React.memo(
               startIcon={<LockOutlinedIcon />}
               disabled={!canLock || busy}
               onClick={onLock}
-              sx={{ textTransform: "none", fontWeight: 600, borderColor: "#B45309", color: "#B45309" }}
+              sx={{ textTransform: "none", fontWeight: 600, borderColor: "#B45309", color: "color-mix(in srgb, #B45309 var(--ktd-text-mix, 100%), #fff)" }}
             >
               Lock
             </Button>
@@ -186,20 +186,20 @@ const MarketCard = React.memo(
                       sx={{
                         fontSize: 13,
                         fontWeight: isActual ? 800 : 600,
-                        color: isActual ? "#15803D" : "#374151",
+                        color: isActual ? "color-mix(in srgb, #15803D var(--ktd-text-mix, 100%), #fff)" : "var(--ktd-ink, #374151)",
                       }}
                     >
                       {opt.label}
                       {isActual ? " ✓" : ""}
                     </Typography>
                     <Typography
-                      sx={{ fontSize: 13, color: "#6B7280" }}
+                      sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)" }}
                       data-testid={`opt-stat-${market.id}-${opt.id}`}
                     >
                       {count} · {pct}%
                     </Typography>
                   </Box>
-                  <Box sx={{ height: 8, borderRadius: 4, background: "#F3F4F6", overflow: "hidden" }}>
+                  <Box sx={{ height: 8, borderRadius: 4, background: "var(--ktd-bg, #F3F4F6)", overflow: "hidden" }}>
                     <Box
                       data-testid={`opt-bar-${market.id}-${opt.id}`}
                       sx={{
@@ -215,7 +215,7 @@ const MarketCard = React.memo(
               );
             })}
 
-            <Typography sx={{ fontSize: 12, color: "#9CA3AF", mt: 1 }}>
+            <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 1 }}>
               {zeroPredictions
                 ? "No predictions yet"
                 : `${totalPredictions} total prediction${totalPredictions === 1 ? "" : "s"}`}
@@ -409,15 +409,15 @@ const PredictionLiveDashboard = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 900, mx: "auto" }}>
       {/* Header */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-        <Typography variant="h5" sx={{ fontWeight: 800, color: "#1D1B20" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--ktd-ink, #1D1B20)" }}>
           Prediction Challenges
         </Typography>
         <Chip
           label={isClosed ? "CLOSED" : "LIVE"}
           size="small"
           sx={{
-            background: isClosed ? "#FEE2E2" : "#E8F5E9",
-            color: isClosed ? "#DC2626" : "#2E7D32",
+            background: isClosed ? "color-mix(in srgb, #FEE2E2 var(--ktd-tint, 100%), var(--ktd-panel, #fff))" : "color-mix(in srgb, #E8F5E9 var(--ktd-tint, 100%), var(--ktd-panel, #fff))",
+            color: isClosed ? "color-mix(in srgb, #DC2626 var(--ktd-text-mix, 100%), #fff)" : "color-mix(in srgb, #2E7D32 var(--ktd-text-mix, 100%), #fff)",
             fontWeight: 700,
             fontSize: 11,
             height: 22,
@@ -432,7 +432,7 @@ const PredictionLiveDashboard = () => {
       )}
 
       {markets.length === 0 ? (
-        <Typography sx={{ color: "#9CA3AF", fontSize: 14, textAlign: "center", py: 6 }}>
+        <Typography sx={{ color: "var(--ktd-ink-mute, #9CA3AF)", fontSize: 14, textAlign: "center", py: 6 }}>
           No markets configured yet.
         </Typography>
       ) : (
@@ -452,11 +452,11 @@ const PredictionLiveDashboard = () => {
 
       {/* Leaderboard (Requirement 10.8) — rows ordered by ascending rank. */}
       {entries.length > 0 && (
-        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid #E8E8E8", mt: 1 }} data-testid="leaderboard">
+        <Card elevation={0} sx={{ borderRadius: 3, border: "1px solid var(--ktd-line, #E8E8E8)", mt: 1 }} data-testid="leaderboard">
           <CardContent sx={{ p: 3 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
               <EmojiEventsOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
-              <Typography sx={{ fontWeight: 800, fontSize: 16, color: "#1D1B20" }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: "var(--ktd-ink, #1D1B20)" }}>
                 Leaderboard
               </Typography>
             </Box>
@@ -471,18 +471,18 @@ const PredictionLiveDashboard = () => {
                     alignItems: "center",
                     justifyContent: "space-between",
                     py: 1,
-                    borderBottom: "1px solid #F3F4F6",
+                    borderBottom: "1px solid var(--ktd-line, #F3F4F6)",
                   }}
                 >
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                     <Typography sx={{ fontWeight: 800, color: ACCENT, minWidth: 28 }}>
                       #{entry.rank}
                     </Typography>
-                    <Typography sx={{ fontSize: 14, color: "#374151" }}>
+                    <Typography sx={{ fontSize: 14, color: "var(--ktd-ink, #374151)" }}>
                       {entry.attendeeId}
                     </Typography>
                   </Box>
-                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "#1D1B20" }}>
+                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: "var(--ktd-ink, #1D1B20)" }}>
                     {entry.totalScore} pts
                   </Typography>
                 </Box>

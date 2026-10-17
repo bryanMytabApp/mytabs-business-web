@@ -184,7 +184,7 @@ const PollEditor = memo(({ poll, idx, errors, onUpdate, onDelete, canDelete }) =
   };
 
   return (
-    <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+    <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
           Poll {idx + 1}
@@ -240,7 +240,7 @@ const PollEditor = memo(({ poll, idx, errors, onUpdate, onDelete, canDelete }) =
         )}
       </Box>
 
-      <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#374151", mb: 1 }}>
+      <Typography sx={{ fontSize: 12, fontWeight: 700, color: "var(--ktd-ink, #374151)", mb: 1 }}>
         Answer Options ({options.length}/{LIMITS.MAX_OPTIONS})
       </Typography>
       {errors[`polls[${idx}].options`] && (
@@ -309,7 +309,7 @@ const PollScheduleEditor = memo(({ poll, idx, errors, onUpdate }) => {
   };
 
   return (
-    <Box sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#fff" }}>
+    <Box sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-panel, #fff)" }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13 }}>
           Poll {idx + 1}: {poll.question?.trim() || `Poll ${idx + 1}`}
@@ -323,7 +323,7 @@ const PollScheduleEditor = memo(({ poll, idx, errors, onUpdate }) => {
               inputProps={{ "aria-label": `Schedule poll ${idx + 1}` }}
             />
           }
-          label={<Typography sx={{ fontSize: 12, color: "#6B7280" }}>Auto open/close</Typography>}
+          label={<Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)" }}>Auto open/close</Typography>}
           sx={{ mr: 0 }}
         />
       </Box>
@@ -358,14 +358,14 @@ const PollScheduleEditor = memo(({ poll, idx, errors, onUpdate }) => {
               }}
             />
           </Box>
-          <Typography sx={{ fontSize: 12, color: "#6B7280", mt: 1 }}>
+          <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mt: 1 }}>
             Votes are accepted automatically while the event is Live and the current
             time is within this window. You can still close it early from the
             dashboard.
           </Typography>
         </LocalizationProvider>
       ) : (
-        <Typography sx={{ fontSize: 12, color: "#9CA3AF", mt: 0.5 }}>
+        <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-mute, #9CA3AF)", mt: 0.5 }}>
           Manual mode — you'll open and close this poll yourself from the live dashboard.
         </Typography>
       )}
@@ -503,7 +503,7 @@ const LivePollConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Polls ({form.polls.length}/{LIMITS.MAX_POLLS})
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Author the questions attendees will vote on. Each poll needs a question and 2–10 options.
       </Typography>
 
@@ -552,7 +552,7 @@ const LivePollConfig = () => {
         <ScheduleOutlinedIcon sx={{ color: ACCENT, fontSize: 20 }} />
         <Typography variant="h6">Schedule (optional)</Typography>
       </Box>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Give a poll an automatic open/close window and it will start and stop
         accepting votes on its own while the event is Live — no manual button
         needed. Leave it off to open and close the poll yourself.
@@ -575,7 +575,7 @@ const LivePollConfig = () => {
       <Typography variant="h6" sx={{ mb: 0.5 }}>
         Review &amp; Save
       </Typography>
-      <Typography sx={{ fontSize: 13, color: "#6B7280", mb: 2 }}>
+      <Typography sx={{ fontSize: 13, color: "var(--ktd-ink-soft, #6B7280)", mb: 2 }}>
         Confirm your polls, then save the configuration to this experience.
       </Typography>
 
@@ -583,21 +583,21 @@ const LivePollConfig = () => {
         const hasSchedule = poll.scheduledOpenAt != null || poll.scheduledCloseAt != null;
         const fmt = (v) => (v ? dayjs(v).format("MMM D, YYYY h:mm A") : "—");
         return (
-          <Box key={poll.id} sx={{ mb: 2, p: 2, border: "1px solid #E5E7EB", borderRadius: 2, background: "#F8F9FA" }}>
+          <Box key={poll.id} sx={{ mb: 2, p: 2, border: "1px solid var(--ktd-line, #E5E7EB)", borderRadius: 2, background: "var(--ktd-bg, #F8F9FA)" }}>
             <Typography sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>
               {poll.question || `Poll ${idx + 1}`}
             </Typography>
-            <Typography sx={{ fontSize: 12, color: "#6B7280", mb: 1 }}>
+            <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mb: 1 }}>
               {poll.selectionMode === "multiple"
                 ? `Multiple choice · up to ${poll.maxSelections} selections`
                 : "Single choice"}
             </Typography>
             {poll.options.map((o, oi) => (
-              <Typography key={o.id} sx={{ fontSize: 13, color: "#374151" }}>
+              <Typography key={o.id} sx={{ fontSize: 13, color: "var(--ktd-ink, #374151)" }}>
                 • {o.label || `Option ${oi + 1}`}
               </Typography>
             ))}
-            <Typography sx={{ fontSize: 12, color: "#6B7280", mt: 1, display: "flex", alignItems: "center", gap: 0.5 }}>
+            <Typography sx={{ fontSize: 12, color: "var(--ktd-ink-soft, #6B7280)", mt: 1, display: "flex", alignItems: "center", gap: 0.5 }}>
               <ScheduleOutlinedIcon sx={{ fontSize: 14 }} />
               {hasSchedule
                 ? `Auto: opens ${fmt(poll.scheduledOpenAt)} · closes ${fmt(poll.scheduledCloseAt)}`

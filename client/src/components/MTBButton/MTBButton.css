@@ -21,15 +21,15 @@
 .MTB-button.secondary {
   background: none;
   border: 1px solid #403F3F;
-  color: #403F3F;
+  color: var(--ktd-ink, #403F3F);
   font-weight: 400;
 }
 
 .MTB-button:focus-visible {
-  background: #F5EAEC;
+  background: var(--ktd-bg, #F5EAEC);
   border: none;
-  outline: 3px solid #D4EBE5;
-  color: #403F3F;
+  outline: 3px solid color-mix(in srgb, #D4EBE5 var(--ktd-tint-line, 100%), var(--ktd-panel, #fff));
+  color: var(--ktd-ink, #403F3F);
   font-weight: 400;
 }
 
@@ -41,7 +41,7 @@ button.MTB-button:active {
 }
 
 button.MTB-button:disabled {
-  background: #DADADA;
+  background: var(--ktd-raised, #DADADA);
   border: none;
   box-shadow: none;
   color: #FFF;

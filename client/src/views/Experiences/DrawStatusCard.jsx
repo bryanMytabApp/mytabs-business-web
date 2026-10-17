@@ -99,7 +99,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
         <ShieldOutlinedIcon sx={{ color: ACCENT, fontSize: 22 }} />
         <Typography
           variant="subtitle1"
-          sx={{ fontWeight: 800, fontFamily: "'Outfit', sans-serif", color: "#0d1b35" }}
+          sx={{ fontWeight: 800, fontFamily: "'Outfit', sans-serif", color: "var(--ktd-ink, #0d1b35)" }}
         >
           Provably Fair Draw
         </Typography>
@@ -110,7 +110,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
         sx={{
           p: 3,
           borderRadius: 3,
-          border: "1px solid rgba(0,0,0,0.08)",
+          border: "1px solid var(--ktd-line, rgba(0,0,0,0.08))",
         }}
       >
         {isDrawPending ? (
@@ -128,11 +128,11 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
             <HourglassEmptyIcon sx={{ fontSize: 40, color: "rgba(0,0,0,0.25)" }} />
             <Typography
               variant="body1"
-              sx={{ fontWeight: 700, color: "#6a7f9a", fontFamily: "'Outfit', sans-serif" }}
+              sx={{ fontWeight: 700, color: "var(--ktd-ink-mute, #6a7f9a)", fontFamily: "'Outfit', sans-serif" }}
             >
               Draw Pending
             </Typography>
-            <Typography variant="body2" sx={{ color: "#9aa8ba" }}>
+            <Typography variant="body2" sx={{ color: "var(--ktd-ink-mute, #9aa8ba)" }}>
               The provably fair draw has not started yet.
             </Typography>
           </Box>
@@ -152,7 +152,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                   variant="caption"
                   sx={{
                     fontWeight: 700,
-                    color: "#6a7f9a",
+                    color: "var(--ktd-ink-mute, #6a7f9a)",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
                     fontSize: 10,
@@ -176,7 +176,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                   variant="caption"
                   sx={{
                     fontWeight: 700,
-                    color: "#6a7f9a",
+                    color: "var(--ktd-ink-mute, #6a7f9a)",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
                     fontSize: 10,
@@ -184,7 +184,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                 >
                   Entry Count
                 </Typography>
-                <Typography variant="h6" sx={{ fontWeight: 900, color: "#0d1b35", mt: 0.5 }}>
+                <Typography variant="h6" sx={{ fontWeight: 900, color: "var(--ktd-ink, #0d1b35)", mt: 0.5 }}>
                   {drawStatus.entryCount != null
                     ? drawStatus.entryCount.toLocaleString()
                     : "—"}
@@ -197,7 +197,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                   variant="caption"
                   sx={{
                     fontWeight: 700,
-                    color: "#6a7f9a",
+                    color: "var(--ktd-ink-mute, #6a7f9a)",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
                     fontSize: 10,
@@ -205,7 +205,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                 >
                   Entries Locked
                 </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 600, color: "#0d1b35", mt: 0.5 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600, color: "var(--ktd-ink, #0d1b35)", mt: 0.5 }}>
                   {formatTimestamp(drawStatus.lockedAt)}
                 </Typography>
               </Box>
@@ -216,7 +216,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                   variant="caption"
                   sx={{
                     fontWeight: 700,
-                    color: "#6a7f9a",
+                    color: "var(--ktd-ink-mute, #6a7f9a)",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
                     fontSize: 10,
@@ -224,7 +224,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                 >
                   Randomness Source
                 </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 600, color: "#0d1b35", mt: 0.5 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600, color: "var(--ktd-ink, #0d1b35)", mt: 0.5 }}>
                   NIST Beacon v2.0
                 </Typography>
               </Box>
@@ -236,7 +236,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                     variant="caption"
                     sx={{
                       fontWeight: 700,
-                      color: "#6a7f9a",
+                      color: "var(--ktd-ink-mute, #6a7f9a)",
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
                       fontSize: 10,
@@ -265,7 +265,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                   variant="caption"
                   sx={{
                     fontWeight: 700,
-                    color: "#6a7f9a",
+                    color: "var(--ktd-ink-mute, #6a7f9a)",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
                     fontSize: 10,
@@ -277,7 +277,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
                   variant="body2"
                   sx={{
                     fontWeight: 600,
-                    color: "#0d1b35",
+                    color: "var(--ktd-ink, #0d1b35)",
                     mt: 0.5,
                     fontFamily: "monospace",
                   }}
@@ -290,7 +290,7 @@ const DrawStatusCard = ({ drawStatus, drawType, drawId }) => {
 
             {/* Verification Button */}
             {drawId && (
-              <Box sx={{ mt: 3, pt: 2, borderTop: "1px solid rgba(0,0,0,0.06)" }}>
+              <Box sx={{ mt: 3, pt: 2, borderTop: "1px solid var(--ktd-line, rgba(0,0,0,0.06))" }}>
                 <Button
                   variant="outlined"
                   size="small"

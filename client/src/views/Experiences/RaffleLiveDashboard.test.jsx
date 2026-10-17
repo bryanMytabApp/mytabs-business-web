@@ -1,6 +1,5 @@
 import React from "react";
-import { render, screen, waitFor, fireEvent, act } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, waitFor, fireEvent, act, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 jest.mock("../../services/experienceService", () => ({
@@ -9,6 +8,12 @@ jest.mock("../../services/experienceService", () => ({
   getEntries: jest.fn(),
   getTimeline: jest.fn(),
   getDrawings: jest.fn(),
+  getInstance: jest.fn(),
+  updateInstance: jest.fn(),
+}));
+
+jest.mock("../../services/authService", () => ({
+  getToken: jest.fn(),
 }));
 
 import RaffleLiveDashboard from "./RaffleLiveDashboard";
@@ -18,6 +23,7 @@ import {
   getEntries,
   getTimeline,
   getDrawings,
+  getInstance,
 } from "../../services/experienceService";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────────
@@ -45,7 +51,6 @@ const mockStatsResponse = (overrides = {}) => ({
       totalEntries: 42,
       uniqueParticipants: 28,
       entriesLast5Min: 5,
-      nextDrawingAt: new Date(Date.now() + 3600000).toISOString(),
       state: "Live",
       experienceName: "Big Prize Raffle",
       potAmount: 0,
@@ -56,650 +61,419 @@ const mockStatsResponse = (overrides = {}) => ({
   },
 });
 
-const mockEmptyTimeline = () => ({ data: { data: [] } });
-const mockEmptyDrawings = () => ({ data: { data: [] } });
-const mockEmptyEntries = () => ({ data: { data: [] } });
+const empty = () => ({ data: { data: [] } });
 
 function setupDefaultMocks(statsOverrides = {}) {
   getLiveStats.mockResolvedValue(mockStatsResponse(statsOverrides));
-  getTimeline.mockResolvedValue(mockEmptyTimeline());
-  getDrawings.mockResolvedValue(mockEmptyDrawings());
-  getEntries.mockResolvedValue(mockEmptyEntries());
+  getTimeline.mockResolvedValue(empty());
+  getDrawings.mockResolvedValue(empty());
+  getEntries.mockResolvedValue(empty());
+  getInstance.mockResolvedValue({ data: { data: { config: {} } } });
 }
+
+/** Render with default data and wait for the dashboard header. */
+async function renderLoaded(statsOverrides = {}) {
+  setupDefaultMocks(statsOverrides);
+  renderComponent();
+  await screen.findByText("Live Dashboard");
+}
+
+/**
+ * The desktop sidebar holds the dashboard actions (Trigger Draw, Participants,
+ * Timeline, View Config, Refresh). Its labels are plain text, so the first
+ * match for an action label is the sidebar item.
+ */
+const sidebarItem = (label) => screen.getAllByText(label)[0];
+
+/** Metric card value for a label (value sits right above the label). */
+const metricValue = (label) => screen.getByText(label).previousSibling.textContent;
 
 // ─── Smoke Tests ────────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Smoke Tests", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it("renders without crashing", () => {
+  it("renders a loading spinner while stats load", () => {
     getLiveStats.mockReturnValue(new Promise(() => {}));
     getTimeline.mockReturnValue(new Promise(() => {}));
     getDrawings.mockReturnValue(new Promise(() => {}));
-    const { container } = renderComponent();
-    expect(container).toBeTruthy();
-  });
-
-  it("renders loading spinner initially while stats load", () => {
-    getLiveStats.mockReturnValue(new Promise(() => {}));
-    getTimeline.mockReturnValue(new Promise(() => {}));
-    getDrawings.mockReturnValue(new Promise(() => {}));
+    getInstance.mockReturnValue(new Promise(() => {}));
     renderComponent();
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
   });
 
-  it("renders the Live Dashboard header after loading", async () => {
-    setupDefaultMocks();
-    renderComponent();
+  it("renders the Live Dashboard header and LIVE chip after loading", async () => {
+    await renderLoaded();
+    expect(screen.getByText("LIVE")).toBeInTheDocument();
+  });
 
-    await waitFor(() => {
-      expect(screen.getByText("Live Dashboard")).toBeInTheDocument();
+  it("renders all five metric card labels", async () => {
+    await renderLoaded();
+    ["Total Entries", "Unique Participants", "Entries / 5 min", "Raffle Starts", "Raffle Ends"].forEach((label) => {
+      expect(screen.getByText(label)).toBeInTheDocument();
     });
   });
 
-  it("renders the LIVE chip indicator", async () => {
-    setupDefaultMocks();
-    renderComponent();
+  it("renders the experience name in the subtitle", async () => {
+    await renderLoaded({ experienceName: "VIP Giveaway" });
+    expect(screen.getByText(/VIP Giveaway — Real-time monitoring/)).toBeInTheDocument();
+  });
 
-    await waitFor(() => {
-      expect(screen.getByText("LIVE")).toBeInTheDocument();
+  it("shows the engagement code from live stats", async () => {
+    await renderLoaded({ engagementCode: "ENG-ABCD-1234" });
+    expect(screen.getByText("ENG-ABCD-1234")).toBeInTheDocument();
+  });
+
+  it("derives an engagement code from the experience id when none is provided", async () => {
+    await renderLoaded();
+    expect(screen.getByText("ENG-EXP4-56")).toBeInTheDocument();
+  });
+
+  it("renders the sidebar actions", async () => {
+    await renderLoaded();
+    ["Trigger Draw", "Participants", "Timeline", "View Config", "Refresh"].forEach((label) => {
+      expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     });
   });
 
-  it("renders all four metric card labels", async () => {
-    setupDefaultMocks();
-    renderComponent();
+  it("shows CLOSED and analytics/report actions when the raffle is closed", async () => {
+    await renderLoaded({ state: "Closed" });
+    expect(screen.getByText("CLOSED")).toBeInTheDocument();
+    expect(screen.queryByText("Trigger Draw")).not.toBeInTheDocument();
 
-    await waitFor(() => {
-      expect(screen.getByText("Total Entries")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Unique Participants")).toBeInTheDocument();
-    expect(screen.getByText("Entries / 5 min")).toBeInTheDocument();
-    expect(screen.getByText("Next Drawing")).toBeInTheDocument();
-  });
+    fireEvent.click(sidebarItem("View Analytics"));
+    expect(mockNavigate).toHaveBeenCalledWith("/admin/my-events/evt-123/experiences/exp-456/analytics");
 
-  it("renders the Activity Timeline section", async () => {
-    setupDefaultMocks();
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Activity Timeline")).toBeInTheDocument();
-    });
-  });
-
-  it("renders the Participants section", async () => {
-    setupDefaultMocks();
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Participants")).toBeInTheDocument();
-    });
-  });
-
-  it("renders back navigation button", async () => {
-    setupDefaultMocks();
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByTestId("ArrowBackIcon")).toBeInTheDocument();
-    });
-  });
-
-  it("renders refresh button", async () => {
-    setupDefaultMocks();
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByTestId("RefreshIcon")).toBeInTheDocument();
-    });
+    fireEvent.click(sidebarItem("View Report"));
+    expect(mockNavigate).toHaveBeenCalledWith("/admin/my-events/evt-123/experiences/exp-456/drawings");
   });
 });
 
-// ─── Unit Tests — Stats Display ─────────────────────────────────────────────────
+// ─── Stats Display ──────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Stats Display", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it("displays total entries, unique participants, and entries per 5 min from the API", async () => {
+    await renderLoaded({ totalEntries: 99, uniqueParticipants: 61, entriesLast5Min: 7 });
+    expect(metricValue("Total Entries")).toBe("99");
+    expect(metricValue("Unique Participants")).toBe("61");
+    expect(metricValue("Entries / 5 min")).toBe("7");
   });
 
-  it("displays total entries value from API", async () => {
-    setupDefaultMocks({ totalEntries: 99 });
+  it("shows a dash when stats fields are null or missing", async () => {
+    await renderLoaded({ totalEntries: null, uniqueParticipants: undefined, entriesLast5Min: null });
+    expect(metricValue("Total Entries")).toBe("—");
+    expect(metricValue("Unique Participants")).toBe("—");
+    expect(metricValue("Entries / 5 min")).toBe("—");
+    // No start or end time either
+    expect(metricValue("Raffle Starts")).toBe("—");
+    expect(metricValue("Raffle Ends")).toBe("—");
+  });
+
+  it("counts down to the start time when the raffle has not started", async () => {
+    await renderLoaded({ startsAt: new Date(Date.now() + 2 * 3600000).toISOString() });
+    await waitFor(() => expect(metricValue("Raffle Starts")).toMatch(/^\d+h \d+m \d+s$/));
+  });
+
+  it("shows 'Started' once the start time has passed", async () => {
+    await renderLoaded({ startsAt: new Date(Date.now() - 60000).toISOString() });
+    await waitFor(() => expect(metricValue("Raffle Starts")).toBe("Started"));
+  });
+
+  it("shows 'Waiting…' for the end countdown until the raffle starts", async () => {
+    await renderLoaded({
+      startsAt: new Date(Date.now() + 3600000).toISOString(),
+      endsAt: new Date(Date.now() + 7200000).toISOString(),
+    });
+    await waitFor(() => expect(metricValue("Raffle Ends")).toBe("Waiting…"));
+  });
+
+  it("counts down to the end time once the raffle has started", async () => {
+    await renderLoaded({
+      startsAt: new Date(Date.now() - 60000).toISOString(),
+      endsAt: new Date(Date.now() + 30 * 60000).toISOString(),
+    });
+    await waitFor(() => expect(metricValue("Raffle Ends")).toMatch(/^\d+m \d+s$/));
+  });
+
+  it("shows 'Ended' when the raffle is closed", async () => {
+    await renderLoaded({ state: "Closed", endsAt: new Date(Date.now() + 3600000).toISOString() });
+    await waitFor(() => expect(metricValue("Raffle Ends")).toBe("Ended"));
+  });
+
+  it("uses the instance start date when live stats do not include one", async () => {
+    setupDefaultMocks();
+    getInstance.mockResolvedValue({
+      data: { data: { config: { entryWindowStart: new Date(Date.now() - 60000).toISOString() } } },
+    });
     renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("99")).toBeInTheDocument();
-    });
-  });
-
-  it("displays entries per 5 min value from API", async () => {
-    setupDefaultMocks({ entriesLast5Min: 7, uniqueParticipants: 0 });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("7")).toBeInTheDocument();
-    });
-  });
-
-  it("displays experience name in subtitle", async () => {
-    setupDefaultMocks({ experienceName: "VIP Giveaway" });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText(/VIP Giveaway/)).toBeInTheDocument();
-    });
-  });
-
-  it("shows dash when stats fields are null/undefined", async () => {
-    getLiveStats.mockResolvedValue({
-      status: 200,
-      headers: {},
-      data: { data: { state: "Live" } },
-    });
-    getTimeline.mockResolvedValue(mockEmptyTimeline());
-    getDrawings.mockResolvedValue(mockEmptyDrawings());
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Live Dashboard")).toBeInTheDocument();
-    });
-    // When values are undefined, nullish coalescing displays "—"
-    const dashes = screen.getAllByText("—");
-    expect(dashes.length).toBeGreaterThanOrEqual(3);
-  });
-
-  it("displays countdown timer when nextDrawingAt is set", async () => {
-    const futureTime = new Date(Date.now() + 3600000).toISOString(); // 1 hour
-    setupDefaultMocks({ nextDrawingAt: futureTime });
-    renderComponent();
-
-    await waitFor(() => {
-      // Should show something like "59m 59s" or "1h 0m 0s"
-      expect(screen.getByText(/\d+[hms]/)).toBeInTheDocument();
-    });
-  });
-
-  it("displays 'Now' when nextDrawingAt is in the past", async () => {
-    const pastTime = new Date(Date.now() - 60000).toISOString();
-    setupDefaultMocks({ nextDrawingAt: pastTime });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Now")).toBeInTheDocument();
-    });
+    await screen.findByText("Live Dashboard");
+    await waitFor(() => expect(metricValue("Raffle Starts")).toBe("Started"));
   });
 });
 
-// ─── Unit Tests — Pot Ticker ────────────────────────────────────────────────────
+// ─── Pot Ticker ─────────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Pot Ticker", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it("renders the pot ticker for a 50/50 raffle", async () => {
+    await renderLoaded({ potAmount: 50000, raffleType: "50/50" });
+    expect(screen.getByText("50/50 Pot")).toBeInTheDocument();
   });
 
-  it("renders pot ticker for 50/50 raffle type", async () => {
-    setupDefaultMocks({ potAmount: 25000, raffleType: "50-50" });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("50/50 Pot")).toBeInTheDocument();
-    });
+  it("renders the pot ticker for a Progressive raffle", async () => {
+    await renderLoaded({ potAmount: 100000, raffleType: "Progressive" });
+    expect(screen.getByText("Progressive Jackpot")).toBeInTheDocument();
   });
 
-  it("renders pot ticker for Progressive raffle type", async () => {
-    setupDefaultMocks({ potAmount: 100000, raffleType: "Progressive" });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Progressive Jackpot")).toBeInTheDocument();
-    });
-  });
-
-  it("does not render pot ticker when potAmount is 0", async () => {
-    setupDefaultMocks({ potAmount: 0 });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Live Dashboard")).toBeInTheDocument();
-    });
+  it("does not render the pot ticker when potAmount is 0", async () => {
+    await renderLoaded({ potAmount: 0, raffleType: "50/50" });
     expect(screen.queryByText("50/50 Pot")).not.toBeInTheDocument();
+  });
+
+  it("does not render the pot ticker when potAmount is null", async () => {
+    await renderLoaded({ potAmount: null, raffleType: "Progressive" });
     expect(screen.queryByText("Progressive Jackpot")).not.toBeInTheDocument();
-  });
-
-  it("does not render pot ticker when potAmount is null", async () => {
-    setupDefaultMocks({ potAmount: null });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Live Dashboard")).toBeInTheDocument();
-    });
-    expect(screen.queryByText("50/50 Pot")).not.toBeInTheDocument();
   });
 });
 
-// ─── Unit Tests — Drawing Controls ──────────────────────────────────────────────
+// ─── Drawing Controls ───────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Drawing Controls", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it("opens the confirmation dialog with the entry count when Trigger Draw is clicked", async () => {
+    await renderLoaded({ totalEntries: 42 });
+    fireEvent.click(sidebarItem("Trigger Draw"));
+
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(/select a winner from 42 entries/)).toBeInTheDocument();
   });
 
-  it("renders Trigger Manual Draw button when state is Live", async () => {
-    setupDefaultMocks({ state: "Live", totalEntries: 10 });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Trigger Manual Draw")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Trigger Manual Draw").closest("button")).not.toBeDisabled();
+  it("does not open the dialog when the raffle is not Live", async () => {
+    await renderLoaded({ state: "Paused" });
+    fireEvent.click(sidebarItem("Trigger Draw"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("disables draw button when state is not Live", async () => {
-    setupDefaultMocks({ state: "Draft", totalEntries: 10 });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Trigger Manual Draw")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Trigger Manual Draw").closest("button")).toBeDisabled();
+  it("does not open the dialog when there are no entries", async () => {
+    await renderLoaded({ totalEntries: 0 });
+    fireEvent.click(sidebarItem("Trigger Draw"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("disables draw button when totalEntries is 0", async () => {
-    setupDefaultMocks({ state: "Live", totalEntries: 0 });
-    renderComponent();
+  it("closes the dialog without drawing when Cancel is clicked", async () => {
+    await renderLoaded();
+    fireEvent.click(sidebarItem("Trigger Draw"));
+    const dialog = await screen.findByRole("dialog");
 
-    await waitFor(() => {
-      expect(screen.getByText("Trigger Manual Draw")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Trigger Manual Draw").closest("button")).toBeDisabled();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(triggerDraw).not.toHaveBeenCalled();
   });
 
-  it("opens confirmation dialog when draw button is clicked", async () => {
-    setupDefaultMocks({ state: "Live", totalEntries: 15 });
-    renderComponent();
+  it("calls triggerDraw and refreshes stats, timeline, and winners on confirmation", async () => {
+    await renderLoaded();
+    triggerDraw.mockResolvedValue({ data: { success: true } });
+    const statsCalls = getLiveStats.mock.calls.length;
+    const timelineCalls = getTimeline.mock.calls.length;
+    const drawingsCalls = getDrawings.mock.calls.length;
 
+    fireEvent.click(sidebarItem("Trigger Draw"));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Trigger Draw" }));
+
+    await waitFor(() => expect(triggerDraw).toHaveBeenCalledWith("evt-123", "exp-456"));
     await waitFor(() => {
-      expect(screen.getByText("Trigger Manual Draw")).toBeInTheDocument();
+      expect(getLiveStats.mock.calls.length).toBeGreaterThan(statsCalls);
+      expect(getTimeline.mock.calls.length).toBeGreaterThan(timelineCalls);
+      expect(getDrawings.mock.calls.length).toBeGreaterThan(drawingsCalls);
     });
-
-    fireEvent.click(screen.getByText("Trigger Manual Draw"));
-
-    await waitFor(() => {
-      expect(screen.getByText("Confirm Manual Drawing")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Eligible entries: 15")).toBeInTheDocument();
   });
 
-  it("calls triggerDraw and refreshes data on confirmation", async () => {
-    setupDefaultMocks({ state: "Live", totalEntries: 20 });
-    triggerDraw.mockResolvedValue({ data: { status: "success" } });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Trigger Manual Draw")).toBeInTheDocument();
-    });
-
-    fireEvent.click(screen.getByText("Trigger Manual Draw"));
-
-    await waitFor(() => {
-      expect(screen.getByText("Draw Now")).toBeInTheDocument();
-    });
-
-    await act(async () => {
-      fireEvent.click(screen.getByText("Draw Now"));
-    });
-
-    await waitFor(() => {
-      expect(triggerDraw).toHaveBeenCalledWith("evt-123", "exp-456");
-    });
+  it("offers Trigger Manual Draw in the mobile menu", async () => {
+    await renderLoaded();
+    fireEvent.click(screen.getByTestId("MoreVertIcon").closest("button"));
+    expect(await screen.findByRole("menuitem", { name: "Trigger Manual Draw" })).toBeInTheDocument();
   });
 });
 
-// ─── Unit Tests — Entry Search ──────────────────────────────────────────────────
+// ─── Entry Search ───────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Entry Search", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
   });
 
   it("renders the search input", async () => {
-    setupDefaultMocks();
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByPlaceholderText("Search by name or entry code...")).toBeInTheDocument();
-    });
+    await renderLoaded();
+    expect(screen.getByPlaceholderText("Search by name or entry code...")).toBeInTheDocument();
   });
 
-  it("calls getEntries when search term is entered", async () => {
-    setupDefaultMocks();
+  it("searches entries and shows the results", async () => {
+    await renderLoaded();
     getEntries.mockResolvedValue({
-      data: {
-        data: [
-          { entryId: "e1", attendeeName: "John Doe", entryCode: "ABC123", channel: "in-app", status: "valid" },
-        ],
-      },
-    });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByPlaceholderText("Search by name or entry code...")).toBeInTheDocument();
+      data: { data: [{ entryId: "e1", attendeeName: "Jane Smith", entryCode: "ABC123", channel: "qr-code", status: "valid" }] },
     });
 
-    const searchInput = screen.getByPlaceholderText("Search by name or entry code...");
-    fireEvent.change(searchInput, { target: { value: "John" } });
+    fireEvent.change(screen.getByPlaceholderText("Search by name or entry code..."), { target: { value: "Jane" } });
 
-    // Debounce fires after 400ms
-    act(() => { jest.advanceTimersByTime(500); });
-
-    await waitFor(() => {
-      expect(getEntries).toHaveBeenCalledWith("evt-123", "exp-456", expect.objectContaining({ search: "John" }));
-    });
-  });
-
-  it("displays search results when entries are found", async () => {
-    setupDefaultMocks();
-    getEntries.mockResolvedValue({
-      data: {
-        data: [
-          { entryId: "e1", attendeeName: "Jane Smith", entryCode: "XYZ789", channel: "qr-scan", status: "valid" },
-        ],
-      },
-    });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByPlaceholderText("Search by name or entry code...")).toBeInTheDocument();
-    });
-
-    const searchInput = screen.getByPlaceholderText("Search by name or entry code...");
-    fireEvent.change(searchInput, { target: { value: "Jane" } });
-    act(() => { jest.advanceTimersByTime(500); });
-
-    await waitFor(() => {
-      expect(screen.getByText("Jane Smith")).toBeInTheDocument();
-    });
-    expect(screen.getByText(/XYZ789/)).toBeInTheDocument();
+    await waitFor(() =>
+      expect(getEntries).toHaveBeenCalledWith("evt-123", "exp-456", { search: "Jane", limit: 50 })
+    );
+    expect(await screen.findByText("Search Results (1)")).toBeInTheDocument();
+    expect(screen.getByText("Jane Smith")).toBeInTheDocument();
+    expect(screen.getByText("Code: ABC123 · qr-code")).toBeInTheDocument();
   });
 });
 
-// ─── Unit Tests — Timeline ──────────────────────────────────────────────────────
+// ─── Timeline ───────────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Timeline", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it("shows empty state when no timeline events exist", async () => {
-    setupDefaultMocks();
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("No activity yet")).toBeInTheDocument();
-    });
-    expect(screen.getByText(/Events will appear here/)).toBeInTheDocument();
+  it("shows the empty state when no timeline events exist", async () => {
+    await renderLoaded();
+    fireEvent.click(sidebarItem("Timeline"));
+    expect(await screen.findByText("No activity yet")).toBeInTheDocument();
   });
 
   it("renders timeline events when present", async () => {
-    getLiveStats.mockResolvedValue(mockStatsResponse());
+    setupDefaultMocks();
     getTimeline.mockResolvedValue({
       data: {
         data: [
-          {
-            eventId: "ev-1",
-            actionType: "entry",
-            message: "Alice joined the raffle",
-            timestamp: new Date().toISOString(),
-          },
-          {
-            eventId: "ev-2",
-            actionType: "drawing",
-            message: "Manual drawing triggered",
-            timestamp: new Date().toISOString(),
-          },
+          { eventId: "t1", actionType: "entry", message: "Jane entered the raffle", timestamp: new Date().toISOString() },
+          { eventId: "t2", actionType: "draw", message: "Drawing completed", timestamp: new Date().toISOString() },
         ],
       },
     });
-    getDrawings.mockResolvedValue(mockEmptyDrawings());
     renderComponent();
+    await screen.findByText("Live Dashboard");
 
-    await waitFor(() => {
-      expect(screen.getByText("Alice joined the raffle")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Manual drawing triggered")).toBeInTheDocument();
+    fireEvent.click(sidebarItem("Timeline"));
+    expect(await screen.findByText("Jane entered the raffle")).toBeInTheDocument();
+    expect(screen.getByText("Drawing completed")).toBeInTheDocument();
   });
 });
 
-// ─── Unit Tests — Winners Display ───────────────────────────────────────────────
+// ─── Winners ────────────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Winners", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it("does not show the winners section when there are no drawings", async () => {
+    await renderLoaded();
+    expect(screen.queryByText(/^Winners?$/)).not.toBeInTheDocument();
   });
 
-  it("does not show winners section when there are no drawings", async () => {
+  it("renders the winner from drawing history", async () => {
     setupDefaultMocks();
+    getDrawings.mockResolvedValue({
+      data: { data: [{ winners: [{ entryId: "w1", attendeeName: "Alice Winner", email: "alice@example.com", claimStatus: "Claimed" }] }] },
+    });
     renderComponent();
 
-    await waitFor(() => {
-      expect(screen.getByText("Live Dashboard")).toBeInTheDocument();
-    });
-    expect(screen.queryByText("Winner")).not.toBeInTheDocument();
+    expect(await screen.findByText("Alice Winner")).toBeInTheDocument();
+    expect(screen.getByText("Winner")).toBeInTheDocument();
+    expect(screen.getByText("alice@example.com")).toBeInTheDocument();
+    expect(screen.getByText("Claimed")).toBeInTheDocument();
   });
 
-  it("renders winners from drawing history", async () => {
-    getLiveStats.mockResolvedValue(mockStatsResponse());
-    getTimeline.mockResolvedValue(mockEmptyTimeline());
+  it("renders winners from multiple drawings", async () => {
+    setupDefaultMocks();
     getDrawings.mockResolvedValue({
       data: {
         data: [
-          {
-            drawingId: "d1",
-            timestamp: new Date().toISOString(),
-            winners: [
-              { attendeeName: "Bob Winner", email: "bob@test.com", claimStatus: "claimed" },
-            ],
-          },
+          { winners: [{ entryId: "w1", attendeeName: "Alice Winner" }] },
+          { winners: [{ entryId: "w2", attendeeName: "Bob Winner" }] },
         ],
       },
     });
     renderComponent();
 
-    await waitFor(() => {
-      expect(screen.getByText("Bob Winner")).toBeInTheDocument();
-    });
-    expect(screen.getByText("bob@test.com")).toBeInTheDocument();
-    expect(screen.getByText("claimed")).toBeInTheDocument();
-  });
-
-  it("renders multiple winners from multiple drawings", async () => {
-    getLiveStats.mockResolvedValue(mockStatsResponse());
-    getTimeline.mockResolvedValue(mockEmptyTimeline());
-    getDrawings.mockResolvedValue({
-      data: {
-        data: [
-          {
-            drawingId: "d1",
-            winners: [
-              { attendeeName: "Winner One", claimStatus: "claimed" },
-              { attendeeName: "Winner Two", claimStatus: "Pending" },
-            ],
-          },
-        ],
-      },
-    });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Winner One")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Winner Two")).toBeInTheDocument();
-    expect(screen.getByText("Winners")).toBeInTheDocument(); // plural
+    expect(await screen.findByText("Alice Winner")).toBeInTheDocument();
+    expect(screen.getByText("Bob Winner")).toBeInTheDocument();
+    expect(screen.getByText("Winners")).toBeInTheDocument();
+    expect(screen.getAllByText("Pending")).toHaveLength(2);
   });
 });
 
-// ─── Unit Tests — Participants Panel ────────────────────────────────────────────
+// ─── Participants Panel ─────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Participants Panel", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it("shows Reveal button to expand participants list", async () => {
-    setupDefaultMocks({ uniqueParticipants: 5 });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Reveal")).toBeInTheDocument();
-    });
-  });
-
-  it("fetches and displays participants when Reveal is clicked", async () => {
-    setupDefaultMocks({ uniqueParticipants: 2 });
+  it("fetches and displays participants when the panel is opened", async () => {
+    await renderLoaded();
     getEntries.mockResolvedValue({
-      data: {
-        data: [
-          { entryId: "e1", attendeeName: "Participant A", email: "a@test.com", channel: "in-app" },
-          { entryId: "e2", attendeeName: "Participant B", email: "b@test.com", channel: "qr-scan" },
-        ],
-      },
-    });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Reveal")).toBeInTheDocument();
+      data: { data: [{ entryId: "p1", attendeeName: "Pat Participant", email: "pat@example.com", channel: "in-app" }] },
     });
 
-    fireEvent.click(screen.getByText("Reveal"));
+    fireEvent.click(sidebarItem("Participants"));
 
-    await waitFor(() => {
-      expect(getEntries).toHaveBeenCalledWith("evt-123", "exp-456", expect.objectContaining({ limit: 200 }));
-    });
-
-    await waitFor(() => {
-      expect(screen.getByText("Participant A")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Participant B")).toBeInTheDocument();
+    await waitFor(() => expect(getEntries).toHaveBeenCalledWith("evt-123", "exp-456", { limit: 200 }));
+    expect(await screen.findByText("Pat Participant")).toBeInTheDocument();
+    expect(screen.getByText("pat@example.com")).toBeInTheDocument();
+    expect(screen.getAllByText("Hide Participants").length).toBeGreaterThan(0);
   });
 
-  it("shows empty message when no participants", async () => {
-    setupDefaultMocks({ uniqueParticipants: 0 });
-    getEntries.mockResolvedValue({ data: { data: [] } });
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Reveal")).toBeInTheDocument();
-    });
-
-    fireEvent.click(screen.getByText("Reveal"));
-
-    await waitFor(() => {
-      expect(screen.getByText("No participants yet.")).toBeInTheDocument();
-    });
+  it("shows an empty message when there are no participants", async () => {
+    await renderLoaded();
+    fireEvent.click(sidebarItem("Participants"));
+    expect(await screen.findByText("No participants yet.")).toBeInTheDocument();
   });
 });
 
-// ─── Unit Tests — Error Handling ────────────────────────────────────────────────
+// ─── Error Handling ─────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Error Handling", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it("shows error alert when getLiveStats fails", async () => {
-    getLiveStats.mockRejectedValue({ response: { data: { message: "Server error" } } });
-    getTimeline.mockResolvedValue(mockEmptyTimeline());
-    getDrawings.mockResolvedValue(mockEmptyDrawings());
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Server error")).toBeInTheDocument();
-    });
-  });
-
-  it("shows generic error when no message in response", async () => {
-    getLiveStats.mockRejectedValue({ response: { data: {} } });
-    getTimeline.mockResolvedValue(mockEmptyTimeline());
-    getDrawings.mockResolvedValue(mockEmptyDrawings());
-    renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Failed to load stats")).toBeInTheDocument();
-    });
-  });
-
-  it("silently handles timeline API failure", async () => {
+  it("shows the API error message when getLiveStats fails", async () => {
     setupDefaultMocks();
-    getTimeline.mockRejectedValue(new Error("Timeline failed"));
+    getLiveStats.mockRejectedValue({ response: { status: 500, data: { message: "Stats service unavailable" } } });
     renderComponent();
-
-    await waitFor(() => {
-      expect(screen.getByText("Live Dashboard")).toBeInTheDocument();
-    });
-    // Should still render, just with empty timeline
-    expect(screen.getByText("No activity yet")).toBeInTheDocument();
+    expect(await screen.findByText("Stats service unavailable")).toBeInTheDocument();
   });
 
-  it("silently handles drawings API failure", async () => {
+  it("shows a generic error when the response has no message", async () => {
     setupDefaultMocks();
-    getDrawings.mockRejectedValue(new Error("Drawings failed"));
+    getLiveStats.mockRejectedValue(new Error("network"));
+    renderComponent();
+    expect(await screen.findByText("Failed to load stats")).toBeInTheDocument();
+  });
+
+  it("still renders when the timeline and drawings requests fail", async () => {
+    setupDefaultMocks();
+    getTimeline.mockRejectedValue(new Error("timeline down"));
+    getDrawings.mockRejectedValue(new Error("drawings down"));
     renderComponent();
 
-    await waitFor(() => {
-      expect(screen.getByText("Live Dashboard")).toBeInTheDocument();
-    });
-    // Should still render without winner section
-    expect(screen.queryByText("Winner")).not.toBeInTheDocument();
+    expect(await screen.findByText("Live Dashboard")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
 
-// ─── Unit Tests — Polling & ETag ────────────────────────────────────────────────
+// ─── Polling ────────────────────────────────────────────────────────────────────
 
 describe("RaffleLiveDashboard — Polling", () => {
   beforeEach(() => {
@@ -711,99 +485,49 @@ describe("RaffleLiveDashboard — Polling", () => {
     jest.useRealTimers();
   });
 
-  it("polls getLiveStats every 5 seconds", async () => {
+  it("polls stats and timeline every 5 seconds", async () => {
     setupDefaultMocks();
     renderComponent();
+    await screen.findByText("Live Dashboard");
+    const statsCalls = getLiveStats.mock.calls.length;
+    const timelineCalls = getTimeline.mock.calls.length;
 
-    await waitFor(() => {
-      expect(getLiveStats).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      jest.advanceTimersByTime(5000);
     });
 
-    act(() => { jest.advanceTimersByTime(5000); });
-
-    await waitFor(() => {
-      expect(getLiveStats).toHaveBeenCalledTimes(2);
-    });
-
-    act(() => { jest.advanceTimersByTime(5000); });
-
-    await waitFor(() => {
-      expect(getLiveStats).toHaveBeenCalledTimes(3);
-    });
+    expect(getLiveStats.mock.calls.length).toBe(statsCalls + 1);
+    expect(getTimeline.mock.calls.length).toBe(timelineCalls + 1);
   });
 
-  it("does not update stats on 304 response", async () => {
-    getLiveStats
-      .mockResolvedValueOnce(mockStatsResponse({ totalEntries: 10 }))
-      .mockResolvedValueOnce({ status: 304, headers: {} });
-    getTimeline.mockResolvedValue(mockEmptyTimeline());
-    getDrawings.mockResolvedValue(mockEmptyDrawings());
+  it("sends the ETag and keeps the current stats on a 304 response", async () => {
+    setupDefaultMocks({ totalEntries: 42 });
+    getLiveStats.mockResolvedValueOnce({ ...mockStatsResponse({ totalEntries: 42 }), headers: { etag: '"v1"' } });
     renderComponent();
+    await screen.findByText("Live Dashboard");
+    expect(metricValue("Total Entries")).toBe("42");
 
-    await waitFor(() => {
-      expect(screen.getByText("10")).toBeInTheDocument();
+    getLiveStats.mockResolvedValue({ status: 304, headers: {}, data: null });
+    await act(async () => {
+      jest.advanceTimersByTime(5000);
     });
 
-    act(() => { jest.advanceTimersByTime(5000); });
-
-    // Still shows 10, not dashes
-    await waitFor(() => {
-      expect(screen.getByText("10")).toBeInTheDocument();
-    });
+    const lastCall = getLiveStats.mock.calls[getLiveStats.mock.calls.length - 1];
+    expect(lastCall[2].headers).toEqual({ "If-None-Match": '"v1"' });
+    expect(metricValue("Total Entries")).toBe("42");
   });
 
-  it("passes ETag header on subsequent requests", async () => {
-    getLiveStats.mockResolvedValue({
-      status: 200,
-      headers: { etag: '"abc123"' },
-      data: { data: { totalEntries: 5, state: "Live", uniqueParticipants: 3, entriesLast5Min: 1 } },
-    });
-    getTimeline.mockResolvedValue(mockEmptyTimeline());
-    getDrawings.mockResolvedValue(mockEmptyDrawings());
-    renderComponent();
-
-    await waitFor(() => {
-      expect(getLiveStats).toHaveBeenCalledTimes(1);
-    });
-
-    act(() => { jest.advanceTimersByTime(5000); });
-
-    await waitFor(() => {
-      expect(getLiveStats).toHaveBeenCalledTimes(2);
-      const secondCall = getLiveStats.mock.calls[1];
-      // The config object should have the If-None-Match header
-      expect(secondCall[2]).toEqual(
-        expect.objectContaining({
-          headers: expect.objectContaining({ "If-None-Match": '"abc123"' }),
-        })
-      );
-    });
-  });
-});
-
-// ─── Unit Tests — Navigation ────────────────────────────────────────────────────
-
-describe("RaffleLiveDashboard — Navigation", () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    jest.useFakeTimers();
-    mockNavigate.mockClear();
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it("navigates back to experiences list on back button click", async () => {
+  it("stops polling when unmounted", async () => {
     setupDefaultMocks();
-    renderComponent();
+    const { unmount } = renderComponent();
+    await screen.findByText("Live Dashboard");
+    unmount();
+    const statsCalls = getLiveStats.mock.calls.length;
 
-    await waitFor(() => {
-      expect(screen.getByTestId("ArrowBackIcon")).toBeInTheDocument();
+    await act(async () => {
+      jest.advanceTimersByTime(15000);
     });
 
-    fireEvent.click(screen.getByTestId("ArrowBackIcon").closest("button"));
-
-    expect(mockNavigate).toHaveBeenCalledWith("/admin/my-events/evt-123/experiences");
+    expect(getLiveStats.mock.calls.length).toBe(statsCalls);
   });
 });

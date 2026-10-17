@@ -27,3 +27,15 @@ export const getEvent = (userId, eventId) => {
 export const getPresignedUrlForEvent = (data) => {
   return http.post(`/event/presigned-url`, data)
 };
+
+// All events, including test-mode ones when the caller is a Tabs admin
+// (getAllEvents widens visibility from the bearer token's Cognito groups).
+export const getAllEvents = () => {
+  return http.get(`/events/all`)
+};
+
+// Admin-only: paid "Featured" placement on the keeptabs.app Discover page.
+// featuredUntil (ISO date) is optional; omit it for an open-ended placement.
+export const setEventFeatured = ({ userId, eventId, featured, featuredUntil = null }) => {
+  return http.put(`/admin/events/featured`, { userId, eventId, featured, featuredUntil })
+};
