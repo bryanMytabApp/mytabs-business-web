@@ -1214,23 +1214,32 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
   // Validate every ticket and return { errors, firstBadIndex, summary }
   const validateTix = () => {
     const errors = {};
+    // Two tickets with the same title AND price are one ticket to the server (its limit and total are shared): not allowed.
+    const seen = new Map();
+    const dupKey = (t, i) => `${ticketLabel(t, i).trim().toLowerCase()}|${Math.round((parseFloat(t.price) || 0) * 100)}`;
     tix.forEach(t => {
       const fe = {};
       if (!t.type) fe.type = "Select a ticket title";
       if (t.type === "Custom" && !t.customName?.trim()) fe.customName = "Enter a name for this custom ticket";
       if (t.price === "" || t.price === null || t.price === undefined) fe.price = "Price is required";
       else if (isNaN(parseFloat(t.price)) || parseFloat(t.price) <= 0) fe.price = "Price must be greater than $0";
-      if (t.qty === "" || t.qty === null || t.qty === undefined) fe.qty = "Quantity is required";
-      else if (isNaN(parseInt(t.qty, 10)) || parseInt(t.qty, 10) <= 0) fe.qty = "Quantity must be at least 1";
+      if (t.qty === "" || t.qty === null || t.qty === undefined) fe.qty = "Total tickets for sale is required";
+      else if (isNaN(parseInt(t.qty, 10)) || parseInt(t.qty, 10) <= 0) fe.qty = "Total tickets for sale must be at least 1";
       const maxN = parseInt(t.max, 10);
       if (t.max === "" || t.max === null || t.max === undefined) fe.max = "Max per customer is required";
       else if (isNaN(maxN) || maxN <= 0) fe.max = "Max per customer must be at least 1";
-      else if (!fe.qty && maxN > parseInt(t.qty, 10)) fe.max = `Cannot exceed the ${parseInt(t.qty, 10)} tickets available`;
+      else if (!fe.qty && maxN > parseInt(t.qty, 10)) fe.max = `Cannot exceed the ${parseInt(t.qty, 10)} tickets for sale`;
+      const i = tix.indexOf(t);
+      if (t.type && !fe.type && !fe.customName && !fe.price) {
+        const k = dupKey(t, i);
+        if (seen.has(k)) fe.type = `Another ticket is already "${ticketLabel(t, i)}" at $${(parseFloat(t.price) || 0).toFixed(2)}. Change the name or the price.`;
+        else seen.set(k, i);
+      }
       if (Object.keys(fe).length) errors[t.id] = fe;
     });
     const firstBadIndex = tix.findIndex(t => errors[t.id]);
     const bad = firstBadIndex >= 0 ? tix[firstBadIndex] : null;
-    const FIELD_NAMES = { type: "title", customName: "custom name", price: "price", qty: "quantity", max: "max per customer" };
+    const FIELD_NAMES = { type: "title", customName: "custom name", price: "price", qty: "total tickets for sale", max: "max per customer" };
     let summary = "";
     if (bad) {
       const badFields = Object.keys(errors[bad.id]);
@@ -1243,7 +1252,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
     return { errors, firstBadIndex, summary, count: Object.keys(errors).length };
   };
   const p = parseFloat(tk.price) || 0;
-  const tax = p * 0.0082;
+  const tax = p * 0.0825; // estimate at 8.25%, the rate the ticket page uses; the real tax is worked out at checkout
   const s2 = p + tax;
   // The fee schedule is locked at the event's PUBLISH time. For an existing event
   // resolve by its publishedAt (else createdAt); for a brand-new event this is today.
@@ -1376,9 +1385,10 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
               )}
               <div className="ecn-fg"><label className="ecn-fl">Price (USD)</label><input className={`ecn-fi${ae.price ? " ferr" : ""}`} type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00" aria-invalid={!!ae.price} value={tk.price} onKeyDown={blockNonNumericKeys(true)} onChange={e => upd(act, "price", decOnly(e.target.value))} />{ae.price && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.price}</div>}</div>
               <div className="ecn-fr">
-                <div className="ecn-fg" style={{ marginBottom: 0 }}><label className="ecn-fl">Qty available</label><input className={`ecn-fi${ae.qty ? " ferr" : ""}`} type="number" min="1" step="1" inputMode="numeric" placeholder="100" aria-invalid={!!ae.qty} value={tk.qty} onKeyDown={blockNonNumericKeys(false)} onChange={e => upd(act, "qty", intOnly(e.target.value))} />{ae.qty && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.qty}</div>}</div>
+                <div className="ecn-fg" style={{ marginBottom: 0 }}><label className="ecn-fl">Total tickets for sale</label><input className={`ecn-fi${ae.qty ? " ferr" : ""}`} type="number" min="1" step="1" inputMode="numeric" placeholder="100" aria-invalid={!!ae.qty} value={tk.qty} onKeyDown={blockNonNumericKeys(false)} onChange={e => upd(act, "qty", intOnly(e.target.value))} />{ae.qty && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.qty}</div>}</div>
                 <div className="ecn-fg" style={{ marginBottom: 0 }}><label className="ecn-fl">Max per customer</label><input className={`ecn-fi${ae.max ? " ferr" : ""}`} type="number" min="1" step="1" inputMode="numeric" placeholder="10" aria-invalid={!!ae.max} value={tk.max} onKeyDown={blockNonNumericKeys(false)} onChange={e => upd(act, "max", intOnly(e.target.value))} />{ae.max && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.max}</div>}</div>
               </div>
+              <div style={{ marginTop: 6, fontSize: 11.5, lineHeight: 1.4, color: "var(--mu)" }}>Max per customer is for the whole event, not one order: tickets a customer already bought count toward it.</div>
               <div className="ecn-fg" style={{ marginTop: 13, marginBottom: 0 }}>
                 <label className="ecn-fl">Description <span style={{ color: "var(--mu)", fontWeight: 500 }}>(optional)</span></label>
                 <textarea className="ecn-fta" style={{ minHeight: 60 }} placeholder="e.g., Includes entry and one drink" value={tk.desc} onChange={e => upd(act, "desc", e.target.value)} />
@@ -1399,7 +1409,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
               <div className="ecn-pl">LOCATION</div><div className="ecn-pv" style={{ fontSize: 12.5 }}>{isShows && tk.showDateId && tk.showDateId !== "all" ? (f.showDates?.find(d => d.id === tk.showDateId)?.venue || f.venue || "\u2014") : (f.venue || "\u2014")}</div>
               <div className="ecn-fdv" />
               <div className="ecn-fee"><span>Ticket Price:</span><span>{$n(p)}</span></div>
-              <div className="ecn-fee"><span>Tax:</span><span>{$n(tax)}</span></div>
+              <div className="ecn-fee"><span>Tax (estimate):</span><span>{$n(tax)}</span></div>
               <div className="ecn-fdv" />
               <div className="ecn-fee"><span>Subtotal:</span><span>{$n(s2)}</span></div>
               <div className="ecn-fee"><span>{feeLabel}:</span><span>{$n(tf)}</span></div>
