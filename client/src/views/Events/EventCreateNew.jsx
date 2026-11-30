@@ -506,7 +506,7 @@ function DateField({ value, onChange, hasError, minToday = true, id }) {
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 const uid = () => Math.random().toString(36).slice(2, 8);
 const CATS = ["Athletics", "Student Life", "Academic", "Alumni", "Community", "Arts & Culture", "Greek Life", "Career", "Conference", "Other"];
-const TKTS = ["General Admission", "VIP", "Early Bird", "Student", "Senior", "Group", "Custom"];
+const TKTS = ["General Admission", "Free", "VIP", "Early Bird", "Student", "Senior", "Group", "Custom"];
 const KT = [{ v: "number", l: "Count" }, { v: "currency", l: "Currency ($)" }, { v: "percentage", l: "Percentage (%)" }];
 const CHS = [
   { id: "dash", n: "Dashboard Alerts", d: "Real-time in-app", ic: "bell", on: true },
@@ -1203,7 +1203,12 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
   const del = i => { const rm = tix[i]; if (tix.length === 1) return; const t = tix.filter((_, j) => j !== i); sy(t); setAct(Math.min(act, t.length - 1)); if (rm?.id) setTixErrs(p => { const n = { ...p }; delete n[rm.id]; return n; }); };
   const upd = (i, k, v) => {
     const id = tix[i]?.id;
-    sy(tix.map((ti, j) => j === i ? { ...ti, [k]: v } : ti));
+    sy(tix.map((ti, j) => {
+      if (j !== i) return ti;
+      if (k === "type" && v === "Free") return { ...ti, type: v, price: "0" }; // a Free ticket costs $0
+      if (k === "type" && ti.type === "Free" && v !== "Free") return { ...ti, type: v, price: "" }; // leaving Free: set a price
+      return { ...ti, [k]: v };
+    }));
     // Clear the field's error as soon as the user edits it
     if (id && tixErrs[id]?.[k]) setTixErrs(p => { const fe = { ...p[id] }; delete fe[k]; const n = { ...p }; if (Object.keys(fe).length) n[id] = fe; else delete n[id]; return n; });
   };
@@ -1223,6 +1228,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
       if (t.type === "Custom" && !t.customName?.trim()) fe.customName = "Enter a name for this custom ticket";
       if (t.price === "" || t.price === null || t.price === undefined) fe.price = "Price is required";
       else if (isNaN(parseFloat(t.price)) || parseFloat(t.price) < 0) fe.price = "Price must be $0 (free) or more";
+      else if (t.type === "Free" && parseFloat(t.price) > 0) fe.price = "A ticket titled Free must cost $0";
       if (t.qty === "" || t.qty === null || t.qty === undefined) fe.qty = "Total tickets for sale is required";
       else if (isNaN(parseInt(t.qty, 10)) || parseInt(t.qty, 10) <= 0) fe.qty = "Total tickets for sale must be at least 1";
       const maxN = parseInt(t.max, 10);
@@ -1384,7 +1390,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
                   </div>
                 </div>
               )}
-              <div className="ecn-fg"><label className="ecn-fl">Price (USD)</label><input className={`ecn-fi${ae.price ? " ferr" : ""}`} type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00" aria-invalid={!!ae.price} value={tk.price} onKeyDown={blockNonNumericKeys(true)} onChange={e => upd(act, "price", decOnly(e.target.value))} />{ae.price ? <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.price}</div> : <div style={{ marginTop: 6, fontSize: 11.5, lineHeight: 1.4, color: "var(--mu)" }}>Enter 0 for a free ticket: no fees, and the customer does not pay.</div>}</div>
+              <div className="ecn-fg"><label className="ecn-fl">Price (USD)</label><input className={`ecn-fi${ae.price ? " ferr" : ""}`} type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00" aria-invalid={!!ae.price} value={tk.price} readOnly={tk.type === "Free"} onKeyDown={blockNonNumericKeys(true)} onChange={e => upd(act, "price", decOnly(e.target.value))} />{ae.price ? <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.price}</div> : <div style={{ marginTop: 6, fontSize: 11.5, lineHeight: 1.4, color: "var(--mu)" }}>Enter 0 for a free ticket: no fees, and the customer does not pay.</div>}</div>
               <div className="ecn-fr">
                 <div className="ecn-fg" style={{ marginBottom: 0 }}><label className="ecn-fl">Total tickets for sale</label><input className={`ecn-fi${ae.qty ? " ferr" : ""}`} type="number" min="1" step="1" inputMode="numeric" placeholder="100" aria-invalid={!!ae.qty} value={tk.qty} onKeyDown={blockNonNumericKeys(false)} onChange={e => upd(act, "qty", intOnly(e.target.value))} />{ae.qty && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.qty}</div>}</div>
                 <div className="ecn-fg" style={{ marginBottom: 0 }}><label className="ecn-fl">Max per customer</label><input className={`ecn-fi${ae.max ? " ferr" : ""}`} type="number" min="1" step="1" inputMode="numeric" placeholder="10" aria-invalid={!!ae.max} value={tk.max} onKeyDown={blockNonNumericKeys(false)} onChange={e => upd(act, "max", intOnly(e.target.value))} />{ae.max && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.max}</div>}</div>
@@ -1450,7 +1456,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
                 setTimeout(sendData, 1000);
                 setTimeout(sendData, 2000);
                 setTimeout(sendData, 3000);
-              }}><I n="chk" s={13} c="#fff" w={2.5} />&nbsp; Test Purchase — {$n(pays)}</button>
+              }}><I n="chk" s={13} c="#fff" w={2.5} />&nbsp; {isFree ? "Test Get Free Ticket" : <>Test Purchase — {$n(pays)}</>}</button>
             </div>
           </div>
         </div>
