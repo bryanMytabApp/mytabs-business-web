@@ -1222,7 +1222,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
       if (!t.type) fe.type = "Select a ticket title";
       if (t.type === "Custom" && !t.customName?.trim()) fe.customName = "Enter a name for this custom ticket";
       if (t.price === "" || t.price === null || t.price === undefined) fe.price = "Price is required";
-      else if (isNaN(parseFloat(t.price)) || parseFloat(t.price) <= 0) fe.price = "Price must be greater than $0";
+      else if (isNaN(parseFloat(t.price)) || parseFloat(t.price) < 0) fe.price = "Price must be $0 (free) or more";
       if (t.qty === "" || t.qty === null || t.qty === undefined) fe.qty = "Total tickets for sale is required";
       else if (isNaN(parseInt(t.qty, 10)) || parseInt(t.qty, 10) <= 0) fe.qty = "Total tickets for sale must be at least 1";
       const maxN = parseInt(t.max, 10);
@@ -1252,6 +1252,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
     return { errors, firstBadIndex, summary, count: Object.keys(errors).length };
   };
   const p = parseFloat(tk.price) || 0;
+  const isFree = tk.price !== "" && tk.price !== null && tk.price !== undefined && p === 0; // a $0 ticket: free, no fees
   const tax = p * 0.0825; // estimate at 8.25%, the rate the ticket page uses; the real tax is worked out at checkout
   const s2 = p + tax;
   // The fee schedule is locked at the event's PUBLISH time. For an existing event
@@ -1261,8 +1262,8 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
   const feeLabel = ticketFeeLabel(feeScheduleDate);
   // Tabs fee basis is the ticket subtotal (the price), not price+tax; preview is a
   // single ticket.
-  const tf = computeTabsFee(p, 1, feeScheduleDate);
-  const sf = s2 * 0.029 + 0.30;
+  const tf = isFree ? 0 : computeTabsFee(p, 1, feeScheduleDate);
+  const sf = isFree ? 0 : s2 * 0.029 + 0.30;
   const pays = s2 + tf + sf;
   const $n = n => n > 0 ? `$${n.toFixed(2)}` : "$0.00";
   const fd = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "\u2014";
@@ -1383,7 +1384,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
                   </div>
                 </div>
               )}
-              <div className="ecn-fg"><label className="ecn-fl">Price (USD)</label><input className={`ecn-fi${ae.price ? " ferr" : ""}`} type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00" aria-invalid={!!ae.price} value={tk.price} onKeyDown={blockNonNumericKeys(true)} onChange={e => upd(act, "price", decOnly(e.target.value))} />{ae.price && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.price}</div>}</div>
+              <div className="ecn-fg"><label className="ecn-fl">Price (USD)</label><input className={`ecn-fi${ae.price ? " ferr" : ""}`} type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00" aria-invalid={!!ae.price} value={tk.price} onKeyDown={blockNonNumericKeys(true)} onChange={e => upd(act, "price", decOnly(e.target.value))} />{ae.price ? <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.price}</div> : <div style={{ marginTop: 6, fontSize: 11.5, lineHeight: 1.4, color: "var(--mu)" }}>Enter 0 for a free ticket: no fees, and the customer does not pay.</div>}</div>
               <div className="ecn-fr">
                 <div className="ecn-fg" style={{ marginBottom: 0 }}><label className="ecn-fl">Total tickets for sale</label><input className={`ecn-fi${ae.qty ? " ferr" : ""}`} type="number" min="1" step="1" inputMode="numeric" placeholder="100" aria-invalid={!!ae.qty} value={tk.qty} onKeyDown={blockNonNumericKeys(false)} onChange={e => upd(act, "qty", intOnly(e.target.value))} />{ae.qty && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.qty}</div>}</div>
                 <div className="ecn-fg" style={{ marginBottom: 0 }}><label className="ecn-fl">Max per customer</label><input className={`ecn-fi${ae.max ? " ferr" : ""}`} type="number" min="1" step="1" inputMode="numeric" placeholder="10" aria-invalid={!!ae.max} value={tk.max} onKeyDown={blockNonNumericKeys(false)} onChange={e => upd(act, "max", intOnly(e.target.value))} />{ae.max && <div className="ecn-ferr" role="alert">{"\u26A0"} {ae.max}</div>}</div>
@@ -1415,7 +1416,7 @@ function P_Ticketing({ f, u, next, back, steps, stepNum }) {
               <div className="ecn-fee"><span>{feeLabel}:</span><span>{$n(tf)}</span></div>
               <div className="ecn-fee"><span>Stripe Fee (~2.9% + $0.30):</span><span>{$n(sf)}</span></div>
               <div className="ecn-fdv" />
-              <div className="ecn-fee fb"><span>Customer Pays:</span><span>{$n(pays)}</span></div>
+              <div className="ecn-fee fb"><span>Customer Pays:</span><span>{isFree ? "Free" : $n(pays)}</span></div>
               <div className="ecn-fee fg2"><span>You Receive:</span><span>{$n(p)}</span></div>
               <button className="ecn-tbtn" onClick={() => {
                 if (!f.name) { toast.error("Please enter an event name first"); return; }
