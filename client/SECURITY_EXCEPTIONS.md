@@ -10,6 +10,21 @@ the deployment pipeline (`scripts/security/`).
 
 ---
 
+## Remediation Log (2026-12-07)
+
+- **Upgraded `react-router-dom`** 6.x -> 7.18.7 (`react-router` high advisories: open redirect and
+  related; the router ships in the browser bundle, so this was fixed, not accepted). The app only
+  uses the `react-router-dom` entry point, unchanged. Jest 27 (react-scripts 5) cannot read the
+  package `exports` map, so `package.json` maps `react-router` and `react-router/dom` for tests.
+  Full suite passes (134 suites, 1316 tests).
+- **`npm audit fix`** (no breaking changes): cleared `cross-spawn` (critical) and refreshed a
+  set of transitive build packages. Lockfile regenerated because the committed one was out of
+  sync with `package.json`.
+- **Accepted `sockjs`** (high): dev-server transport reached only via webpack-dev-server; same
+  family as the accepted `websocket-driver`. Added to `sast-allowlist.json` (scope `dev`).
+
+---
+
 ## Remediation Log (2026-10-17)
 
 - **Upgraded `proxy-addr`** 2.0.7 → 2.0.8 (transitive via react-scripts →

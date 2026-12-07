@@ -7,7 +7,7 @@
     "the gate, so newly introduced production vulnerabilities are caught.",
     "Keep this in sync with client/SECURITY_EXCEPTIONS.md; review quarterly."
   ],
-  "lastReviewed": "2026-10-17",
+  "lastReviewed": "2026-12-07",
   "nextReview": "2026-12-22",
   "acceptedPackages": [
     {
@@ -384,6 +384,11 @@
       "name": "source-map-js",
       "reason": "CSS/source-map build tooling (via react-scripts postcss pipeline). Build-time only, not shipped. Added 2026-10-17. SECURITY_EXCEPTIONS.md #2.",
       "scope": "build"
+    },
+    {
+      "name": "sockjs",
+      "reason": "Dev-server transport (webpack-dev-server -> sockjs); not in the shipped bundle. Same family as the accepted websocket-driver. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "dev"
     }
   ]
 }
