@@ -467,6 +467,9 @@ const MyTicketsView = () => {
                 <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", fontSize: 14, color: "color-mix(in srgb, #4a6080 var(--ktd-text-mix, 100%), #fff)" }}>{"\u2315"}</span>
                 <input className="tv-search" placeholder="Search events..." value={search} onChange={e => setSearch(e.target.value)} />
               </div>
+              <a className="tv-verify" href="/refund-requests" style={{ textDecoration: "none" }}>
+                Refund requests
+              </a>
               <button type="button" className="tv-verify" onClick={openVerifyApp}>
                 Verify Tickets
               </button>

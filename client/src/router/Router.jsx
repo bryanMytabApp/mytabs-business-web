@@ -132,6 +132,7 @@ const SubscriptionSuccess = lazy(() => import("../views/Subscription/Subscriptio
 
 // Ticket views
 const MyTicketsView = lazy(() => import("../views/MyTickets/MyTicketsView"));
+const RefundRequestsView = lazy(() => import("../views/MyTickets/RefundRequestsView"));
 const TicketPurchase = lazy(() => import("../views/Tickets/TicketPurchase"));
 const TicketSuccess = lazy(() => import("../views/Tickets/TicketSuccess"));
 const TicketCancel = lazy(() => import("../views/Tickets/TicketCancel"));
@@ -504,6 +505,11 @@ const router = createBrowserRouter([
           {
             path: "my-tickets",
             element: <LazyRoute><MyTicketsView /></LazyRoute>,
+            loader: () => routerHandler(true),
+          },
+          {
+            path: "refund-requests",
+            element: <LazyRoute><RefundRequestsView /></LazyRoute>,
             loader: () => routerHandler(true),
           },
           {
