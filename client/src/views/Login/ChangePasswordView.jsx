@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import logo from "../../assets/logo.png";
 import { MTBButton, MTBInput } from "../../components/";
 import { changePassword, completeNewPasswordChallenge } from "../../services/authService";
+import { validateNewPassword } from "../../utils/passwordChallenge";
 import "./ChangePasswordView.css";
 
 export default function ChangePasswordView() {
@@ -75,30 +76,7 @@ export default function ChangePasswordView() {
     setConfirmPassword(value.slice(0, 50));
   };
 
-  const validatePassword = (password) => {
-    const minLength = 8;
-    const hasUpperCase = /[A-Z]/.test(password);
-    const hasLowerCase = /[a-z]/.test(password);
-    const hasNumber = /[0-9]/.test(password);
-    const hasSpecialChar = /[!@#$%^&*]/.test(password);
-
-    if (password.length < minLength) {
-      return "Password must be at least 8 characters long";
-    }
-    if (!hasUpperCase) {
-      return "Password must contain at least 1 uppercase letter";
-    }
-    if (!hasLowerCase) {
-      return "Password must contain at least 1 lowercase letter";
-    }
-    if (!hasNumber) {
-      return "Password must contain at least 1 number";
-    }
-    if (!hasSpecialChar) {
-      return "Password must contain at least 1 special character (!@#$%^&*)";
-    }
-    return null;
-  };
+  const validatePassword = validateNewPassword;
 
   const handleChangePassword = async () => {
     if (isLoading) {
@@ -150,6 +128,7 @@ export default function ChangePasswordView() {
         // Store tokens
         localStorage.setItem("refToken", result.RefreshToken);
         localStorage.setItem("idToken", result.IdToken);
+        if (result.AccessToken) localStorage.setItem("accessToken", result.AccessToken);
         localStorage.setItem("username", challengeData.username);
 
         // Clear challenge data
@@ -347,7 +326,7 @@ export default function ChangePasswordView() {
           <div className='password-requirements'>
             <p>Password must contain:</p>
             <ul>
-              <li>At least 8 characters</li>
+              <li>At least 11 characters</li>
               <li>At least 1 uppercase letter</li>
               <li>At least 1 lowercase letter</li>
               <li>At least 1 number</li>

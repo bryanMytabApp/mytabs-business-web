@@ -1,4 +1,5 @@
 import React, { Suspense, lazy } from "react";
+import { hasPasswordChallenge } from "../utils/passwordChallenge";
 import { createBrowserRouter, RouterProvider, redirect, Outlet, useLocation } from "react-router-dom";
 import ErrorPage from "./ErrorPage";
 import ErrorBoundary from "../components/ErrorBoundary";
@@ -290,7 +291,8 @@ const router = createBrowserRouter([
       {
         path: "change-password",
         element: <LazyRoute><ChangePasswordView /></LazyRoute>,
-        loader: () => routerHandler(true, true),
+        // A first sign-in with a temporary password has no session yet: it may open this page while its challenge is waiting.
+        loader: () => routerHandler(!hasPasswordChallenge(), true),
       },
       {
         path: "delete-account",
