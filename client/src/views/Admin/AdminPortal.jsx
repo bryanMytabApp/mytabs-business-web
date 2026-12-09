@@ -169,7 +169,7 @@ const AdminPortal = () => {
       // Fetch subscription status for each business
       const subPromises = businessArray.map(async (business) => {
         try {
-          const subResponse = await fetch(`${API_URL}subscription/${business.userId}`);
+          const subResponse = await fetch(`${API_URL}subscription/${business.userId}`, { headers });
           if (subResponse.ok) {
             const subData = await subResponse.json();
             return { userId: business.userId, subscription: subData };

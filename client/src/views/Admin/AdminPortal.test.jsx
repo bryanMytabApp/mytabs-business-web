@@ -113,6 +113,23 @@ describe("AdminPortal — Pricing Console gating", () => {
     expect(screen.getByTestId("business-pinned-version")).toHaveTextContent("2026-09-06");
   });
 
+  it("sends the signed-in token when it reads each business's subscription", async () => {
+    isSuperAdmin.mockReturnValue(true);
+    const business = { _id: "b1", userId: "u1", name: "Acme Venue", businessCode: "ACME" };
+    global.fetch = jest.fn().mockImplementation((url) => {
+      if (typeof url === "string" && url.includes("business/admin/all")) {
+        return Promise.resolve({ ok: true, status: 200, json: async () => [business], text: async () => "[]" });
+      }
+      return Promise.resolve({ ok: true, status: 200, json: async () => ({}), text: async () => "{}" });
+    });
+    renderPortal();
+    await waitFor(() => {
+      expect(global.fetch.mock.calls.some(([u]) => typeof u === "string" && /subscription\/u1$/.test(u))).toBe(true);
+    });
+    const call = global.fetch.mock.calls.find(([u]) => typeof u === "string" && /subscription\/u1$/.test(u));
+    expect(call[1]).toEqual({ headers: { Authorization: "Bearer fake.jwt.token" } });
+  });
+
   it("passes fetched ORGANIZATION accounts into the pricing console so orgs like 'Urban HTX' appear in the picker", async () => {
     isSuperAdmin.mockReturnValue(true);
     const user = userEvent.setup();
