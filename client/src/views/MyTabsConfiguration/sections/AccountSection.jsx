@@ -5,6 +5,7 @@ import SettingsFieldGroup from '../components/SettingsFieldGroup';
 import { changePassword } from '../../../services/authService';
 import { toast } from 'react-toastify';
 import http from '../../../utils/axios/http';
+import QRCode from 'qrcode';
 
 const inputStyle = {
   width: '100%',
@@ -150,6 +151,17 @@ const MfaSetup = () => {
     ? `otpauth://totp/KeepTabs:${username}?secret=${secretCode}&issuer=KeepTabs`
     : '';
 
+  // Draw the QR in the browser so the authenticator secret is never sent to another site.
+  const [qrDataUrl, setQrDataUrl] = useState('');
+  useEffect(() => {
+    let cancelled = false;
+    if (!otpauthUri) { setQrDataUrl(''); return undefined; }
+    QRCode.toDataURL(otpauthUri, { width: 200, margin: 1 })
+      .then((url) => { if (!cancelled) setQrDataUrl(url); })
+      .catch(() => { if (!cancelled) setQrDataUrl(''); });
+    return () => { cancelled = true; };
+  }, [otpauthUri]);
+
   if (loading) return <CircularProgress size={24} />;
 
   return (
@@ -192,10 +204,10 @@ const MfaSetup = () => {
             Open your authenticator app (Google Authenticator, Authy, etc.) and scan this code, or enter the secret manually.
           </Typography>
 
-          {/* QR Code using a free API */}
+          {/* QR drawn in the browser: the secret never leaves this page */}
           <Box sx={{ mb: 2 }}>
             <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(otpauthUri)}`}
+              src={qrDataUrl}
               alt="MFA QR Code"
               style={{ width: 200, height: 200, borderRadius: 8 }}
             />

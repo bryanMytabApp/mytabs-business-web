@@ -23,16 +23,6 @@ import {
 import { clearSession } from "../../utils/auth/session";
 import ThemeToggle from "../../theme/ThemeToggle";
 
-const loadScript = (src) =>
-  new Promise((resolve, reject) => {
-    if (document.querySelector(`script[src="${src}"]`)) return resolve();
-    const s = document.createElement("script");
-    s.src = src;
-    s.onload = resolve;
-    s.onerror = reject;
-    document.head.appendChild(s);
-  });
-
 // Plan_Name_Map: PLAN_LEVELS is ordered Starter=level1 ... Enterprise=level4, so the
 // index in PLAN_LEVELS + 1 is the code numeric level (Req 4.1). Names come from the config,
 // not hardcoded, so the four cards render the Price_Card names.
@@ -265,7 +255,8 @@ const SubscriptionView = () => {
   useEffect(() => {
     let renderer, scene, camera, animId;
     const init = async () => {
-      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
+      // three is bundled with our build (no CDN request).
+      window.THREE = window.THREE || (await import("three"));
       // Wait for THREE to be available on window
       let attempts = 0;
       while (!window.THREE && attempts < 20) {
@@ -278,7 +269,10 @@ const SubscriptionView = () => {
       scene = new T.Scene();
       camera = new T.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
       camera.position.z = 6;
-      renderer = new T.WebGLRenderer({ canvas: canvasRef.current, alpha: true, antialias: true });
+      // Browsers without WebGL (and tests) skip the 3D phone instead of crashing the page.
+      try {
+        renderer = new T.WebGLRenderer({ canvas: canvasRef.current, alpha: true, antialias: true });
+      } catch (e) { console.warn('WebGL unavailable; skipping 3D background'); setLoaded(true); return; }
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -350,8 +344,9 @@ const SubscriptionView = () => {
   useEffect(() => {
     if (!loaded) return;
     const bootstrap = async () => {
-      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js");
-      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js");
+      // gsap and ScrollTrigger are bundled with our build (no CDN request).
+      if (!window.gsap) window.gsap = (await import("gsap/dist/gsap")).gsap;
+      if (!window.ScrollTrigger) window.ScrollTrigger = (await import("gsap/dist/ScrollTrigger")).ScrollTrigger;
       let attempts = 0;
       while (!window.gsap && attempts < 20) { await new Promise(r => setTimeout(r, 100)); attempts++; }
       const gsap = window.gsap;
