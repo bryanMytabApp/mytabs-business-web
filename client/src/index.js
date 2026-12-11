@@ -17,12 +17,11 @@ import 'material-icons/iconfont/material-icons.css';
 import 'material-symbols/outlined.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import { initTelemetry } from './telemetry/telemetry';
+import { startTelemetryWithConsent } from './telemetry/consentGate';
 
-// Initialize the batched telemetry SDK (app='keeptabs') at boot. Emits a
-// heartbeat + session and wires browser lifecycle/error handlers. Safe no-op
-// until emitter credentials are provisioned (config.telemetry).
-initTelemetry();
+// Start the batched telemetry SDK (app='keeptabs') only after the visitor accepts all cookies in the
+// banner (GDPR); it stops again if they switch to necessary-only. Safe no-op until emitter credentials exist.
+startTelemetryWithConsent();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
