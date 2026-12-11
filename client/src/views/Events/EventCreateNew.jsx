@@ -18,7 +18,6 @@ const EventMembers = React.lazy(() => import("./EventMembers"));
 
 // ─── STYLES ───────────────────────────────────────────────────────────────────
 const G = `
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 :root{
 --or:#F5A623;--ord:#E09415;--te:#5BB8C1;--ted:#3D9DA6;
 --tx:var(--ktd-ink, #2d3748);--mu:var(--ktd-ink-mute, #8a9ab0);--li:#c4cdd6;

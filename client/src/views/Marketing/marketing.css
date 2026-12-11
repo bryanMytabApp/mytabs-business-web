@@ -28,14 +28,12 @@
  */
 
 /* ==========================================================================
- * 1. Font import — Nunito (Design_Document body font).
+ * 1. Font — Nunito (Design_Document body font).
  *
- * MarketingLayout injects the fonts.googleapis.com / fonts.gstatic.com
- * `preconnect` links; this @import pulls the actual stylesheet. Kept at the top
- * of the file per CSS @import ordering rules. If the network is unavailable the
- * system-font fallback stack below keeps the site readable.
+ * Nunito is served from our own build (@fontsource/nunito, imported in
+ * src/index.js); nothing is fetched from another host. If the font fails to
+ * load, the system-font fallback stack below keeps the site readable.
  * ========================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap");
 
 /* ==========================================================================
  * 2. Palette + radius/shadow custom properties (Design_Document tokens).

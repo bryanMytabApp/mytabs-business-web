@@ -4,7 +4,6 @@ import ticketManagementService from '../../services/ticketManagementService';
 
 // ─── STYLES (mirrors the EventCreateNew "ecn-*" design system, namespaced csv-*) ─
 const CSV = `
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 .csv-wrap{min-height:100vh;background:var(--ktd-bg, linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%));padding:24px;font-family:'Nunito',sans-serif;color:var(--ktd-ink, #2d3748);overflow-x:hidden}
 .csv-page{max-width:1000px;margin:0 auto;animation:csvFadeUp .25s ease both}
 .csv-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}

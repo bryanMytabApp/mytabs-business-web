@@ -1,6 +1,20 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+// Fonts and icon fonts are served from our own build (no Google or CDN requests).
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/400-italic.css';
+import '@fontsource/nunito/500.css';
+import '@fontsource/nunito/600.css';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/800.css';
+import '@fontsource/nunito/900.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/700.css';
+import 'material-icons/iconfont/material-icons.css';
+import 'material-symbols/outlined.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { initTelemetry } from './telemetry/telemetry';

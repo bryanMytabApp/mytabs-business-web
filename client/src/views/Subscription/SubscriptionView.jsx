@@ -374,7 +374,6 @@ const SubscriptionView = () => {
   return (
     <div style={{ background: "var(--ktd-hero-bg, linear-gradient(135deg, #c8a96e 0%, #a8c4a0 18%, #5bbfbf 38%, #3aaccc 55%, #2196b8 70%, #1a7ab5 85%, #1560a8 100%))", minHeight: "100vh", fontFamily: "'Nunito', sans-serif", overflowX: "hidden", position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 50 }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap');
         *{box-sizing:border-box;}
         .subscription-page-root{background:var(--ktd-hero-bg, linear-gradient(135deg, #c8a96e 0%, #a8c4a0 18%, #5bbfbf 38%, #3aaccc 55%, #2196b8 70%, #1a7ab5 85%, #1560a8 100%)) !important;}
         .Subscription-view{display:none !important;}

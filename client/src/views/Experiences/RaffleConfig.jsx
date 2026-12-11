@@ -2659,7 +2659,6 @@ Return JSON with keys: entryConfirmation, drawingReminder, winnerAnnouncement, c
   };
 
   const ECN_STYLES = `
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 :root{--or:#F5A623;--ord:#E09415;--te:#5BB8C1;--ted:#3D9DA6;--tx:#2d3748;--mu:#8a9ab0;--li:#c4cdd6;--ca:rgba(255,255,255,.90);--ib:rgba(255,255,255,.95);--ibr:#dde4ed;--sh:0 4px 28px rgba(0,0,0,.08);--ss:0 2px 12px rgba(0,0,0,.05);--tr:.2s cubic-bezier(.4,0,.2,1)}
 .ecn-wrap{min-height:100vh;background:linear-gradient(135deg,#e8f4fd 0%,#dbeeff 35%,#f0f8ff 65%,#e2eeff 100%);padding:24px;font-family:'Nunito',sans-serif;color:var(--tx);overflow-x:hidden}
 .ecn-wrap .MuiOutlinedInput-root{background:#fff}
