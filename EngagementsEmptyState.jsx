@@ -115,7 +115,6 @@ export default function EngagementsEmptyState({
       }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
         /* Written as plain CSS (not Tailwind bracket classes) because this
            sandbox only ships Tailwind's pre-built core utilities — there's

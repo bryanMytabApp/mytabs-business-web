@@ -79,7 +79,6 @@ export default function GiftCard3D() {
   return (
     <div className="stage" style={{ "--accent": accent }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap');
 
         .stage {
           --accent-dark: color-mix(in srgb, var(--accent) 70%, black);
