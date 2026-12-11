@@ -373,7 +373,6 @@ const HomeMainView = () => {
     <div className="hmv-wrap" style={{ minHeight: "100vh", fontFamily: "'Nunito', sans-serif", background: "var(--ktd-bg, linear-gradient(135deg, #e8f4fd 0%, #dbeeff 35%, #f0f8ff 65%, #e2eeff 100%))", overflowX: "hidden", overflowY: "auto", padding: "28px 32px", display: "flex", flexDirection: "column", alignItems: "center" }}>
     <div className="hmv-inner" style={{ maxWidth: "1200px", width: "100%", margin: "0 auto", display: "flex", flexDirection: "column", gap: 24 }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap');
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes slideIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

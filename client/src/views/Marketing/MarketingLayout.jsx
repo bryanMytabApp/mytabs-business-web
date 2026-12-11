@@ -14,9 +14,8 @@
 //     dashboard. The full Design_Document CSS port targets `.marketing-root`
 //     in task 10; the palette custom properties are also set inline here as a
 //     resilient fallback so branding tokens exist before that CSS lands.
-//   - Preconnect to the Design_Document web-font origins
-//     (fonts.googleapis.com and fonts.gstatic.com) for faster font delivery
-//     (Req 16.1). The links are injected into `document.head` in an effect and
+//   - (Fonts are now self-hosted, so no outside font origin is preconnected.)
+//     Any preconnect links are injected into `document.head` in an effect and
 //     removed on unmount, and are idempotent — if a matching preconnect link
 //     already exists (e.g. added to public/index.html), it is left untouched.
 //
@@ -37,15 +36,9 @@ import Footer from "./nav/Footer";
 // layout, hero animation, and responsive breakpoints are appended in task 10.2.
 import "./marketing.css";
 
-// Web-font origins from the Design_Document. Google Fonts serves CSS from
-// fonts.googleapis.com and the font files from fonts.gstatic.com; the latter is
-// a cross-origin font fetch and therefore needs `crossorigin` on its
-// preconnect. Preconnecting to both shaves the connection setup off the
-// critical font request (Req 16.1).
-const FONT_PRECONNECT_ORIGINS = [
-  { href: "https://fonts.googleapis.com", crossOrigin: false },
-  { href: "https://fonts.gstatic.com", crossOrigin: true },
-];
+// Web fonts are hosted by us (see src/fonts.js), so there is no outside font origin to preconnect to: a visitor's address must not go to Google just
+// by opening a page. The list stays (empty) so the effect below keeps working if a first-party origin is ever added.
+const FONT_PRECONNECT_ORIGINS = [];
 
 // Marketing palette custom properties (design.md: --ink/--cream/--teal/--cyan/
 // --amber/--orange) plus the shared Nunito font stack. Set inline on the
