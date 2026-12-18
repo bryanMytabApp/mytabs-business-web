@@ -6,6 +6,7 @@ import { getEvent } from "../../services/eventService";
 import { getMyOrganizations, getOrganizationBusinesses } from "../../services/organizationService";
 import { getEventPicture } from "../../utils/common";
 import EventCreateNew from "./EventCreateNew";
+import PromoteWithYahNest from "./PromoteWithYahNest";
 
 const parseJwt = (token) => {
   if (!token || typeof token !== 'string' || token.split('.').length !== 3) return null;
@@ -33,12 +34,14 @@ const EventEditNew = () => {
   const { eventId } = useParams();
   const navigate = useNavigate();
   const [eventData, setEventData] = useState(null);
+  const [eventOwnerId, setEventOwnerId] = useState(null); // key part of the Events table; used by the YahNest card
   const [prefetchedOrg, setPrefetchedOrg] = useState(null);
   const [, setLoading] = useState(true);
 
   useEffect(() => {
     // Clear previous event data immediately when eventId changes
     setEventData(null);
+    setEventOwnerId(null);
     setPrefetchedOrg(null);
 
     const load = async () => {
@@ -164,6 +167,7 @@ const EventEditNew = () => {
           createdAt: ev.createdAt || null,
         };
 
+        setEventOwnerId(ev.userId || apiUserId);
         setEventData(formData);
       } catch (err) {
         console.error("Failed to load event:", err);
@@ -178,7 +182,12 @@ const EventEditNew = () => {
 
   if (!eventData) return null;
 
-  return <EventCreateNew editMode={true} editData={eventData} eventId={eventId} prefetchedOrg={prefetchedOrg} />;
+  return (
+    <>
+      {eventOwnerId && <PromoteWithYahNest eventUserId={eventOwnerId} eventId={eventId} />}
+      <EventCreateNew editMode={true} editData={eventData} eventId={eventId} prefetchedOrg={prefetchedOrg} />
+    </>
+  );
 };
 
 export default EventEditNew;
