@@ -198,7 +198,7 @@ export default function HomeView() {
     "ai_agent_starter": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
     "ai_agent_pro": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
     "ai_agent_enterprise": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
-    yahnestAds: { description: "Turn an event into an ad with YahNest. Sign up on YahNest, then promote an event from its edit page", icon: analyticsInactiveIcon, iconBg: "#FFE0B2", pricing: "" },
+    yahnestAds: { description: "Turn an event into an ad with YahNest (invite-only for now). Open YahNest, then promote an event from its edit page", icon: analyticsInactiveIcon, iconBg: "#FFE0B2", pricing: "" },
     "experiences": { description: "Raffles, live polls, trivia, and interactive engagement tools for your events", path: "/admin/experiences", icon: experiencesInactiveIcon, iconBg: "#FFF3E0", pricing: "Included" },
   };
 
