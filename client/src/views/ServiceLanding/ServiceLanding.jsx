@@ -7,6 +7,7 @@ import { createServiceCheckout } from "../../services/entitlementService";
 import { submitOrgRequest } from "../../services/organizationService";
 import { getBusiness } from "../../services/businessService";
 import { parseJwt } from "../../utils/common";
+import { openYahNest } from "../yahnestService";
 
 import organizationIcon from "../../assets/menu/userCatalogInactive.svg";
 import shopIcon from "../../assets/menu/shopInactive.svg";
@@ -47,6 +48,22 @@ const serviceDetails = {
     ],
     cta: "Coming Soon",
     ctaAction: "comingsoon",
+  },
+  yahnestAds: {
+    name: "YahNest Ads",
+    icon: organizationIcon,
+    iconBg: "#FFE0B2",
+    pricing: "",
+    tagline: "Turn an event into an ad, with YahNest",
+    description: "YahNest is a separate service with its own sign-in. Sign up there, then promote an event from its edit page: Tabs sends YahNest only the event basics (name, dates, city and ticket counts) and shows you where the ad stands. No customer, buyer or revenue data is shared.",
+    features: [
+      "Sign up on YahNest in a new tab",
+      "Promote an event from its edit page once your account is enabled",
+      "See the ad state and counts on your event",
+      "Payments are simulated for now; nothing is charged",
+    ],
+    cta: "Sign up on YahNest",
+    ctaAction: "external",
   },
   "market-intelligence": {
     name: "Market Intelligence",
@@ -201,7 +218,17 @@ const ServiceLanding = () => {
 
           {/* Right column — call to action */}
           <div className={styles.rightCol}>
-            {service.ctaAction === "comingsoon" ? (
+            {service.ctaAction === "external" ? (
+              <div className={styles.ctaCard}>
+                <h2 className={styles.ctaCardTitle}>Get started</h2>
+                <p className={styles.ctaCardDesc}>
+                  You sign up on YahNest, which opens in a new tab. Payments are simulated for now. Ask your Tabs contact to switch the Promote button on for your account.
+                </p>
+                <button className={styles.ctaButton} onClick={() => openYahNest()}>
+                  {service.cta}
+                </button>
+              </div>
+            ) : service.ctaAction === "comingsoon" ? (
               <div className={styles.ctaCard} style={{ textAlign: "center", padding: "48px 32px" }}>
                 <div style={{ fontSize: 48, marginBottom: 16 }}>🚀</div>
                 <h2 className={styles.ctaCardTitle} style={{ marginBottom: 12 }}>Coming Soon</h2>
