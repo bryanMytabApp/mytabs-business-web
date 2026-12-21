@@ -1,7 +1,7 @@
 import {normalizeOrg} from "./navAccess";
 
 // YahNest Ads in the Tabs Services list (spec .kiro/specs/yahnest-ad-integration, plugins-page version 1).
-// Client only: YahNest keeps its own sign-in, so this entry opens the YahNest site in a new tab.
+// Client only: YahNest keeps its own sign-in (invite-only for now), so this entry opens the YahNest site in a new tab.
 // Limited to the UrbanHTX organization for now (the partner integration is not public yet).
 export const YAHNEST_SERVICE_ID = "yahnestAds";
 export const YAHNEST_SITE_URL = "https://yg.keeptabs.app";
