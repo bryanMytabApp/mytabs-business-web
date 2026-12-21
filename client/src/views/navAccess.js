@@ -12,7 +12,7 @@
 // feature per the sales sheet ("Engagement products are available on every paid plan
 // except Starter"), so they are gated by requiresPlanLevel: 2 — NOT by UrbanHTX org.
 
-const normalizeOrg = (s) => (s || "").replace(/\s+/g, "").toLowerCase();
+export const normalizeOrg = (s) => (s || "").replace(/\s+/g, "").toLowerCase();
 
 // Plan levels in ascending order (Starter=1 … Enterprise=4). Mirrors the backend
 // planLevelResolver so a planId's trailing tier name maps to the same numeric level.

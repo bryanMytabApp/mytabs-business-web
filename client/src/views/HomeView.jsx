@@ -1,9 +1,10 @@
-import React, {useEffect, useRef, useState} from "react";
+import React, {useEffect, useMemo, useRef, useState} from "react";
 import {Outlet, redirect, NavLink, useLocation, useNavigate} from "react-router-dom";
 import {ReactSVG} from "react-svg";
 import {getMyServices} from "../services/entitlementService";
 import {getMyOrganizations} from "../services/organizationService";
 import {filterNavOptions} from "./navAccess";
+import {withYahNestService, openYahNest} from "./yahnestService";
 import {resolveAccountPlanLevel} from "../utils/resolveAccountPlanLevel";
 import "./HomeView.css";
 import logo from "../assets/menu/HomeviewTab.svg";
@@ -197,6 +198,7 @@ export default function HomeView() {
     "ai_agent_starter": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
     "ai_agent_pro": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
     "ai_agent_enterprise": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
+    yahnestAds: { description: "Turn an event into an ad with YahNest. Sign up on YahNest, then promote an event from its edit page", icon: analyticsInactiveIcon, iconBg: "#FFE0B2", pricing: "" },
     "experiences": { description: "Raffles, live polls, trivia, and interactive engagement tools for your events", path: "/admin/experiences", icon: experiencesInactiveIcon, iconBg: "#FFF3E0", pricing: "Included" },
   };
 
@@ -303,8 +305,15 @@ export default function HomeView() {
     return () => { cancelled = true; };
   }, []);
 
+  // YahNest Ads is added for the UrbanHTX organization only (client side; see yahnestService.js).
+  const uiServices = useMemo(
+    () => withYahNestService(headerServices, {userOrgName, meta: serviceUIMeta.yahnestAds}),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [headerServices, userOrgName]
+  );
+
   const searchResults = headerSearch.trim()
-    ? headerServices.filter((s) =>
+    ? uiServices.filter((s) =>
         s.name.toLowerCase().includes(headerSearch.toLowerCase()) ||
         s.description.toLowerCase().includes(headerSearch.toLowerCase())
       )
@@ -599,7 +608,7 @@ export default function HomeView() {
                         </div>
                         <div style={{ maxHeight: 400, overflowY: "auto", padding: "8px 0" }}>
                           {(() => {
-                            const filtered = headerServices.filter((s) => {
+                            const filtered = uiServices.filter((s) => {
                               if (!servicesSearch.trim()) return true;
                               const q = servicesSearch.toLowerCase();
                               return s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q);
@@ -607,7 +616,7 @@ export default function HomeView() {
                             const categories = [...new Set(filtered.map((s) => {
                               if (["organization", "business", "team"].includes(s.id)) return "Management";
                               if (["ticketing", "shop"].includes(s.id)) return "Sales";
-                              if (["events", "ai_agents"].includes(s.id)) return "Marketing";
+                              if (["events", "ai_agents", "yahnestAds"].includes(s.id)) return "Marketing";
                               if (["analytics", "market-intelligence"].includes(s.id)) return "Insights";
                               if (["experiences"].includes(s.id)) return "Engagement";
                               return "Settings";
@@ -615,7 +624,7 @@ export default function HomeView() {
                             const getCategory = (s) => {
                               if (["organization", "business", "team"].includes(s.id)) return "Management";
                               if (["ticketing", "shop"].includes(s.id)) return "Sales";
-                              if (["events", "ai_agents"].includes(s.id)) return "Marketing";
+                              if (["events", "ai_agents", "yahnestAds"].includes(s.id)) return "Marketing";
                               if (["analytics", "market-intelligence"].includes(s.id)) return "Insights";
                               if (["experiences"].includes(s.id)) return "Engagement";
                               return "Settings";
@@ -629,7 +638,9 @@ export default function HomeView() {
                                     className='TopHeaderSearchResult'
                                     style={{ margin: "0 8px 4px", width: "calc(100% - 16px)", borderRadius: 8 }}
                                     onClick={() => {
-                                      if (s.subscribed) {
+                                      if (s.external && s.subscribed) {
+                                        openYahNest();
+                                      } else if (s.subscribed) {
                                         navigate(s.path);
                                       } else {
                                         navigate(`/admin/service/${s.id}`);
@@ -701,7 +712,9 @@ export default function HomeView() {
                               key={s.id}
                               className='TopHeaderSearchResult'
                               onClick={() => {
-                                if (s.subscribed) {
+                                if (s.external && s.subscribed) {
+                                  openYahNest();
+                                } else if (s.subscribed) {
                                   navigate(s.path);
                                 } else {
                                   navigate(`/admin/service/${s.id}`);
