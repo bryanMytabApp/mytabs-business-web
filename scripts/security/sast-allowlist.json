@@ -7,7 +7,7 @@
     "the gate, so newly introduced production vulnerabilities are caught.",
     "Keep this in sync with client/SECURITY_EXCEPTIONS.md; review quarterly."
   ],
-  "lastReviewed": "2026-12-07",
+  "lastReviewed": "2026-12-24",
   "nextReview": "2026-12-22",
   "acceptedPackages": [
     {
@@ -389,6 +389,26 @@
       "name": "sockjs",
       "reason": "Dev-server transport (webpack-dev-server -> sockjs); not in the shipped bundle. Same family as the accepted websocket-driver. SECURITY_EXCEPTIONS.md #2.",
       "scope": "dev"
+    },
+    {
+      "name": "css-select",
+      "reason": "Build-time only (react-scripts -> svgo and renderkid), parses our own HTML/SVG; checked not in the shipped bundle. The fixed releases are ES modules these CommonJS tools cannot load. Added 2026-12-24. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "domutils",
+      "reason": "Build-time only (react-scripts -> css-select, htmlparser2), parses our own HTML/SVG; checked not in the shipped bundle. The fixed releases are ES modules these CommonJS tools cannot load. Added 2026-12-24. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "htmlparser2",
+      "reason": "Build-time only (react-scripts -> html-webpack-plugin -> renderkid), parses our own HTML/SVG; checked not in the shipped bundle. The fixed releases are ES modules these CommonJS tools cannot load. Added 2026-12-24. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
+    },
+    {
+      "name": "renderkid",
+      "reason": "Build-time only (react-scripts -> html-webpack-plugin -> pretty-error), parses our own HTML/SVG; checked not in the shipped bundle. The fixed releases are ES modules these CommonJS tools cannot load. Added 2026-12-24. SECURITY_EXCEPTIONS.md #2.",
+      "scope": "build"
     }
   ]
 }
