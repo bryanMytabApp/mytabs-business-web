@@ -10,6 +10,18 @@ the deployment pipeline (`scripts/security/`).
 
 ---
 
+## Remediation Log (2026-12-24)
+
+- **Upgraded `axios`** 1.20.0 -> 1.23.0 (ships in the browser bundle, so fixed, not accepted).
+- **Upgraded `es-toolkit`** 1.49.0 -> 1.54.0 (via `recharts`; ships in the bundle). Lockfile only.
+- **Accepted `css-select`, `domutils`, `htmlparser2`, `renderkid`** (high): reached only through
+  `react-scripts` while building, on our own HTML and SVG; none appears in the build's source maps.
+  The fixed releases are ES-module-only major versions that the CommonJS tools using them cannot
+  load, and `renderkid` has no newer release. Added to `sast-allowlist.json` (scope `build`).
+- The quarterly review below was due 2026-12-22. This entry is not that review.
+
+---
+
 ## Remediation Log (2026-12-07)
 
 - **Upgraded `react-router-dom`** 6.x -> 7.18.7 (`react-router` high advisories: open redirect and
