@@ -34,7 +34,7 @@ const EventEditNew = () => {
   const { eventId } = useParams();
   const navigate = useNavigate();
   const [eventData, setEventData] = useState(null);
-  const [eventOwnerId, setEventOwnerId] = useState(null); // key part of the Events table; used by the YahNest card
+  const [eventOwnerId, setEventOwnerId] = useState(null); // key part of the Events table; used by the YG Ad Agent card
   const [prefetchedOrg, setPrefetchedOrg] = useState(null);
   const [, setLoading] = useState(true);
 

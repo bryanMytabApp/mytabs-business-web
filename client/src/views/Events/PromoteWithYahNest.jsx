@@ -14,8 +14,8 @@ const isHttps = (url) => {
 const money = (cents) => `$${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 
 /**
- * "Promote with YahNest" card (Figma frame 1). Shown only when the backend says this organizer and event are eligible.
- * The browser sends ids only; YahNest opens in a new tab with the event already filled in (R1, R4, R8).
+ * "Promote with YG Ad Agent" card (Figma frame 1). Shown only when the backend says this organizer and event are eligible.
+ * The browser sends ids only; YG Ad Agent opens in a new tab with the event already filled in (R1, R4, R8).
  */
 const PromoteWithYahNest = ({ eventUserId, eventId }) => {
   const [elig, setElig] = useState(null);
@@ -42,7 +42,7 @@ const PromoteWithYahNest = ({ eventUserId, eventId }) => {
 
   if (!elig) {
     return (
-      <div role="progressbar" aria-label="Checking YahNest" style={{ padding: 16 }}>
+      <div role="progressbar" aria-label="Checking YG Ad Agent" style={{ padding: 16 }}>
         <ReactLoading type="spin" height={24} width={24} color="#00AAD6" />
       </div>
     );
@@ -65,7 +65,7 @@ const PromoteWithYahNest = ({ eventUserId, eventId }) => {
       const r = await fn();
       openLink(r.uiLink, r.mode);
     } catch (e) {
-      setError("We could not reach YahNest. Your event is unchanged. Try again.");
+      setError("We could not reach YG Ad Agent. Your event is unchanged. Try again.");
     } finally {
       setBusy(false);
     }
@@ -73,11 +73,11 @@ const PromoteWithYahNest = ({ eventUserId, eventId }) => {
 
   const req = elig.adRequest;
   return (
-    <section aria-label="Promote with YahNest" style={{ border: "1px solid #D9DEE5", borderRadius: 12, padding: 16, margin: "16px 0", maxWidth: 420 }}>
+    <section aria-label="Promote with YG Ad Agent" style={{ border: "1px solid #D9DEE5", borderRadius: 12, padding: 16, margin: "16px 0", maxWidth: 420 }}>
       <div style={{ fontSize: 13, color: "#5A6472" }}>Fill more seats</div>
       <h3 style={{ margin: "4px 0 8px" }}>Create an ad for this event</h3>
       <p style={{ margin: "0 0 12px", color: "#3A4350" }}>
-        YahNest plans it, writes it and sends it to local publishers. We send your event details to YahNest for you.
+        YG Ad Agent plans it, writes it and sends it to local publishers. We send your event details to YG Ad Agent for you.
       </p>
       {req ? (
         <>
@@ -92,7 +92,7 @@ const PromoteWithYahNest = ({ eventUserId, eventId }) => {
             aria-busy={busy}
             onClick={() => run(() => refreshLink(req.adRequestId, elig.accountId))}
           >
-            Continue on YahNest
+            Continue on YG Ad Agent
           </button>
         </>
       ) : (
@@ -105,7 +105,7 @@ const PromoteWithYahNest = ({ eventUserId, eventId }) => {
             aria-busy={busy}
             onClick={() => run(() => startHandoff(eventUserId, eventId))}
           >
-            Promote with YahNest
+            Promote with YG Ad Agent
           </button>
           {!elig.eligible && <p style={{ margin: "8px 0 0", color: "#5A6472" }}>{elig.reason}</p>}
         </>
@@ -115,11 +115,11 @@ const PromoteWithYahNest = ({ eventUserId, eventId }) => {
           {error}
         </p>
       )}
-      {siteNote && <p style={{ margin: "8px 0 0" }}>We sent your event to YahNest. Sign in there to continue.</p>}
+      {siteNote && <p style={{ margin: "8px 0 0" }}>We sent your event to YG Ad Agent. Sign in there to continue.</p>}
       {fallbackLink && (
         <p style={{ margin: "8px 0 0" }}>
           <a href={fallbackLink} target="_blank" rel="noopener noreferrer">
-            Open YahNest
+            Open YG Ad Agent
           </a>
         </p>
       )}

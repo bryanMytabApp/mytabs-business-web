@@ -26,7 +26,7 @@ beforeEach(() => {
 });
 afterEach(() => localStorage.clear());
 
-describe("EventEditNew with the YahNest card", () => {
+describe("EventEditNew with the YG Ad Agent card", () => {
   it("renders the existing form and the Promote card with the event owner id", async () => {
     renderPage();
     expect(await screen.findByTestId("form")).toHaveTextContent("form for e1");

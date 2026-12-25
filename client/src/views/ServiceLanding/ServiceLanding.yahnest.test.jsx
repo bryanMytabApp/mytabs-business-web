@@ -1,5 +1,5 @@
-// BDD: Given an UrbanHTX organizer on /admin/service/yahnestAds, When they click "Open YahNest",
-// Then YahNest opens in a new tab and nothing is requested from Tabs. (yahnest-ad-integration, plugins-page version 1)
+// BDD: Given an UrbanHTX organizer on /admin/service/yahnestAds, When they click "Open YG Ad Agent",
+// Then YG Ad Agent opens in a new tab and nothing is requested from Tabs. (yahnest-ad-integration, plugins-page version 1)
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -15,22 +15,22 @@ const { createServiceCheckout } = require("../../services/entitlementService");
 
 const renderAt = (id) => render(<MemoryRouter initialEntries={[`/admin/service/${id}`]}><Routes><Route path="/admin/service/:serviceId" element={<ServiceLanding />} /></Routes></MemoryRouter>);
 
-describe("YahNest Ads landing page", () => {
+describe("YG Ad Agent landing page", () => {
   let open; beforeEach(() => { open = jest.spyOn(window, "open").mockImplementation(() => null); createServiceCheckout.mockClear(); });
   afterEach(() => open.mockRestore());
 
-  it("explains the service, says YahNest is invite-only for now, and offers Open YahNest", () => {
+  it("explains the service, says YG Ad Agent is invite-only for now, and offers Open YG Ad Agent", () => {
     renderAt("yahnestAds");
-    expect(screen.getByRole("heading", { name: /yahnest ads/i, level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^open yahnest$/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /yg ad agent/i, level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^open yg ad agent$/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /sign up/i })).not.toBeInTheDocument();
     expect(screen.getAllByText(/invite-only for now/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/ask for an invite/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/simulated/i).length).toBeGreaterThan(0);
   });
-  it("opens YahNest in a new tab on click and starts no checkout", async () => {
-    renderAt("yahnestAds"); await userEvent.click(screen.getByRole("button", { name: /^open yahnest$/i }));
-    expect(open).toHaveBeenCalledWith("https://yg.keeptabs.app", "_blank", "noopener,noreferrer"); expect(createServiceCheckout).not.toHaveBeenCalled();
+  it("opens YG Ad Agent in a new tab on click and starts no checkout", async () => {
+    renderAt("yahnestAds"); await userEvent.click(screen.getByRole("button", { name: /^open yg ad agent$/i }));
+    expect(open).toHaveBeenCalledWith("https://yg-ads.cloud", "_blank", "noopener,noreferrer"); expect(createServiceCheckout).not.toHaveBeenCalled();
   });
-  it("still shows 'service not found' for an unknown service", () => { renderAt("nope"); expect(screen.queryByRole("button", { name: /open yahnest/i })).not.toBeInTheDocument(); });
+  it("still shows 'service not found' for an unknown service", () => { renderAt("nope"); expect(screen.queryByRole("button", { name: /open yg ad agent/i })).not.toBeInTheDocument(); });
 });

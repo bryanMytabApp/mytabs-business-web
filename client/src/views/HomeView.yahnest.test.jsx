@@ -1,4 +1,4 @@
-// BDD: Given the Services list, When an UrbanHTX organizer opens it, Then "YahNest Ads" is listed; for any other organization it is not.
+// BDD: Given the Services list, When an UrbanHTX organizer opens it, Then "YG Ad Agent" is listed; for any other organization it is not.
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -33,14 +33,14 @@ const setup = async (orgName, services = []) => {
 beforeAll(() => { ["log", "warn", "error"].forEach((k) => jest.spyOn(console, k).mockImplementation(() => {})); });
 afterAll(() => jest.restoreAllMocks());
 
-describe("Services list: YahNest Ads", () => {
-  it("lists YahNest Ads for UrbanHTX", async () => { await setup("UrbanHTX"); expect(await screen.findByText("YahNest Ads")).toBeInTheDocument(); });
+describe("Services list: YG Ad Agent", () => {
+  it("lists YG Ad Agent for UrbanHTX", async () => { await setup("UrbanHTX"); expect(await screen.findByText("YG Ad Agent")).toBeInTheDocument(); });
   it("does not list it for another organization or for no organization", async () => {
-    await setup("Other Org"); expect(await screen.findByText("Tabs Shops")).toBeInTheDocument(); expect(screen.queryByText("YahNest Ads")).not.toBeInTheDocument();
+    await setup("Other Org"); expect(await screen.findByText("Tabs Shops")).toBeInTheDocument(); expect(screen.queryByText("YG Ad Agent")).not.toBeInTheDocument();
   });
-  it("opens YahNest in a new tab when it is already enabled, and the landing page when it is not", async () => {
+  it("opens YG Ad Agent in a new tab when it is already enabled, and the landing page when it is not", async () => {
     const open = jest.spyOn(window, "open").mockImplementation(() => null);
-    await setup("UrbanHTX", [{ serviceId: "yahnestAds", name: "YahNest Ads", type: "contract", subscribed: true, status: "active" }]);
-    await userEvent.click(await screen.findByText("YahNest Ads")); expect(open).toHaveBeenCalledWith("https://yg.keeptabs.app", "_blank", "noopener,noreferrer"); open.mockRestore();
+    await setup("UrbanHTX", [{ serviceId: "yahnestAds", name: "YG Ad Agent", type: "contract", subscribed: true, status: "active" }]);
+    await userEvent.click(await screen.findByText("YG Ad Agent")); expect(open).toHaveBeenCalledWith("https://yg-ads.cloud", "_blank", "noopener,noreferrer"); open.mockRestore();
   });
 });

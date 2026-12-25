@@ -2,7 +2,7 @@ import React from "react";
 
 // Plain-words labels for the ad states (R8.1). Unknown values never show raw.
 const LABELS = {
-  brief_received: "Waiting for YahNest",
+  brief_received: "Waiting for YG Ad Agent",
   plan_ready: "Plan ready",
   ad_written: "Ad written",
   order_sent: "Order sent",

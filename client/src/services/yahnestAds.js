@@ -1,7 +1,7 @@
 import http from "../utils/axios/http";
 
-// YahNest ad integration (spec .kiro/specs/yahnest-ad-integration). The browser sends ids only;
-// the backend builds the allowlisted event brief and calls YahNest server to server.
+// YG Ad Agent ad integration (spec .kiro/specs/yahnest-ad-integration). The browser sends ids only;
+// the backend builds the allowlisted event brief and calls YG Ad Agent server to server.
 
 /** Should the Promote button show for this event? Never throws: any failure means "not eligible". */
 export const getEligibility = async (eventUserId, eventId) => {

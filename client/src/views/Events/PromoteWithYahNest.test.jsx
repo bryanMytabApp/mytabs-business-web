@@ -17,7 +17,7 @@ describe("PromoteWithYahNest", () => {
     getEligibility.mockResolvedValue({ eligible: true });
     renderIt();
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: /promote with yahnest/i })).toBeEnabled();
+    expect(await screen.findByRole("button", { name: /promote with yg ad agent/i })).toBeEnabled();
     expect(screen.getByText(/Create an ad for this event/i)).toBeInTheDocument();
   });
   it("renders nothing when the account is not eligible (no entitlement)", async () => {
@@ -35,45 +35,45 @@ describe("PromoteWithYahNest", () => {
   it("shows a disabled button with the plain reason for a past or draft event", async () => {
     getEligibility.mockResolvedValue({ eligible: false, reason: "This event has already started." });
     renderIt();
-    expect(await screen.findByRole("button", { name: /promote with yahnest/i })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: /promote with yg ad agent/i })).toBeDisabled();
     expect(screen.getByText("This event has already started.")).toBeInTheDocument();
   });
   it("starts the hand-off on tap, ignores a second tap while loading, and opens the link in a new tab", async () => {
     getEligibility.mockResolvedValue({ eligible: true });
     let resolve; startHandoff.mockReturnValue(new Promise((r) => { resolve = r; }));
-    renderIt(); const btn = await screen.findByRole("button", { name: /promote with yahnest/i });
+    renderIt(); const btn = await screen.findByRole("button", { name: /promote with yg ad agent/i });
     await userEvent.click(btn); await userEvent.click(btn);
     expect(startHandoff).toHaveBeenCalledTimes(1); expect(startHandoff).toHaveBeenCalledWith("u1", "e1");
     resolve({ adRequestId: "x", uiLink: "https://ui.yg.keeptabs.app/s/1" });
     await waitFor(() => expect(open).toHaveBeenCalledWith("https://ui.yg.keeptabs.app/s/1", "_blank", "noopener,noreferrer"));
   });
-  it("when YahNest only offers its plain site, says the event was sent and to sign in there (no claim of a prefilled chat)", async () => {
+  it("when YG Ad Agent only offers its plain site, says the event was sent and to sign in there (no claim of a prefilled chat)", async () => {
     getEligibility.mockResolvedValue({ eligible: true });
-    startHandoff.mockResolvedValue({ adRequestId: "x", uiLink: "https://yg.keeptabs.app", mode: "site" });
-    renderIt(); await userEvent.click(await screen.findByRole("button", { name: /promote with yahnest/i }));
-    expect(await screen.findByText(/we sent your event to yahnest\. sign in there to continue/i)).toBeInTheDocument();
-    await waitFor(() => expect(open).toHaveBeenCalledWith("https://yg.keeptabs.app", "_blank", "noopener,noreferrer"));
+    startHandoff.mockResolvedValue({ adRequestId: "x", uiLink: "https://yg-ads.cloud", mode: "site" });
+    renderIt(); await userEvent.click(await screen.findByRole("button", { name: /promote with yg ad agent/i }));
+    expect(await screen.findByText(/we sent your event to yg ad agent\. sign in there to continue/i)).toBeInTheDocument();
+    await waitFor(() => expect(open).toHaveBeenCalledWith("https://yg-ads.cloud", "_blank", "noopener,noreferrer"));
   });
-  it("labels the open-request action Continue on YahNest", async () => {
+  it("labels the open-request action Continue on YG Ad Agent", async () => {
     getEligibility.mockResolvedValue({ eligible: true, accountId: "a", adRequest: { adRequestId: "x", state: "brief_received" } });
-    renderIt(); expect(await screen.findByRole("button", { name: /continue on yahnest/i })).toBeInTheDocument();
+    renderIt(); expect(await screen.findByRole("button", { name: /continue on yg ad agent/i })).toBeInTheDocument();
   });
-  it("offers an Open YahNest link when the browser blocks the new tab", async () => {
+  it("offers an Open YG Ad Agent link when the browser blocks the new tab", async () => {
     getEligibility.mockResolvedValue({ eligible: true }); open.mockReturnValue(null);
     startHandoff.mockResolvedValue({ adRequestId: "x", uiLink: "https://ui.yg.keeptabs.app/s/1" });
-    renderIt(); await userEvent.click(await screen.findByRole("button", { name: /promote with yahnest/i }));
-    const link = await screen.findByRole("link", { name: /open yahnest/i });
+    renderIt(); await userEvent.click(await screen.findByRole("button", { name: /promote with yg ad agent/i }));
+    const link = await screen.findByRole("link", { name: /open yg ad agent/i });
     expect(link).toHaveAttribute("href", "https://ui.yg.keeptabs.app/s/1"); expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });
   it("shows a plain error, keeps the button usable, and returns focus to it", async () => {
     getEligibility.mockResolvedValue({ eligible: true }); startHandoff.mockRejectedValue(new Error("x"));
-    renderIt(); const btn = await screen.findByRole("button", { name: /promote with yahnest/i }); await userEvent.click(btn);
-    expect(await screen.findByRole("alert")).toHaveTextContent(/could not reach yahnest.*unchanged.*try again/i);
+    renderIt(); const btn = await screen.findByRole("button", { name: /promote with yg ad agent/i }); await userEvent.click(btn);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not reach yg ad agent.*unchanged.*try again/i);
     expect(btn).toBeEnabled(); expect(btn).toHaveFocus();
   });
   it("never opens a link that is not https", async () => {
     getEligibility.mockResolvedValue({ eligible: true }); startHandoff.mockResolvedValue({ adRequestId: "x", uiLink: "javascript:alert(1)" });
-    renderIt(); await userEvent.click(await screen.findByRole("button", { name: /promote with yahnest/i }));
+    renderIt(); await userEvent.click(await screen.findByRole("button", { name: /promote with yg ad agent/i }));
     expect(await screen.findByRole("alert")).toBeInTheDocument(); expect(open).not.toHaveBeenCalled();
   });
   it("with an open request shows the state chip and Continue instead of a second Promote", async () => {
@@ -81,8 +81,8 @@ describe("PromoteWithYahNest", () => {
     refreshLink.mockResolvedValue({ uiLink: "https://ui.yg.keeptabs.app/s/new" });
     renderIt();
     expect(await screen.findByText("Plan ready")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /promote with yahnest/i })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /continue on yahnest/i }));
+    expect(screen.queryByRole("button", { name: /promote with yg ad agent/i })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /continue on yg ad agent/i }));
     expect(refreshLink).toHaveBeenCalledWith("x", "acct1");
     await waitFor(() => expect(open).toHaveBeenCalledWith("https://ui.yg.keeptabs.app/s/new", "_blank", "noopener,noreferrer"));
   });
