@@ -50,19 +50,19 @@ const serviceDetails = {
     ctaAction: "comingsoon",
   },
   yahnestAds: {
-    name: "YahNest Ads",
+    name: "YG Ad Agent",
     icon: organizationIcon,
     iconBg: "#FFE0B2",
     pricing: "",
-    tagline: "Turn an event into an ad, with YahNest",
-    description: "YahNest is a separate service with its own sign-in, and it is invite-only for now. If you already have a YahNest sign-in, open it, then promote an event from its edit page: Tabs sends YahNest only the event basics (name, dates, city and ticket counts) and shows you where the ad stands. No customer, buyer or revenue data is shared.",
+    tagline: "Turn an event into an ad, with YG Ad Agent",
+    description: "YG Ad Agent is a separate service with its own sign-in, and it is invite-only for now. If you already have a YG Ad Agent sign-in, open it, then promote an event from its edit page: Tabs sends YG Ad Agent only the event basics (name, dates, city and ticket counts) and shows you where the ad stands. No customer, buyer or revenue data is shared.",
     features: [
-      "Open YahNest in a new tab (invite-only for now)",
+      "Open YG Ad Agent in a new tab (invite-only for now)",
       "Promote an event from its edit page once your account is enabled",
       "See the ad state and counts on your event",
       "Payments are simulated for now; nothing is charged",
     ],
-    cta: "Open YahNest",
+    cta: "Open YG Ad Agent",
     ctaAction: "external",
   },
   "market-intelligence": {
@@ -222,7 +222,7 @@ const ServiceLanding = () => {
               <div className={styles.ctaCard}>
                 <h2 className={styles.ctaCardTitle}>Get started</h2>
                 <p className={styles.ctaCardDesc}>
-                  YahNest opens in a new tab. It is invite-only for now, so if you do not have a sign-in, ask for an invite. Payments are simulated for now. Ask your Tabs contact to switch the Promote button on for your account.
+                  YG Ad Agent opens in a new tab. It is invite-only for now, so if you do not have a sign-in, ask for an invite. Payments are simulated for now. Ask your Tabs contact to switch the Promote button on for your account.
                 </p>
                 <button className={styles.ctaButton} onClick={() => openYahNest()}>
                   {service.cta}
