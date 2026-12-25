@@ -133,7 +133,8 @@ const EventEditNew = () => {
           tickets: (ev.tickets || []).filter(t => t.option === "Tabs Tickets" || t.option === "Tickets with Tabs").map(t => ({
             id: t.id || Math.random().toString(36).slice(2, 8),
             type: t.type || "General Admission",
-            price: t.price || "",
+            // ?? and not ||: a stored 0 is a free ticket. A Free ticket's price field is locked, so it must not load blank.
+            price: (t.price ?? "") !== "" ? String(t.price) : t.type === "Free" ? "0" : "",
             qty: t.quantity || "",
             max: String(t.maxPerPurchase || 10),
             desc: t.description || "",
