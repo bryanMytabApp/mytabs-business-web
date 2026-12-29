@@ -2,11 +2,11 @@ import {useEffect, useState} from "react";
 import {getPopupAvailability} from "../../services/yahnestAds";
 import {getBusiness} from "../../services/businessService";
 
-const userIdFromToken = () => {
+const claims = () => {
   try {
-    return JSON.parse(atob(localStorage.getItem("idToken").split(".")[1].replace(/-/g, "+").replace(/_/g, "/")))["custom:user_id"] || null;
+    return JSON.parse(atob(localStorage.getItem("idToken").split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
   } catch (e) {
-    return null;
+    return {};
   }
 };
 
@@ -18,11 +18,16 @@ export default function useYgPopupAvailability() {
     (async () => {
       try {
         let businessId = sessionStorage.getItem("selectedBusinessId");
-        const userId = userIdFromToken();
+        const {"custom:user_id": userId, email = ""} = claims();
         if (!businessId && userId) businessId = (await getBusiness(userId)).data?._id;
         if (!businessId) return;
         const available = await getPopupAvailability(businessId);
-        if (live) setState({available, businessId});
+        let name = "";
+        if (available && userId) {
+          // A name that cannot be read only means YG's field starts empty.
+          name = await getBusiness(userId, businessId).then((r) => r.data?.name || "").catch(() => "");
+        }
+        if (live) setState({available, businessId, who: {name, email}});
       } catch (e) {
         // Leave the popup off.
       }

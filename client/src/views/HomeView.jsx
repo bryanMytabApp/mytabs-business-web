@@ -772,7 +772,7 @@ export default function HomeView() {
           </div>
         </div>
       )}
-      {ygPopupOpen && <YgAdAgentPopup open businessId={ygPopup.businessId} onClose={() => setYgPopupOpen(false)} />}
+      {ygPopupOpen && <YgAdAgentPopup open businessId={ygPopup.businessId} who={ygPopup.who} onClose={() => setYgPopupOpen(false)} />}
       <Dialog open={showLogoutConfirm} onClose={() => setShowLogoutConfirm(false)} PaperProps={{ sx: { borderRadius: '16px', padding: '8px', maxWidth: '380px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.15)' } }}>
         <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', padding: '20px 24px 8px' }}>Log Out</DialogTitle>
         <DialogContent sx={{ padding: '12px 24px' }}>
