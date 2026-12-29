@@ -200,6 +200,16 @@
   cursor: not-allowed;
 }
 
+.ctaLink {
+  align-self: center;
+  margin-top: 14px;
+  font-family: Outfit;
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in srgb, #0077cc var(--ktd-text-mix, 100%), #fff);
+  text-decoration: underline;
+}
+
 .checkoutError {
   font-family: Outfit;
   font-size: 13px;

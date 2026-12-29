@@ -17,12 +17,17 @@ jest.mock("../components/SessionManager", () => { const React = require("react")
 jest.mock("../components/TopHeaderProfile/TopHeaderProfile", () => ({ __esModule: true, default: () => null }));
 jest.mock("../components/SidebarIcon/SidebarIcon", () => ({ __esModule: true, default: () => null }));
 jest.mock("../theme/ThemeToggle", () => ({ __esModule: true, default: () => null }));
+jest.mock("../services/yahnestAds", () => ({ getPopupAvailability: jest.fn(), getJoinUrl: jest.fn() }));
+jest.mock("../services/businessService", () => ({ getBusiness: jest.fn() }));
+const { getPopupAvailability, getJoinUrl } = require("../services/yahnestAds");
+const { getBusiness } = require("../services/businessService");
 const { getMyServices } = require("../services/entitlementService");
 const { getMyOrganizations } = require("../services/organizationService");
 const { resolveAccountPlanLevel } = require("../utils/resolveAccountPlanLevel");
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const setup = async (orgName, services = []) => {
+const setup = async (orgName, services = [], { popup = false } = {}) => {
+  getBusiness.mockResolvedValue({ data: { _id: "BIZ-1" } }); getPopupAvailability.mockResolvedValue(popup); getJoinUrl.mockResolvedValue("https://yg-ads.cloud/plugin#t=a.b");
   getMyServices.mockResolvedValue({ services: [{ serviceId: "shop", name: "Tabs Shops", type: "paid", subscribed: false, status: "available" }, ...services] });
   getMyOrganizations.mockResolvedValue({ data: orgName ? [{ name: orgName }] : [] }); resolveAccountPlanLevel.mockResolvedValue(0);
   localStorage.setItem("idToken", `${b64({ alg: "none" })}.${b64({ sub: "s1", "custom:user_id": "u1" })}.sig`);
@@ -42,5 +47,21 @@ describe("Services list: YG Ad Agent", () => {
     const open = jest.spyOn(window, "open").mockImplementation(() => null);
     await setup("UrbanHTX", [{ serviceId: "yahnestAds", name: "YG Ad Agent", type: "contract", subscribed: true, status: "active" }]);
     await userEvent.click(await screen.findByText("YG Ad Agent")); expect(open).toHaveBeenCalledWith("https://yg-ads.cloud", "_blank", "noopener,noreferrer"); open.mockRestore();
+  });
+});
+
+describe("Services list: YG Ad Agent popup (Requirement 27)", () => {
+  it("when available, is listed for any organization and opens the popup over the current page", async () => {
+    const open = jest.spyOn(window, "open").mockImplementation(() => null);
+    await setup("Other Org", [], { popup: true });
+    await userEvent.click(await screen.findByText("YG Ad Agent"));
+    expect(await screen.findByRole("dialog", { name: "YG Ad Agent" })).toBeInTheDocument();
+    expect(screen.getByText("page body")).toBeInTheDocument(); expect(open).not.toHaveBeenCalled();
+    expect(getPopupAvailability).toHaveBeenCalledWith("BIZ-1"); open.mockRestore();
+  });
+  it("asks about the business picked in the header when there is one", async () => {
+    sessionStorage.setItem("selectedBusinessId", "BIZ-9");
+    await setup("UrbanHTX", [], { popup: true });
+    await waitFor(() => expect(getPopupAvailability).toHaveBeenCalledWith("BIZ-9")); sessionStorage.clear();
   });
 });

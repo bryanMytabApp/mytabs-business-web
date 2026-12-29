@@ -5,6 +5,8 @@ import {getMyServices} from "../services/entitlementService";
 import {getMyOrganizations} from "../services/organizationService";
 import {filterNavOptions} from "./navAccess";
 import {withYahNestService, openYahNest} from "./yahnestService";
+import YgAdAgentPopup from "./YgAdAgentPopup/YgAdAgentPopup";
+import useYgPopupAvailability from "./YgAdAgentPopup/useYgPopupAvailability";
 import {resolveAccountPlanLevel} from "../utils/resolveAccountPlanLevel";
 import "./HomeView.css";
 import logo from "../assets/menu/HomeviewTab.svg";
@@ -198,7 +200,7 @@ export default function HomeView() {
     "ai_agent_starter": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
     "ai_agent_pro": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
     "ai_agent_enterprise": { description: "Automated AI agents that discover, extract, and create draft events from trusted sources 24/7", path: "/admin/ai-agents", icon: aiDiscoveryInactiveIcon, iconBg: "#EBF5FF", pricing: "Free" },
-    yahnestAds: { description: "Turn an event into an ad with YG Ad Agent (invite-only for now). Open YG Ad Agent, then promote an event from its edit page", icon: analyticsInactiveIcon, iconBg: "#FFE0B2", pricing: "" },
+    yahnestAds: { description: "Turn an event into an ad with YG Ad Agent. Sign up or open it, then promote an event from its edit page", icon: analyticsInactiveIcon, iconBg: "#FFE0B2", pricing: "" },
     "experiences": { description: "Raffles, live polls, trivia, and interactive engagement tools for your events", path: "/admin/experiences", icon: experiencesInactiveIcon, iconBg: "#FFF3E0", pricing: "Included" },
   };
 
@@ -305,11 +307,33 @@ export default function HomeView() {
     return () => { cancelled = true; };
   }, []);
 
-  // YG Ad Agent is added for the UrbanHTX organization only (client side; see yahnestService.js).
+  const ygPopup = useYgPopupAvailability();
+  const [ygPopupOpen, setYgPopupOpen] = useState(false);
+  // The old service page address opens the popup over Home.
+  useEffect(() => {
+    if (ygPopup.available && location.pathname === "/admin/service/yahnestAds") {
+      setYgPopupOpen(true);
+      navigate("/admin/home", {replace: true});
+    }
+  }, [ygPopup.available, location.pathname, navigate]);
+
+  const openService = (s) => {
+    if (s.popup) {
+      setYgPopupOpen(true);
+    } else if (s.external && s.subscribed) {
+      openYahNest();
+    } else if (s.subscribed) {
+      navigate(s.path);
+    } else {
+      navigate(`/admin/service/${s.id}`);
+    }
+  };
+
+  // YG Ad Agent: the UrbanHTX organization only until the popup is on, then every business (see yahnestService.js).
   const uiServices = useMemo(
-    () => withYahNestService(headerServices, {userOrgName, meta: serviceUIMeta.yahnestAds}),
+    () => withYahNestService(headerServices, {userOrgName, meta: serviceUIMeta.yahnestAds, popup: ygPopup.available}),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [headerServices, userOrgName]
+    [headerServices, userOrgName, ygPopup.available]
   );
 
   const searchResults = headerSearch.trim()
@@ -638,13 +662,7 @@ export default function HomeView() {
                                     className='TopHeaderSearchResult'
                                     style={{ margin: "0 8px 4px", width: "calc(100% - 16px)", borderRadius: 8 }}
                                     onClick={() => {
-                                      if (s.external && s.subscribed) {
-                                        openYahNest();
-                                      } else if (s.subscribed) {
-                                        navigate(s.path);
-                                      } else {
-                                        navigate(`/admin/service/${s.id}`);
-                                      }
+                                      openService(s);
                                       setServicesOpen(false);
                                       setServicesSearch("");
                                     }}
@@ -712,13 +730,7 @@ export default function HomeView() {
                               key={s.id}
                               className='TopHeaderSearchResult'
                               onClick={() => {
-                                if (s.external && s.subscribed) {
-                                  openYahNest();
-                                } else if (s.subscribed) {
-                                  navigate(s.path);
-                                } else {
-                                  navigate(`/admin/service/${s.id}`);
-                                }
+                                openService(s);
                                 setHeaderSearch("");
                                 setHeaderSearchOpen(false);
                               }}
@@ -760,6 +772,7 @@ export default function HomeView() {
           </div>
         </div>
       )}
+      {ygPopupOpen && <YgAdAgentPopup open businessId={ygPopup.businessId} onClose={() => setYgPopupOpen(false)} />}
       <Dialog open={showLogoutConfirm} onClose={() => setShowLogoutConfirm(false)} PaperProps={{ sx: { borderRadius: '16px', padding: '8px', maxWidth: '380px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.15)' } }}>
         <DialogTitle sx={{ fontFamily: 'Outfit, sans-serif', fontSize: '18px', fontWeight: 600, color: 'var(--ktd-ink, #111827)', padding: '20px 24px 8px' }}>Log Out</DialogTitle>
         <DialogContent sx={{ padding: '12px 24px' }}>

@@ -1,5 +1,5 @@
 // BDD: YG Ad Agent as a service in the Tabs Services list (yahnest-ad-integration, plugins-page version 1).
-import { YAHNEST_SERVICE_ID, YAHNEST_SITE_URL, isYahNestVisible, withYahNestService, openYahNest } from "./yahnestService";
+import { YAHNEST_SERVICE_ID, YAHNEST_SITE_URL, YAHNEST_SIGNUP_URL, isYahNestVisible, withYahNestService, openYahNest } from "./yahnestService";
 
 describe("YG Ad Agent service entry", () => {
   const base = [{ id: "shop", name: "Tabs Shops", subscribed: false }];
@@ -13,6 +13,13 @@ describe("YG Ad Agent service entry", () => {
     const other = withYahNestService(base, { userOrgName: "Other", meta }); expect(other).toBe(base);
     const out = withYahNestService(base, { userOrgName: "UrbanHTX", meta });
     expect(out).toHaveLength(2); expect(out[1]).toMatchObject({ id: YAHNEST_SERVICE_ID, name: "YG Ad Agent", subscribed: false, external: true, path: YAHNEST_SITE_URL });
+  });
+  it("points sign-up at the YG sign-up page, and the Services tile says nothing about invites", () => {
+    expect(YAHNEST_SIGNUP_URL).toBe("https://yg-ads.cloud/signup");
+    const home = require("fs").readFileSync(require("path").join(__dirname, "HomeView.jsx"), "utf8");
+    const tile = home.split("\n").find((l) => l.trim().startsWith("yahnestAds: { description:"));
+    expect(tile).toContain("Turn an event into an ad with YG Ad Agent. Sign up or open it,");
+    expect(tile).not.toMatch(/invit/i);
   });
   it("uses the entitlement the backend reports, and never adds it twice", () => {
     const withEnt = [...base, { id: "yahnestAds", name: "YG Ad Agent", subscribed: true, status: "active" }];
