@@ -104,6 +104,10 @@ http.interceptors.request.use( async function ( config ) {
  *   failure when the local token is stale — otherwise it is a network error.
  */
 const isSessionFailure = (error) => {
+	// Public endpoints need no session, so their failures must never end one
+	// or send a visitor to login.
+	if (error.config?.publicRequest) return false;
+
 	const status = error.response?.status;
 	if (status === 401) return true;
 
