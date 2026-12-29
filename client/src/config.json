@@ -1,6 +1,7 @@
 {
   "backendUrl": "https://16psjhr9ni.execute-api.us-east-1.amazonaws.com/prod/",
   "payoutsUrl": "https://kmxiz6g1uf.execute-api.us-east-1.amazonaws.com/prod/",
+  "publicApiKey": "k6WIaCYqeg8ZToiUi5gYuaybAs0xKHcX5g9mfKbe",
   "bucketUrl": "https://mytabs-core-prod.s3.amazonaws.com/",
   "engagementWebUrl": "http://localhost:3005",
   "env": "prod",

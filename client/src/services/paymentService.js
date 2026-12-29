@@ -23,7 +23,13 @@ export const createCheckoutSession = async (sessionData) => {
 
 export const getSystemSubscriptions = async () => {
   try {
-    const response = await http.get( "payments/subscription/all" );
+    // Public catalog: no sign-in, but API Gateway requires the public API key.
+    // publicRequest stops a rejection from being read as an expired session.
+    const response = await http.get("payments/subscription/all", {
+      headers: { "x-api-key": configJSON.publicApiKey },
+      publicRequest: true,
+      skipBusinessContext: true,
+    });
     return response;
   } catch ( error ) {
     console.error("Error getting system subscriptions", error.response || error)

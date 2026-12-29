@@ -1,6 +1,6 @@
 import http from '../utils/axios/http';
 import configJSON from '../config.json';
-import { listEventPayouts } from './paymentService';
+import { listEventPayouts, getSystemSubscriptions } from './paymentService';
 
 // The organizer-payout endpoints live on a SEPARATE REST API (configJSON.payoutsUrl),
 // called via the shared `http` client with a per-request baseURL override. Mock that
@@ -77,5 +77,20 @@ describe('paymentService.listEventPayouts', () => {
     expect(spy).toHaveBeenCalled();
 
     spy.mockRestore();
+  });
+});
+
+describe('paymentService.getSystemSubscriptions', () => {
+  it('sends the public API key and marks the request public', async () => {
+    http.get.mockResolvedValue({ data: [] });
+
+    await getSystemSubscriptions();
+
+    expect(configJSON.publicApiKey).toBeTruthy();
+    expect(http.get).toHaveBeenCalledWith('payments/subscription/all', {
+      headers: { 'x-api-key': configJSON.publicApiKey },
+      publicRequest: true,
+      skipBusinessContext: true,
+    });
   });
 });
