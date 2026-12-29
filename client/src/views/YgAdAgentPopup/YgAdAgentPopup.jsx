@@ -3,12 +3,12 @@ import {Box, Button, CircularProgress, Dialog, DialogContent, DialogTitle, IconB
 import useMediaQuery from "@mui/material/useMediaQuery";
 import CloseIcon from "@mui/icons-material/Close";
 import {getJoinUrl} from "../../services/yahnestAds";
-import {YG_LINK, YG_NEED_LINK, YG_READY, YG_READY_TIMEOUT_MS} from "./ygPluginMessages";
+import {YG_LINK, YG_NEED_LINK, YG_READY, YG_READY_TIMEOUT_MS, YG_WHO} from "./ygPluginMessages";
 
 /**
  * The YG Ad Agent popup (Requirement 27). Tabs holds only the frame: everything about YG is on YG's own page, so YG can change it without a Tabs release.
  */
-const YgAdAgentPopup = ({open, businessId, onClose}) => {
+const YgAdAgentPopup = ({open, businessId, who, onClose}) => {
   const phone = useMediaQuery("(max-width:600px)");
   const frame = useRef(null);
   const [url, setUrl] = useState("");
@@ -32,7 +32,13 @@ const YgAdAgentPopup = ({open, businessId, onClose}) => {
     const origin = new URL(url).origin;
     if (e.origin !== origin) return;
     const type = e.data && e.data.type;
-    if (type === YG_READY) setStatus("ready");
+    if (type === YG_READY) {
+      setStatus("ready");
+      // Fills YG's empty fields only; sent as a message so it is never in an address.
+      const name = (who?.name || "").slice(0, 80);
+      const email = who?.email || "";
+      if (name || email) target.postMessage({type: YG_WHO, name, email}, origin);
+    }
     if (type === YG_NEED_LINK) {
       try {
         const token = (await getJoinUrl(businessId)).split("#t=")[1];
@@ -41,7 +47,7 @@ const YgAdAgentPopup = ({open, businessId, onClose}) => {
         setStatus("failed");
       }
     }
-  }, [url, businessId]);
+  }, [url, businessId, who]);
 
   useEffect(() => {
     window.addEventListener("message", onMessage);
