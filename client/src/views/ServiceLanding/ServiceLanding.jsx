@@ -7,7 +7,7 @@ import { createServiceCheckout } from "../../services/entitlementService";
 import { submitOrgRequest } from "../../services/organizationService";
 import { getBusiness } from "../../services/businessService";
 import { parseJwt } from "../../utils/common";
-import { openYahNest } from "../yahnestService";
+import { openYahNest, YAHNEST_SIGNUP_URL } from "../yahnestService";
 
 import organizationIcon from "../../assets/menu/userCatalogInactive.svg";
 import shopIcon from "../../assets/menu/shopInactive.svg";
@@ -55,9 +55,9 @@ const serviceDetails = {
     iconBg: "#FFE0B2",
     pricing: "",
     tagline: "Turn an event into an ad, with YG Ad Agent",
-    description: "YG Ad Agent is a separate service with its own sign-in, and it is invite-only for now. If you already have a YG Ad Agent sign-in, open it, then promote an event from its edit page: Tabs sends YG Ad Agent only the event basics (name, dates, city and ticket counts) and shows you where the ad stands. No customer, buyer or revenue data is shared.",
+    description: "YG Ad Agent is a separate service with its own sign-in. Sign up for one, or open it if you already have one, then promote an event from its edit page: Tabs sends YG Ad Agent only the event basics (name, dates, city and ticket counts) and shows you where the ad stands. No customer, buyer or revenue data is shared.",
     features: [
-      "Open YG Ad Agent in a new tab (invite-only for now)",
+      "Open YG Ad Agent in a new tab",
       "Promote an event from its edit page once your account is enabled",
       "See the ad state and counts on your event",
       "Payments are simulated for now; nothing is charged",
@@ -222,11 +222,14 @@ const ServiceLanding = () => {
               <div className={styles.ctaCard}>
                 <h2 className={styles.ctaCardTitle}>Get started</h2>
                 <p className={styles.ctaCardDesc}>
-                  YG Ad Agent opens in a new tab. It is invite-only for now, so if you do not have a sign-in, ask for an invite. Payments are simulated for now. Ask your Tabs contact to switch the Promote button on for your account.
+                  YG Ad Agent opens in a new tab. It has its own sign-in. Payments are simulated for now. Ask your Tabs contact to switch the Promote button on for your account.
                 </p>
                 <button className={styles.ctaButton} onClick={() => openYahNest()}>
                   {service.cta}
                 </button>
+                <a className={styles.ctaLink} href={YAHNEST_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+                  Sign up for YG Ad Agent
+                </a>
               </div>
             ) : service.ctaAction === "comingsoon" ? (
               <div className={styles.ctaCard} style={{ textAlign: "center", padding: "48px 32px" }}>

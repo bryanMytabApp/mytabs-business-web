@@ -19,14 +19,26 @@ describe("YG Ad Agent landing page", () => {
   let open; beforeEach(() => { open = jest.spyOn(window, "open").mockImplementation(() => null); createServiceCheckout.mockClear(); });
   afterEach(() => open.mockRestore());
 
-  it("explains the service, says YG Ad Agent is invite-only for now, and offers Open YG Ad Agent", () => {
+  it("explains the service, says nothing about invites, and offers sign-up and Open YG Ad Agent", () => {
     renderAt("yahnestAds");
     expect(screen.getByRole("heading", { name: /yg ad agent/i, level: 1 })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^open yg ad agent$/i })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /sign up/i })).not.toBeInTheDocument();
-    expect(screen.getAllByText(/invite-only for now/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/ask for an invite/i).length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toMatch(/invit/i);
+    const link = screen.getByRole("link", { name: /^sign up for yg ad agent$/i });
+    expect(link).toHaveAttribute("href", "https://yg-ads.cloud/signup");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getAllByText(/its own sign-in/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/only the event basics/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/simulated/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/ask your tabs contact to switch the promote button on/i)).toBeInTheDocument();
+  });
+  it("draws the sign-up link in a colour that follows the theme, underlined", () => {
+    const css = require("fs").readFileSync(require("path").join(__dirname, "ServiceLanding.module.css"), "utf8");
+    const rule = css.match(/\.ctaLink\s*\{([^}]*)\}/);
+    expect(rule).not.toBeNull();
+    expect(rule[1]).toMatch(/color:\s*color-mix\(.*--ktd-text-mix/);
+    expect(rule[1]).toMatch(/text-decoration:\s*underline/);
   });
   it("opens YG Ad Agent in a new tab on click and starts no checkout", async () => {
     renderAt("yahnestAds"); await userEvent.click(screen.getByRole("button", { name: /^open yg ad agent$/i }));

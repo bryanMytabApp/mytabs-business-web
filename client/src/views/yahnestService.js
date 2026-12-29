@@ -1,10 +1,11 @@
 import {normalizeOrg} from "./navAccess";
 
 // YG Ad Agent in the Tabs Services list (spec .kiro/specs/yahnest-ad-integration, plugins-page version 1).
-// Client only: YG Ad Agent keeps its own sign-in (invite-only for now), so this entry opens the YG Ad Agent site in a new tab.
+// Client only: YG Ad Agent keeps its own sign-in (sign-up is open), so this entry opens the YG Ad Agent site in a new tab.
 // Limited to the UrbanHTX organization for now (the partner integration is not public yet).
 export const YAHNEST_SERVICE_ID = "yahnestAds";
 export const YAHNEST_SITE_URL = "https://yg-ads.cloud";
+export const YAHNEST_SIGNUP_URL = `${YAHNEST_SITE_URL}/signup`;
 const YAHNEST_ORG = "UrbanHTX";
 
 export const isYahNestVisible = ({userOrgName} = {}) => normalizeOrg(userOrgName) === normalizeOrg(YAHNEST_ORG);
