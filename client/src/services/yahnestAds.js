@@ -24,3 +24,19 @@ export const refreshLink = async (adRequestId, accountId) => {
   const response = await http.post(`yahnest/ad-requests/${encodeURIComponent(adRequestId)}/link`, { accountId });
   return response.data;
 };
+
+/** Is the YG Ad Agent popup on for this business? Never throws: any failure means "no", so today's page stays. */
+export const getPopupAvailability = async (businessId) => {
+  try {
+    const response = await http.get("yahnest/popup", { params: { businessId } });
+    return response.data.available === true;
+  } catch (error) {
+    return false;
+  }
+};
+
+/** YG's page address with a link signed for this business. Throws on failure. */
+export const getJoinUrl = async (businessId) => {
+  const response = await http.post("yahnest/join-link", { businessId });
+  return response.data.url;
+};
